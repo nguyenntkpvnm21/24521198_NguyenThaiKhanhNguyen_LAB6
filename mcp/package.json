@@ -1,0 +1,26 @@
+{
+  "name": "lab6-audit-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint --deny-warnings src test",
+    "test": "npm run build && vitest run",
+    "start": "node dist/main.js"
+  },
+  "dependencies": {
+    "@babel/parser": "^8.1.6",
+    "@babel/types": "^8.1.6",
+    "@modelcontextprotocol/server": "^2.5.0",
+    "typescript": "~7.0.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "^2.5.0",
+    "@types/node": "^26.6.6",
+    "oxlint": "^1.97.0",
+    "vitest": "^5.1.2"
+  }
+}
