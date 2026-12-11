@@ -69,7 +69,7 @@ test('keyboard dialog, personal actions, native file preview and responsive feed
   expect(errors).toEqual([])
 })
 
-test('real Firebase email/password registration, sign-out and sign-in', async ({ page }) => {
+test('real Firebase email/password registration, sign-out, sign-in and session after reload', async ({ page }) => {
   test.skip(process.env.LAB6_LIVE_SERVICES !== '1', 'Opt in to real service verification with LAB6_LIVE_SERVICES=1.')
   const email = `lab6-check-${randomUUID()}@example.com`
   const password = `Aa1!${randomUUID()}`
@@ -98,6 +98,10 @@ test('real Firebase email/password registration, sign-out and sign-in', async ({
     await dialog.getByRole('button', { name: 'Đăng nhập', exact: true }).click()
     await expect(dialog).not.toBeVisible()
     await expect(page.getByText('Lab 6 kiểm tra', { exact: true })).toBeVisible()
+    await page.reload()
+    await expect(page.getByText('Lab 6 kiểm tra', { exact: true })).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Đăng xuất', exact: true })).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Đăng nhập', exact: true })).toHaveCount(0)
     const signed = await page.evaluate(async () => {
       const moduleUrl = '/src/lib/firebase.ts'
       const { auth } = await import(moduleUrl)
