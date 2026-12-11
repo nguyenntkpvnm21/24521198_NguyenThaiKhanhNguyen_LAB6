@@ -50,6 +50,10 @@ Không còn blocker nghiệm thu chức năng trong phạm vi Ex 0.1–2.1. Rủ
 - Web: http://127.0.0.1:5176/ → Dòng bằng chứng → card **Lab 6 nghiệm thu · Demo**; anchor `#post-6b1bb9af6fdaa044d96b78c9`.
 - Ảnh CDN, caption Demo và card persisted sau reload; tab thứ hai nhận card không reload khi tạo bài mới.
 - Dialog auth/user đăng nhập, chọn ảnh/preview, validation lỗi MIME/size. Progress hiển thị lúc upload thật, không giữ giả sau hoàn tất; ảnh nhỏ có thể hoàn tất rất nhanh.
-- API: http://127.0.0.1:3006/api/v2/health — ready. Không tạo screenshot/report dư thừa; chưa push, Lab 5 không thay đổi.
+- API: http://127.0.0.1:3006/api/v2/health — ready. Không tạo screenshot/report dư thừa; Lab 5 không thay đổi.
 
 Quy tắc: project_rules.md. Lỗi AI thực sự: AI_FAILURE_AUDIT.md. Setup, live-test command và audit nguồn chính thức: README.md.
+
+## Nộp bài qua GitHub
+
+Người dùng đã yêu cầu push toàn bộ lịch sử từ khởi tạo đến hết Ex 2.1 lên nhánh main của https://github.com/nguyenntkpvnm21/24521198_NguyenThaiKhanhNguyen_LAB6. Không có Ex 2.2/Sprint 3/Homework. Chỉ .env.example placeholder được theo dõi; các env riêng tư, node_modules và build outputs bị ignore. Kiểm tra trước push: 93 blobs trong lịch sử, 0 private env path và 0 match với secret đang cấu hình; không in giá trị. Kết quả chức năng và rủi ro npm audit giữ nguyên như các phần trên.

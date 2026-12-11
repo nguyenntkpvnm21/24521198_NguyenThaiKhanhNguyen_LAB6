@@ -10,7 +10,7 @@
 - Realtime: one publishing path after MongoDB persistence, from the create route. No Change Stream claim. Failed publication must not turn a saved post into an apparent failed write; duplicates must stay idempotent. No event-driven feed refetch.
 - MCP: official SDK/API only; stdout protocol, stderr diagnostics. Read-only tools, fixed repository root, no traversal/symlinks, bounded text files, redacted findings. Static accessibility checks are limited, not WCAG certification.
 - Keep meaningful regression tests; reproduce observed failures before fixing where practical. Run typecheck/lint/test/build for web/API/MCP and real stdio client calls. Distinguish doubles, browser checks and real services in TASK_DECOMPOSITION.md.
-- Commit coherent groups, update the task table and observed-failure audit; do not push. No duplicate reports or unsolicited evidence screenshots.
+- Commit coherent groups, update the task table and observed-failure audit; push only on explicit user request. The current submission request authorizes publishing all completed work through Ex 2.1. No duplicate reports or unsolicited evidence screenshots.
 
 - Reload configuration operationally with npm run api after env edits; wait for /api/v2/health ready. Report required variable names/presence only. Do not diagnose by dumping signatures, request headers, provider responses or env values.
 - Live upload acceptance is explicit opt-in (LAB6_LIVE_UPLOAD=1 plus server env). Use safe illustrative PNGs and genuine services; retain the successful Demo post for user screenshots, clean disposable test accounts and test-owned rejected assets. Never delete unrelated records/assets or modify Lab 5.
