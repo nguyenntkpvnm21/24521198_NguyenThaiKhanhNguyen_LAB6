@@ -6,6 +6,7 @@ dist-ssr/
 # Private environment files
 .env
 .env.*
+!.env.example
 *.local
 
 # Logs and local editor files
