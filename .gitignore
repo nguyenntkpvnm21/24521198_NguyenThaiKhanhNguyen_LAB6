@@ -1,0 +1,17 @@
+node_modules/
+dist/
+dist-ssr/
+*.tsbuildinfo
+
+# Private environment files
+.env
+.env.*
+*.local
+
+# Logs and local editor files
+logs/
+*.log
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
