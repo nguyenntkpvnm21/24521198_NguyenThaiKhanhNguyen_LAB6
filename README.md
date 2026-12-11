@@ -67,7 +67,15 @@ Server sở hữu public ID, owner và username; từ chối URL/uid tùy ý. Cl
 
 MongoDB lưu timestamps/index createdAt giảm dần, unique mediaIntentId để retry không tạo trùng. Sau DB commit, route phát đúng một event Pusher; không có Change Stream. Nếu broadcast lỗi, API vẫn xác nhận post đã lưu và UI thêm delta, không báo lưu thất bại. UI giữ input khi lỗi, giữ intent đã upload để retry metadata, chặn submit kép và revoke preview. Initial GET có limit tối đa 50; event không refetch và không bị initial-response ghi đè.
 
-Kiểm tra upload thật khi đã có Cloudinary: xem Network xác nhận binary chỉ đến `api.cloudinary.com`, POST metadata thành công, một card mới xuất hiện; reload còn bài; tab thứ hai nhận đúng một card. Thử sai MIME/size, mất mạng khi upload và metadata lỗi: không có thông báo thành công giả. Hiện chưa có cấu hình Cloudinary nên chưa xác minh luồng này end-to-end.
+Kiểm tra upload thật khi đã có Cloudinary: xem Network xác nhận binary chỉ đến `api.cloudinary.com`, POST metadata thành công, một card mới xuất hiện; reload còn bài; tab thứ hai nhận đúng một card. Thử sai MIME/size, mất mạng khi upload và metadata lỗi: không có thông báo thành công giả. Luồng này đã PASS qua browser/dịch vụ thật. Chạy lại có chủ đích (tạo một post Demo để chụp, xóa tài khoản thử và media âm tính, giữ asset/post thành công):
+
+```powershell
+$env:LAB6_LIVE_UPLOAD = '1'
+node --env-file=.env.server.local node_modules/@playwright/test/cli.js test e2e/upload-live.spec.ts
+Remove-Item Env:LAB6_LIVE_UPLOAD
+```
+
+Test đợi API ready, đăng nhập Firebase thật, đo progress XHR, đối chiếu document lab6, kiểm tra CDN/reload và hai tab Pusher không refetch/trùng card. Các ca 401/400 dùng request thật và chỉ upload PNG minh họa an toàn; file quá lớn/sai loại ở browser không được upload. Không dump request/response, headers, chữ ký hay env values. Mỗi lượt chạy thành công giữ một post Demo mới; ID và kết quả hiện tại nằm trong TASK_DECOMPOSITION.md.
 
 ## MCP stdio (Ex 2.1)
 
@@ -79,6 +87,23 @@ Accessibility audit dùng Babel JSX AST; dynamic labels, aria-labelledby targets
 
 ## Trạng thái và giới hạn
 
-Xem [TASK_DECOMPOSITION.md](TASK_DECOMPOSITION.md), [project_rules.md](project_rules.md), [AI_FAILURE_AUDIT.md](AI_FAILURE_AUDIT.md). Auth, ID token qua Firebase Admin và Pusher event thật đã xác minh; MongoDB riêng đã kết nối/tạo index/GET thật. Direct upload → verified media → post DB → broadcast thật vẫn bị chặn bởi ba biến Cloudinary; các nhánh độc lập được test bằng doubles.
+Xem [TASK_DECOMPOSITION.md](TASK_DECOMPOSITION.md), [project_rules.md](project_rules.md), [AI_FAILURE_AUDIT.md](AI_FAILURE_AUDIT.md). Auth/Admin, direct upload Cloudinary, provider metadata/magic bytes, MongoDB persisted post/reload và DB → Pusher → hai tab đều đã xác minh thật. Test doubles của các nhánh độc lập vẫn được ghi riêng; không suy diễn chúng thành kết quả dịch vụ. Không còn blocker cấu hình/upload.
 
-Theo yêu cầu vẫn giữ Mongoose 8. `npm audit` hiện báo hai critical entries (`mongoose`/`mongodb`, gồm advisory của driver); bản sửa npm đề xuất đổi major Mongoose 9. Không override driver không tương thích hoặc tự đổi stack. Build web hiện có cảnh báo chunk khoảng 509 kB; build vẫn PASS.
+### npm audit và ràng buộc Mongoose 8
+
+Hai mục critical đều thuộc runtime (`npm audit --omit=dev` vẫn báo 2), không phải dev tooling:
+
+| Package | Phiên bản / đường phụ thuộc | Tình trạng |
+| --- | --- | --- |
+| mongoose | 8.24.13; lab6 → mongoose; node_modules/mongoose | Direct production dependency; severity kế thừa từ mongodb |
+| mongodb | 6.20.0; lab6 → mongoose → mongodb; node_modules/mongoose/node_modules/mongodb | Transitive production driver; có ba advisory dưới đây |
+
+| Advisory chính thức | Mức độ / affected driver | Bản driver vá |
+| --- | --- | --- |
+| [GHSA-qmhq-mh7j-xr7c: SRV target validation](https://github.com/advisories/GHSA-qmhq-mh7j-xr7c) | Critical; >=3.3.3 <7.8.0 | 7.8.0 |
+| [GHSA-77w5-j825-v4qm: timeout reply mixup](https://github.com/advisories/GHSA-77w5-j825-v4qm) | High; >=6.11 <6.22, hoặc >=7 <7.8; điều kiện timeoutMS | 6.22.0 / 7.8.0 |
+| [GHSA-c5cf-gf4q-92vj: OIDC environment confusion](https://github.com/advisories/GHSA-c5cf-gf4q-92vj) | Moderate; >=6.7 <7.9; điều kiện OIDC callbacks/environment | 7.9.0 |
+
+Registry kiểm tra hiện tại: Mongoose 8 mới nhất là 8.24.13, khai báo mongodb `~6.20.0`; chỉ có 6.20.0 trong range tương thích đã khai báo. Driver 6.22.0 vá riêng timeout, ngoài range đó và không xử lý toàn bộ advisory. Không override driver để tự nhận đã sửa. npm gợi ý Mongoose 9.13.4 (mongodb `~7.9`) nhưng thay đổi major chưa được cho phép; không chạy `npm audit fix --force`, không đổi package/lock chỉ để che cảnh báo. Trạng thái cuối vẫn 2 critical entries, cần quyết định dependency ở đầu việc riêng.
+
+Build web vẫn có cảnh báo chunk 509.28 kB; build PASS và chunk chưa được tối ưu theo yêu cầu. Bằng chứng chức năng PASS không thay thế việc xử lý security dependency.

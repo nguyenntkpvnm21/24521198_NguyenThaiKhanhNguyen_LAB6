@@ -13,4 +13,11 @@ Chỉ ghi lỗi thực tế đã quan sát trong các lượt triển khai, khô
 | Regression setup của Sprint 2 | `TS2769` do option `exact` của Playwright dùng nhầm ở Testing Library; `TS6059` scripts ngoài rootDir | AI dùng sai kiểu query và kế thừa rootDir của server → bỏ option không tồn tại, đặt rootDir repo cho typecheck-only config | Full strict typecheck và 30 tests PASS; 807f197, a95df17 |
 | Patch scanner qua PowerShell | ParserError `Missing ')' in method call`, script chưa thực thi | Backtick trong replacement làm hỏng chuỗi shell → chuyển sang literal/single-quoted here-string; không có file bị đổi bởi lệnh lỗi | Bounded read/parser source sau sửa build + protocol tests PASS; 046c2d2 |
 
-Blocker Cloudinary và advisory dependency không được ghi như lỗi AI bịa ra. Trạng thái dịch vụ/test nằm ở TASK_DECOMPOSITION.md; không dùng test doubles để tự nhận upload thật đã đạt.
+## Corrections trong AI-authored live acceptance harness
+
+| Context | Lỗi thực tế đã quan sát | Sửa / xác minh |
+| --- | --- | --- |
+| E2E mới, upload chưa thành công | Cleanup từng in `retainedSuccessfulDemoPost:true` do giá trị hardcoded; waiter POST chưa dùng phát sinh `Test ended` | Suy ra retained từ ID post thật, cleanup main intent khi chưa có post, bắt rejection của waiter. Lượt lỗi sau đó in false đúng; lượt E2E thành công in true đúng. d27eaed |
+| Khởi động và typecheck E2E mới | Kiểm tra health ngay sau restart thất bại; TS18047 do biến document MongoDB che khuất DOM document trong callback browser | Đợi health ready bằng bounded poll, đổi tên persisted. Typecheck/lint/30 regression và live upload E2E PASS. d27eaed |
+
+Cloudinary 401/INVALID_SIGNATURE trước lần restart cuối **không ghi thành lỗi AI/adapter**: env file có mtime sau process startup; probe với cấu hình hiện tại upload 200; cùng code ứng dụng PASS sau restart. Không đủ căn cứ quy lỗi code hoặc người nhập cấu hình. Advisory dependency cũng không mặc định là lỗi AI. Kết quả live và post ID nằm ở TASK_DECOMPOSITION.md; không có giá trị credential/token trong audit này.
