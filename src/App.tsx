@@ -1,10 +1,44 @@
+import { useState } from 'react'
+import { AuthControls } from './components/AuthControls'
+import { EvidenceUploadForm } from './components/EvidenceUploadForm'
+import { PostStream } from './components/PostStream'
+import { StoriesStrip } from './components/StoriesStrip'
+import { initialFeed, stories } from './data/demo'
+import { useAuth } from './hooks/useAuth'
+import { usePusherDelta } from './hooks/usePusherDelta'
+import type { Post } from './lib/schemas'
+
 function App() {
+  const session = useAuth()
+  const [posts, setPosts] = useState<Post[]>(initialFeed.success ? initialFeed.data : [])
+  const realtime = usePusherDelta(setPosts)
   return (
-    <main>
-      <h1>Lab 6</h1>
-      <p>Ứng dụng React đã sẵn sàng.</p>
-    </main>
+    <>
+      <a className="skip-link" href="#main">Đến nội dung chính</a>
+      <header className="site-header">
+        <a className="brand" href="#" aria-label="Lab 6 · Trang đầu"><span className="brand-mark" aria-hidden="true">J/</span><span>JUSTICE JOURNAL<small>LAB 6 · SOCIAL EVIDENCE FEED</small></span></a>
+        <AuthControls session={session} />
+      </header>
+      <main id="main" className="page-shell">
+        <section className="hero" aria-labelledby="page-title">
+          <p className="eyebrow"><span aria-hidden="true" /> GHI NHẬN. ĐỐI CHIẾU. THẤU HIỂU.</p>
+          <h1 id="page-title">Mỗi dữ kiện,<br /><em>một góc nhìn.</em></h1>
+          <p className="hero-description">Một nơi để ghi lại dòng sự kiện, bổ sung ngữ cảnh và cùng kiểm tra thông tin trước khi kết luận.</p>
+          <p className="campaign-tag">#JusticeForHimassTanVuu</p>
+          <div className="hero-stamp" aria-hidden="true"><span>GIỮ LẠI</span><strong>NGỮ<br />CẢNH</strong><span>ĐẶT CÂU HỎI</span></div>
+        </section>
+        <div className="demo-banner"><span className="demo-label">LAB 6 · DEMO</span><p>Stories và bài mẫu là minh họa, không phải bằng chứng thật. Like/Verify chỉ ghi nhận lựa chọn trên trang này; không xác nhận tính đúng sai.</p></div>
+        <StoriesStrip stories={stories} />
+        <div className="feed-layout">
+          <PostStream posts={posts} status={realtime} error={initialFeed.success ? null : 'Không đọc được dữ liệu minh họa. Vui lòng tải lại trang.'} />
+          <aside className="feed-sidebar">
+            <EvidenceUploadForm />
+            <div className="reading-note"><span aria-hidden="true">“</span><p>Chia sẻ điều bạn có thể đối chiếu.<br />Giữ chỗ cho điều bạn chưa biết.</p><small>MỘT LỜI NHẮC TRƯỚC KHI CHIA SẺ</small></div>
+          </aside>
+        </div>
+      </main>
+      <footer className="site-footer"><span>JUSTICE JOURNAL / LAB 6</span><span>Thông tin cần được kiểm chứng.</span></footer>
+    </>
   )
 }
-
 export default App

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600">
+<rect width="1200" height="600" fill="#e9ece5"/>
+<g fill="none" stroke="#cad2c5" stroke-width="1"><path d="M0 100H1200M0 200H1200M0 300H1200M0 400H1200M0 500H1200M100 0V600M300 0V600M500 0V600M700 0V600M900 0V600M1100 0V600"/></g>
+<text x="68" y="78" font-family="Arial,sans-serif" font-size="22" fill="#365447" letter-spacing="4">NHAT KY / MINH HOA DEMO</text>
+<text x="68" y="167" font-family="Georgia,serif" font-size="60" fill="#183e35">Giu lai ngu canh.</text>
+<path d="M140 340H1040" stroke="#456b5c" stroke-width="3" stroke-dasharray="9 9"/>
+<g font-family="Arial,sans-serif" text-anchor="middle">
+<g transform="translate(175,340)"><circle r="49" fill="#234c40"/><text y="11" font-size="32" fill="#fff">01</text><text y="100" fill="#234c40" font-size="23">GHI NHAN</text></g>
+<g transform="translate(580,340)"><circle r="49" fill="#234c40"/><text y="11" font-size="32" fill="#fff">02</text><text y="100" fill="#234c40" font-size="23">DOI CHIEU</text></g>
+<g transform="translate(985,340)"><circle r="49" fill="#d36c3e"/><text y="11" font-size="32" fill="#fff">03</text><text y="100" fill="#234c40" font-size="23">BO SUNG</text></g>
+</g><text x="68" y="548" font-family="Arial,sans-serif" font-size="21" fill="#456b5c">SO DO DEMO - KHONG PHAI BANG CHUNG THAT</text>
+</svg>
