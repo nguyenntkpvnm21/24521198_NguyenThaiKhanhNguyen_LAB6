@@ -1,11 +1,7 @@
 # Lab 6
 
-- Stack: Vite, React 19/createRoot, TypeScript strict, plain CSS, Firebase Modular Auth, Zod, Pusher Channels; lint with Oxlint.
-- Current scope: Ex 0.1, Ex 0.2 and Sprint 1 evidence feed only. No Homework, other Exercises/Sprints, backend, cloud uploads, server post persistence, profiles, comments or routing.
-- Keep this project and its Git repository independent from Lab 5. Do not modify Lab 5 or its services.
-- Install: npm ci. Dev: npm run dev (127.0.0.1:5176, strict port).
-- Required checks: npm run typecheck, npm run lint, npm test, npm run build. Browser: npm run test:browser; real services only with LAB6_LIVE_SERVICES=1.
-- Never commit secrets/credentials or private environment files. VITE_* is public. Track only placeholder .env.example; never expose backend/admin/storage secrets.
-- Auth/realtime effects must have stable dependencies and full cleanup; validate external data with Zod. Use native FormData and dialog.
-- Demo content must stay explicitly labeled. Local Like/Verify and draft validation must not claim server persistence or upload.
-- No extra reports, screenshots, sample tests, or features outside the requested scope. Keep regression tests meaningful. Do not push unless requested.
+Read [project_rules.md](project_rules.md) for scope, architecture, secrets and validation rules; [TASK_DECOMPOSITION.md](TASK_DECOMPOSITION.md) for acceptance status/commits; [AI_FAILURE_AUDIT.md](AI_FAILURE_AUDIT.md) for observed mistakes only.
+
+Current authorization: Ex 0.1 through Ex 2.1, including Sprint 1–2. Keep Lab 5 untouched. Use strict TypeScript and the existing React/createRoot/CSS stack. No work beyond this scope and no push.
+
+Commands and setup are in README.md. Required checks: npm run typecheck, npm run lint, npm test, npm run build; npm run test:browser for Chrome and npm --prefix mcp test for real stdio protocol tests. Never expose secrets in source, logs, frontend or scanner output.

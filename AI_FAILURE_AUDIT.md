@@ -1,0 +1,16 @@
+# AI failure audit
+
+Chỉ ghi lỗi thực tế đã quan sát trong các lượt triển khai, không tạo lịch sử giả. Output dưới đây đã bỏ giá trị nhạy cảm; không có token/credential thật trong fixture hoặc trích dẫn.
+
+| Prompt / context | Output sai đã quan sát | Nguyên nhân → sửa | Test / commit xác minh |
+| --- | --- | --- | --- |
+| Sprint 1: preview revoke URL, lint sạch | `react(set-state-in-effect)` tại EvidenceUploadForm | Effect đầu tiên set state đồng bộ → tạo URL khi chọn file, effect chỉ revoke | Regression thay/bỏ file/unmount + lint PASS; 8305839 |
+| Sprint 1: native dialog bằng bàn phím | Chrome: repeated Tab không giữ activeElement trong dialog | Ban đầu chỉ dựa native traversal → thêm Tab/Shift+Tab ở hai đầu danh sách focus | Chrome Tab/Escape/đóng trả focus PASS; 6afd19c, 9e7fca4 |
+| Sprint 1: console sạch | `WebSocket closed before connection established`; favicon 404 | StrictMode cleanup socket trước handshake → defer tạo socket qua microtask; thêm inline favicon | StrictMode cleanup test + Chrome console PASS; 8305839, 9e7fca4 |
+| Ex 2.1: static JSX scanner trên TS 7 | `TS2339: createSourceFile/ScriptTarget` không tồn tại | AI giả định compiler AST API cũ vẫn có trong typescript 7 → dùng API parser/types của Babel đã tra tài liệu | MCP typecheck/lint + JSX fixture + stdio PASS; 046c2d2 |
+| Sprint 2: test upload lỗi/retry với file chọn từ input | API upload mock không được gọi; FormData ở jsdom trả file rỗng, validation MIME báo lỗi dù preview đúng | Test đầu tiên không thể đi tới nhánh upload → đưa File được chọn vào native FormData trước khi đọc/validate, vẫn dùng FormData và browser tự đặt multipart boundary | Test upload thất bại không success, giữ input, metadata retry giữ intent, chặn submit kép PASS; a95df17 |
+| Ex 2.1: audit repo thật qua stdio | Hai HARDCODED_CREDENTIAL findings nhầm tại template password ngẫu nhiên và `new-password/current-password` trong autocomplete; chỉ path/vị trí được trả | Regex chưa phân biệt interpolation và biên từ có dấu `-` → viết regression tái hiện trước sửa, loại template động và siết boundary | Regression RED (2 false positives) → GREEN; 5 test MCP + audit stdio repo 0 findings; 046c2d2 |
+| Regression setup của Sprint 2 | `TS2769` do option `exact` của Playwright dùng nhầm ở Testing Library; `TS6059` scripts ngoài rootDir | AI dùng sai kiểu query và kế thừa rootDir của server → bỏ option không tồn tại, đặt rootDir repo cho typecheck-only config | Full strict typecheck và 30 tests PASS; 807f197, a95df17 |
+| Patch scanner qua PowerShell | ParserError `Missing ')' in method call`, script chưa thực thi | Backtick trong replacement làm hỏng chuỗi shell → chuyển sang literal/single-quoted here-string; không có file bị đổi bởi lệnh lỗi | Bounded read/parser source sau sửa build + protocol tests PASS; 046c2d2 |
+
+Blocker Cloudinary và advisory dependency không được ghi như lỗi AI bịa ra. Trạng thái dịch vụ/test nằm ở TASK_DECOMPOSITION.md; không dùng test doubles để tự nhận upload thật đã đạt.
