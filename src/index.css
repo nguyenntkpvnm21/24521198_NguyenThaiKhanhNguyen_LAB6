@@ -130,3 +130,7 @@ dialog::backdrop { background: #122d2675; }
   .reading-note { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+
+fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.upload-progress { margin: 16px 0; font-size: .75rem; }
+.upload-progress progress { width: 100%; accent-color: var(--green); }

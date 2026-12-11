@@ -44,6 +44,10 @@ export function useAuth() {
     }
   }, [])
   const logout = useCallback(async () => { if (auth) await signOut(auth) }, [])
-  return { user, initializing, error, available: Boolean(auth), login, register, logout }
+  const getToken = useCallback(async () => {
+    if (!auth?.currentUser) throw new Error('Not signed in')
+    return auth.currentUser.getIdToken(true)
+  }, [])
+  return { user, initializing, error, available: Boolean(auth), login, register, logout, getToken }
 }
 export type AuthSession = ReturnType<typeof useAuth>

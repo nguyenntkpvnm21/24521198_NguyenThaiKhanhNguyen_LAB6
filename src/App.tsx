@@ -1,16 +1,15 @@
-import { useState } from 'react'
 import { AuthControls } from './components/AuthControls'
 import { EvidenceUploadForm } from './components/EvidenceUploadForm'
 import { PostStream } from './components/PostStream'
 import { StoriesStrip } from './components/StoriesStrip'
-import { initialFeed, stories } from './data/demo'
+import { stories } from './data/demo'
 import { useAuth } from './hooks/useAuth'
 import { usePusherDelta } from './hooks/usePusherDelta'
-import type { Post } from './lib/schemas'
+import { useFeed } from './hooks/useFeed'
 
 function App() {
   const session = useAuth()
-  const [posts, setPosts] = useState<Post[]>(initialFeed.success ? initialFeed.data : [])
+  const { posts, setPosts, addPost, loading, error, reload } = useFeed()
   const realtime = usePusherDelta(setPosts)
   return (
     <>
@@ -30,9 +29,9 @@ function App() {
         <div className="demo-banner"><span className="demo-label">LAB 6 · DEMO</span><p>Stories và bài mẫu là minh họa, không phải bằng chứng thật. Like/Verify chỉ ghi nhận lựa chọn trên trang này; không xác nhận tính đúng sai.</p></div>
         <StoriesStrip stories={stories} />
         <div className="feed-layout">
-          <PostStream posts={posts} status={realtime} error={initialFeed.success ? null : 'Không đọc được dữ liệu minh họa. Vui lòng tải lại trang.'} />
+          <PostStream posts={posts} status={realtime} error={error} loading={loading} onReload={reload} />
           <aside className="feed-sidebar">
-            <EvidenceUploadForm />
+            <EvidenceUploadForm authenticated={Boolean(session.user)} getToken={session.getToken} onCreated={addPost} />
             <div className="reading-note"><span aria-hidden="true">“</span><p>Chia sẻ điều bạn có thể đối chiếu.<br />Giữ chỗ cho điều bạn chưa biết.</p><small>MỘT LỜI NHẮC TRƯỚC KHI CHIA SẺ</small></div>
           </aside>
         </div>

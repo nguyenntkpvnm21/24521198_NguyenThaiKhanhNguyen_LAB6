@@ -6,6 +6,8 @@ test('keyboard dialog, personal actions, native file preview and responsive feed
   const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
   page.on('console', (message) => { if (['error', 'warning'].includes(message.type())) errors.push(message.text()) })
+  // Deterministic UI fixture only; service tests below use real endpoints.
+  await page.route('**/api/v2/posts?limit=20', (route) => route.fulfill({ json: { posts: [{ _id: 'demo-timeline', author: 'Nhóm nhật ký · Demo', createdAt: '2026-12-10T09:00:00+07:00', caption: 'Nội dung minh họa cho browser UI test, không phải bằng chứng thật.', imageUrl: '/demo-timeline.svg', verification: 'reviewing', isDemo: true }] } }))
   await page.goto('/')
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Mỗi dữ kiện/)
   const register = page.getByRole('button', { name: 'Đăng ký', exact: true })
@@ -53,8 +55,7 @@ test('keyboard dialog, personal actions, native file preview and responsive feed
   const preview = page.getByRole('img', { name: 'Xem trước ảnh demo.png' })
   await expect(preview).toBeVisible()
   await expect.poll(() => preview.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBe(1)
-  await page.getByRole('button', { name: /Kiểm tra bản nháp/ }).click()
-  await expect(page.getByText(/Bản nháp hợp lệ/)).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Đăng bằng chứng', exact: true })).toBeDisabled()
   await page.getByRole('button', { name: 'Bỏ ảnh' }).click()
   await expect(preview).not.toBeVisible()
   await page.getByLabel('Ảnh đính kèm').setInputFiles({ name: 'bad.svg', mimeType: 'image/svg+xml', buffer: Buffer.from('<svg/>') })
@@ -97,6 +98,16 @@ test('real Firebase email/password registration, sign-out and sign-in', async ({
     await dialog.getByRole('button', { name: 'Đăng nhập', exact: true }).click()
     await expect(dialog).not.toBeVisible()
     await expect(page.getByText('Lab 6 kiểm tra', { exact: true })).toBeVisible()
+    const signed = await page.evaluate(async () => {
+      const moduleUrl = '/src/lib/firebase.ts'
+      const { auth } = await import(moduleUrl)
+      const token = await auth.currentUser.getIdToken(true)
+      const response = await fetch('/api/v2/media/sign', { method: 'POST', headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ mimeType: 'image/png', size: 32 }) })
+      const body = await response.json()
+      return { status: response.status, unavailableMessage: response.status === 503 ? body.error : null }
+    })
+    expect([201, 503]).toContain(signed.status)
+    if (signed.status === 503) expect(signed.unavailableMessage).toBe('Dịch vụ chưa sẵn sàng. Vui lòng thử lại sau.')
   } finally {
     // Remove only this test's disposable account. No credentials or tokens are logged.
     const deleted = await page.evaluate(async (credentials) => {

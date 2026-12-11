@@ -18,6 +18,10 @@ const imageUrl = z.string().refine((value) => {
 export const postSchema = z.object({
   _id: z.string().trim().min(1).max(120),
   author: z.string().trim().min(1).max(80),
+  authorUid: z.string().optional(),
+  username: z.string().max(80).optional(),
+  mediaUrl: imageUrl.optional(),
+  updatedAt: z.iso.datetime({ offset: true }).optional(),
   createdAt: z.iso.datetime({ offset: true }),
   caption: z.string().trim().min(1).max(2000),
   imageUrl: imageUrl.optional(),
