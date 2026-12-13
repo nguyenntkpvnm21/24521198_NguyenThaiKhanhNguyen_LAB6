@@ -1,6 +1,6 @@
 # Lab 6 · Justice Journal
 
-React 19/createRoot + strict TypeScript + Vite/CSS, Firebase Modular/Admin, Express 5, Mongoose 8, Cloudinary signed direct upload, Pusher Channels. Current scope: Ex 0.1-2.2 and Sprint 1-3; no Homework. This batch is local only, not pushed.
+React 19/createRoot + strict TypeScript + Vite/CSS, Firebase Modular/Admin, Express 5, Mongoose 8, Cloudinary signed direct upload, Pusher Channels. Current scope: Ex 0.1-3.1 and Sprint 1-3; no Ex 3.2 or Homework. This batch is local only, not pushed.
 
 ## Setup và chạy
 
@@ -10,6 +10,7 @@ Node.js 24, npm, Chrome (hoặc đặt `LAB6_BROWSER_PATH`):
 npm ci
 npm --prefix mcp ci
 npm --prefix qa ci
+npm --prefix tooling/eslint ci
 ```
 
 Tạo `.env.local` cho các biến `VITE_*`, `.env.server.local` cho phần server; xem tên biến/placeholder ở `.env.example`. Không ghi đè file cấu hình đang có. Chạy hai terminal:
@@ -35,7 +36,7 @@ Firebase Console → Authentication → Sign-in method: bật Email/Password; Au
 
 ```powershell
 npm run typecheck   # web + API/scripts + MCP + QA
-npm run lint        # web/API + MCP + QA
+npm run lint        # ESLint + existing Oxlint checks for web/API/MCP/QA
 npm test            # web + API + MCP; MCP test gọi subprocess stdio thật
 npm run build       # dist/, dist-server/, mcp/dist/, qa/dist/
 npm run test:browser
@@ -119,10 +120,12 @@ npm run build
 npm run qa:scan        # real existing MCP server; no model needed
 npm run qa:acceptance  # real MCP + scripted SDK model/approval decisions, temporary fixture only
 npm run qa:browser    # actual Playwright MCP + Chrome DevTools MCP; API/web must be running
-npm run qa            # live model CLI; reports blocked if model is not configured
+npm run qa            # optional live-inference entry point; excluded from acceptance and CI
 ```
 
-For a local model, install/start Ollama separately and choose an already installed model that supports tool calling. Put `QA_PROVIDER=ollama` and `QA_MODEL=<installed model identifier>` in ignored `.env.qa.local`; `QA_OLLAMA_URL` is optional (default `http://127.0.0.1:11434/v1`). No paid key or credits are needed for this local route. No Ollama service/model was available on this machine during acceptance: **live model reasoning/tool selection is NOT verified**. The only missing environment variable for the default route is `QA_MODEL`; the local model service is also a prerequisite. No model download or paid call was performed. `QA_PROVIDER=openai` is an optional explicit configuration and would additionally require `OPENAI_API_KEY`; it is not required for this assignment implementation.
+> Agent đã triển khai; kiểm thử điều phối/approval bằng mock model; MCP/browser đã gọi thật; chưa thực hiện inference model thật.
+
+The agreed minimal approach uses the existing scripted MockLanguageModelV4 to test orchestration and pending/reject/cancel/approve on temporary fixtures. No Ollama installation, model download or paid API credit is requested. **No real model inference has been performed or marked PASS.** Lack of a configured model is not an acceptance or CI blocker. The existing provider adapter and ToolLoopAgent architecture are preserved; server-side model/provider environment configuration remains available only for optional future live inference. `QA_MODEL` and provider credentials are not required to run the approved checks.
 
 The agent uses `ToolLoopAgent`, `isStepCount`, native `toolApproval: { apply_reviewed_patch: 'user-approval' }`, `tool-approval-request`, and `tool-approval-response` from SDK 7. It calls the two existing audit tools over real stdio, validates structured content, and can read a bounded safe text file to obtain its base hash before proposing a unified diff. This SDK's per-tool `needsApproval` is deprecated and is not used. The cumulative budget is 15 model steps across approval resumes, no retries, a default 60-second run deadline (hard cap 120 seconds), bounded MCP requests, and cleanup in finally.
 
@@ -134,4 +137,34 @@ Measured development navigation: **LCP 1221 ms, CLS 0.00; INP not measured** (no
 
 Official API references: [AI SDK agents](https://ai-sdk.dev/docs/agents/building-agents), [SDK approvals](https://ai-sdk.dev/docs/agents/tool-approvals), [approval policy](https://ai-sdk.dev/docs/agents/policy-tool-approvals), [Ollama compatible API](https://docs.ollama.com/api/openai-compatibility), [Playwright MCP](https://github.com/microsoft/playwright-mcp), [Chrome DevTools MCP](https://github.com/ChromeDevTools/chrome-devtools-mcp). Commands were also checked against each installed MCP server's `--help` and `listTools` schema. Ordinary Playwright E2E tests remain distinct from these MCP calls.
 
-Latest verification (2026-12-13): typecheck/lint/build PASS; **57 tests PASS** (14 web, 11 API, 6 MCP, 26 QA). Code commit `de2c8c5`; real MCP/browser results and the remaining live-model blocker are listed in TASK_DECOMPOSITION.md. Current root audit remains 2 critical; independent QA audit is 0. This batch has not been pushed.
+Latest verification (2026-12-13): typecheck/lint/build PASS; **57 tests PASS** (14 web, 11 API, 6 MCP, 26 QA). Code commit `de2c8c5`; real MCP/browser results and the explicit mock/live verification boundaries are listed in TASK_DECOMPOSITION.md. Current root audit remains 2 critical; independent QA audit is 0. This batch has not been pushed.
+
+## Ex 3.1 - GitHub Actions
+
+The workflow `.github/workflows/ci.yml` uses the existing scripts for typecheck, Vitest (57 regressions), build, real MCP stdio scans and SDK approval fixtures with the existing mock model. `npm run lint` now runs **actual ESLint 10.17.0** with the recommended JS/TypeScript rules, followed by the existing Oxlint checks. ESLint tooling is isolated under `tooling/eslint`: typescript-eslint 8.75.0 supports TypeScript <6.1, so its parser uses 6.0.3 while the application's existing TypeScript 7.0.2 remains unchanged. No force install, legacy peer bypass or runtime dependency upgrade is used.
+
+CI has no model credentials, Ollama, live API, Firebase, Cloudinary, MongoDB or Pusher prerequisites. The GitHub job runs on Ubuntu 24.04 / Node 24.15.0 with `contents: read`, pinned official checkout/setup-node actions, locked installs, caching and a 15-minute timeout. Triggers: push, pull_request and workflow_dispatch. It does not run `npm run qa` or any live inference. Existing real Playwright MCP and Chrome DevTools MCP evidence under `qa/evidence` is preserved; the CI browser test is ordinary Playwright with a fixture and is not represented as a fresh MCP run.
+
+After the setup commands above, run the same checks locally:
+
+```powershell
+npm run typecheck
+npm run lint
+npm test
+npm run build
+npm run qa:scan
+npm run qa:acceptance
+# CI installs Chromium with: npx playwright install --with-deps chromium
+# Windows local verification can reuse installed Chrome instead of downloading a browser:
+$env:LAB6_BROWSER_PATH = 'C:\Program Files\Google\Chrome\Application\chrome.exe'
+npm run test:browser:ci
+Remove-Item Env:LAB6_BROWSER_PATH
+```
+
+`playwright.ci.config.ts` reuses the existing feed UI regression. It starts its own Vite at port 5177, does not reuse the live dev server, blanks Firebase/Pusher client configuration even if local env files exist, and uses an intercepted API feed fixture. Real auth/upload/Pusher tests are excluded. GitHub uses Playwright Chromium installed by the workflow; the local run uses the Chrome path shown above. No screenshot/video/trace artifacts or extra report documents are generated by this fixture test.
+
+The existing remote is [24521198_NguyenThaiKhanhNguyen_LAB6](https://github.com/nguyenntkpvnm21/24521198_NguyenThaiKhanhNguyen_LAB6). **No push was performed, so this new workflow has not run on GitHub-hosted Actions.** When publishing is authorized, push the commits to `main` (`git push origin main`); the push trigger starts the workflow. Results will appear under [Actions](https://github.com/nguyenntkpvnm21/24521198_NguyenThaiKhanhNguyen_LAB6/actions). A manual run becomes available through Actions > Lab 6 CI > Run workflow after the workflow exists on the default branch and repository Actions are enabled. No new remote or model secrets are needed.
+
+Compatibility references: [typescript-eslint supported versions](https://typescript-eslint.io/users/dependency-versions/), [Playwright CI](https://playwright.dev/docs/ci-intro), [GitHub workflow syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax). Local validation and the unexecuted hosted-CI boundary are recorded in TASK_DECOMPOSITION.md.
+
+Ex 3.1 local verification: typecheck, ESLint/Oxlint, 57 Vitest tests, build, real MCP scan/mock-model approval acceptance, and 1 Playwright CI fixture test all PASS. Workflow validation with actionlint 1.7.12 PASS. This is local Windows/Chrome validation; GitHub-hosted Ubuntu/Chromium execution is still unperformed because this batch has not been pushed. Existing real MCP/browser evidence is unchanged.

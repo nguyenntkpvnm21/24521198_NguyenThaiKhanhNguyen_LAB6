@@ -33,4 +33,13 @@ Cloudinary 401/INVALID_SIGNATURE trước lần restart cuối **không ghi thà
 
 No model/service failure is invented as an AI error. DevTools' image-dimension issue is recorded as a browser observation without assigning authorship. No secret values or private tokens are included.
 
-Implementation corrections above are covered by code commit `de2c8c5` and final strict typecheck/lint, 57 regression tests, real MCP fixture/approval acceptance and real browser MCP evidence. Scripted SDK output is explicitly labelled and does not close live-model acceptance.
+Implementation corrections above are covered by code commit `de2c8c5` and final strict typecheck/lint, 57 regression tests, real MCP fixture/approval acceptance and real browser MCP evidence. Scripted SDK output is explicitly labelled and does not assert that live model inference was performed. The agreed verification scope now uses the mock model and does not require live inference.
+
+## Ex 3.1 observed tooling corrections
+
+| Context | Observed error | Correction / verification |
+| --- | --- | --- |
+| Adding ESLint alongside TS 7 | Scoped npm override did not isolate a direct typescript-eslint peer; npm rejected installation with ERESOLVE | Removed the attempted override; installed a separate locked ESLint toolchain using its supported TS 6.0.3 peer. App/MCP/QA remain on TS 7. No force/legacy-peer-deps. Actual ESLint PASS |
+| CI Playwright selection | Initial filename glob and start-anchored grep selected no tests; runner failed with No tests found | Match full file path with a regex and match the test title suffix without a start anchor. The reused fixture UI test ran and passed; no pass-with-no-tests flag |
+
+The changed acceptance plan is a user-approved scope decision, not a new AI failure. No real model inference or hosted Actions result is invented.

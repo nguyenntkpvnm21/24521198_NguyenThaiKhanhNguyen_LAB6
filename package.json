@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 5176 --strictPort",
     "build": "npm run build:web && npm run build:api && npm --prefix mcp run build && npm --prefix qa run build",
-    "lint": "npm run lint:web-api && npm --prefix mcp run lint && npm --prefix qa run lint",
+    "lint": "npm run lint:eslint && npm run lint:web-api && npm --prefix mcp run lint && npm --prefix qa run lint",
     "preview": "vite preview",
     "typecheck": "npm run typecheck:web && npm run typecheck:api && npm --prefix mcp run typecheck && npm --prefix qa run typecheck",
     "test": "npm run test:web && npm run test:api && npm --prefix mcp test && npm --prefix qa run test",
@@ -22,7 +22,9 @@
     "qa": "npm --prefix qa start",
     "qa:scan": "npm --prefix qa start -- scan",
     "qa:acceptance": "npm --prefix qa run acceptance",
-    "qa:browser": "npm --prefix qa run browser"
+    "qa:browser": "npm --prefix qa run browser",
+    "lint:eslint": "node tooling/eslint/node_modules/eslint/bin/eslint.js --config tooling/eslint/eslint.config.mjs . --max-warnings 0",
+    "test:browser:ci": "playwright test --config playwright.ci.config.ts"
   },
   "dependencies": {
     "cloudinary": "^2.11.0",

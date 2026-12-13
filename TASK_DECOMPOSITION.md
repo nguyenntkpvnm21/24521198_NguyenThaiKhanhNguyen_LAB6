@@ -1,6 +1,6 @@
 # Lab 6 — Task decomposition
 
-Current scope: Ex 0.1 through Ex 2.2, Sprint 1-3. No Homework. The earlier submission through Ex 2.1 remains historical; this new batch must not be pushed. Canonical filename: **TASK_DECOMPOSITION.md**.
+Current scope: Ex 0.1 through Ex 3.1, Sprint 1-3. No Ex 3.2. No Homework. The earlier submission through Ex 2.1 remains historical; this new batch must not be pushed. Canonical filename: **TASK_DECOMPOSITION.md**.
 
 **Nghiệm thu chức năng Ex 1.1, Ex 1.2 và Sprint 2: PASS bằng browser/dịch vụ thật.** API đã restart qua `npm run api`, mọi biến bắt buộc có mặt; health `ready`, `missing: []`. Không còn blocker cấu hình/upload. Rủi ro dependency Mongoose 8 còn mở, không đánh dấu npm audit sạch.
 
@@ -58,19 +58,21 @@ Quy tắc: project_rules.md. Lỗi AI thực sự: AI_FAILURE_AUDIT.md. Setup, l
 
 Người dùng đã yêu cầu push toàn bộ lịch sử từ khởi tạo đến hết Ex 2.1 lên nhánh main của https://github.com/nguyenntkpvnm21/24521198_NguyenThaiKhanhNguyen_LAB6. Không có Ex 2.2/Sprint 3/Homework. Chỉ .env.example placeholder được theo dõi; các env riêng tư, node_modules và build outputs bị ignore. Kiểm tra trước push: 93 blobs trong lịch sử, 0 private env path và 0 match với secret đang cấu hình; không in giá trị. Kết quả chức năng và rủi ro npm audit giữ nguyên như các phần trên.
 
-## Ex 2.2 and Sprint 3 - current batch (2026-12-13)
+## Ex 2.2 and Sprint 3 - agreed minimal verification scope (2026-12-13)
+
+> Agent đã triển khai; kiểm thử điều phối/approval bằng mock model; MCP/browser đã gọi thật; chưa thực hiện inference model thật.
 
 Baseline was checked at `main` / `c30d79b`, clean and synchronized with origin before this batch. The supplied older summary was stale: committed evidence already closes real Cloudinary/MongoDB/two-tab upload, so it is not treated as a current blocker. No report work continues. Lab 5 is untouched; this batch is not pushed.
 
 | Requirement | Implemented / evidence | Acceptance status |
 | --- | --- | --- |
-| Ex 2.2 agent SDK/tool loop | AI SDK 7.1.5 ToolLoopAgent, current v7 approval policy, 15 cumulative steps, deadline, redacted recoverable MCP errors, finally cleanup; CLI only | Implementation and scripted SDK regression PASS. **Live model not verified**, no local Ollama model/service configured; missing `QA_MODEL`. No OpenAI credits required |
+| Ex 2.2 agent SDK/tool loop | AI SDK 7.1.5 ToolLoopAgent, current v7 approval policy, 15 cumulative steps, deadline, redacted recoverable MCP errors, finally cleanup; CLI only | PASS implementation and orchestration/approval tests using the existing mock model. Real inference not performed and not required by the agreed minimal verification scope; no real-model PASS claim |
 | Existing audit tools through real transport | Official MCP client 2.5.0, child stdio, actual list/call, output schema validation; no new MCP tools | PASS real MCP, independently of model availability |
 | Approval gate | SDK approval request/response, exact reviewed diff digest, target bounds and base SHA-256, second check before write | PASS SDK + real MCP with scripted model: pending/reject/cancel 0 writes; approve 1 exact fixture write. No deliberate faults/patches in app source |
 | Scanner negative fixtures | Synthetic random credential and bad temporary JSX; generated under ignored runtime fixture directory then removed | PASS real stdio: credential detected; CLICKABLE_DIV and BUTTON_WITHOUT_NAME; structuredContent matches schema; finding-limit isError true, later valid call succeeds |
 | Playwright MCP | Actual 0.0.87 stdio server + owned Chrome CDP; snapshot and DOM evaluation | PASS signed-out running feed. Visible buttons named, two upload controls labelled, h1/h2/h3 structure. Not a complete WCAG audit |
 | Chrome DevTools MCP | Actual 1.16.0 stdio + same isolated Chrome, console/network/performance trace | PASS. LCP 1221 ms; CLS 0.00; INP unavailable. No console errors/failed requests in capture; API 304 and persisted CDN images 200. Non-blocking issue: lazy images need explicit dimensions (3) |
-| Sprint 3 complete acceptance | MCP, scanner fixtures, schema/isError/recovery, SDK approval and browser evidence are real where labelled; setup/tool/PR rules updated | Independent requirements PASS; **overall model-driven agent acceptance remains incomplete** until a real configured tool-capable model runs. Scripted analysis is never marked live PASS |
+| Sprint 3 complete acceptance | MCP, scanner fixtures, schema/isError/recovery, SDK approval and browser evidence are real where labelled; setup/tool/PR rules updated | PASS the agreed mock-orchestration/approval and real MCP/browser verification scope. Real inference not performed; no extra model-inference acceptance prerequisite is added |
 
 Evidence files: `qa/evidence/sprint3-acceptance.json`, `model-status.json`, `playwright-accessibility.txt`, `playwright-dom-audit.txt`, `devtools-console.txt`, `devtools-network.txt`, `devtools-performance.txt`, `browser-summary.json`. Raw trace: `qa/.runtime/performance-trace.json.gz` (ignored, not committed). Fixtures, browser profile, node_modules, build outputs and all private env files are not committed.
 
@@ -81,6 +83,25 @@ Current browser scope is the running signed-out feed at http://127.0.0.1:5176/ (
 - Code/tooling commit: `de2c8c5` (`feat(qa): add SDK agent with scoped approvals and real MCP tooling`). Documentation/evidence is committed separately in this batch. No push.
 - Final sequential checks: `npm run typecheck`, `npm run lint`, `npm test`, `npm run build`: **PASS**. **57 tests** = 14 web + 11 API + 6 MCP + 26 QA. QA tests cover cumulative 15-step limit, pending/reject/cancel/approve, stale and substituted patches, secret/outside/link boundaries, recoverable tool/schema errors, deadline/cancellation, late connection cleanup and redacted close failures. Model and MCP doubles in unit tests are explicit; real stdio acceptance is separate.
 - `npm run qa:acceptance`: PASS with real MCP transports and scripted SDK model. Each approval run closed its MCP connection. Temporary synthetic fixtures were removed. `npm run qa:scan`: both real tools complete, 0 findings on the actual project after fixture cleanup.
-- `npm run qa`: intentionally **blocked**, reports provider ollama, missing `QA_MODEL`, targetWrites 0 and liveModelVerified false. Local Ollama service/model unavailable. Paid credentials are not required; no fake model response was substituted.
+- Optional live-inference CLI `npm run qa` previously reported no configured model, 0 writes and liveModelVerified false. This is a recorded verification boundary, **not a blocker** for the agreed mock-based acceptance or CI. No Ollama installation, model download or API credit is needed. The existing provider adapter is retained.
 - Current audits: root **2 critical** (unchanged Mongoose/driver runtime path above); independent QA package **0 vulnerabilities**. Build retains unchanged 509.28 kB web chunk. No automatic dependency major upgrade.
 - Pre-commit review: 0 tracked/unignored private env paths, 0 files matching configured private values; values were compared only in memory, never printed. Owned QA Chrome processes remaining: 0. User browser/profile, application auth/media code and Lab 5 were not modified.
+
+## Ex 3.1 - CI and agent instructions (2026-12-13)
+
+Start state: `main` / `d1c188a`, clean, two local commits ahead of origin. Scope now includes Ex 3.1 only beyond the earlier exercises; no Ex 3.2/Homework. No user changes were discarded. Provider adapters, ToolLoopAgent, 15-step budget, timeout/cleanup and SDK approval architecture are retained.
+
+| Requirement | Implementation / boundary | Status |
+| --- | --- | --- |
+| AGENTS.md | Setup for locked installs; stack/scope; required checks; tools and native approval rules; secrets; mock/live distinction; CI commands and PR rules | Updated |
+| Actual ESLint | Root lint runs ESLint 10.17.0 recommended JS/TS rules plus existing Oxlint. Isolated tooling uses typescript-eslint 8.75.0 with supported TS 6.0.3; application TS 7.0.2 is unchanged | Local lint PASS |
+| GitHub Actions | `.github/workflows/ci.yml`; official actions pinned to verified v7 SHAs; Ubuntu 24.04, Node 24.15.0, locked installs, read-only contents, deadline; push/PR/manual triggers | Workflow implemented; hosted execution not performed because this batch is not pushed |
+| Vitest and QA | Existing suites and mock-model approval fixture; real MCP stdio; no live inference or paid dependency | Existing scripts reused; explicit mock/real boundaries retained |
+| Playwright | `test:browser:ci` selects the existing feed UI test; independent port 5177 and no live service config; API fixture; local installed Chrome vs hosted Playwright Chromium | Local CI-mode browser run: 1 PASS, no live auth/upload writes |
+| Workflow check | Official actionlint 1.7.12 release binary; download checksum verified before execution; checks YAML, workflow fields, expressions and action inputs. ShellCheck/pyflakes unavailable and explicitly disabled locally; steps are direct npm commands | actionlint PASS (exit 0); not a hosted GitHub Actions run |
+
+Previous real MCP/browser evidence files remain available under `qa/evidence`. Ordinary CI Playwright fixture coverage is not substituted for those MCP calls. Real model inference is unperformed, not marked PASS and not a blocker for the accepted mock-based scope. No Ollama/model installation or API-credit purchase occurred. Known Mongoose runtime advisories and the existing 509.28 kB chunk remain outside this CI change.
+
+Remote already exists: `origin` points to https://github.com/nguyenntkpvnm21/24521198_NguyenThaiKhanhNguyen_LAB6. No push/dispatch was performed. After publishing is authorized, `git push origin main` uploads the workflow and triggers it; inspect the repository Actions page. Manual workflow_dispatch requires the workflow on the default branch and Actions enabled. No new remote/model secret setup is required.
+
+Final local verification for Ex 3.1: isolated ESLint `npm ci` PASS; `npm run typecheck` PASS; `npm run lint` PASS (ESLint plus Oxlint); `npm test` **57 PASS** (14 web + 11 API + 6 MCP + 26 QA); `npm run build` PASS; `npm run qa:scan` real stdio complete with 0 findings; `npm run qa:acceptance` PASS with mock model + real MCP (pending/reject/cancel 0 target writes, approve 1 exact fixture write, all connections closed); `npm run test:browser:ci` **1 PASS** in CI mode with installed local Chrome; actionlint **PASS**. The hosted Linux/Chromium job has not been executed; local results are not labelled as GitHub Actions PASS. Historical `qa/evidence/model-status.json` remains an optional live-CLI diagnostic, not a current acceptance blocker.
