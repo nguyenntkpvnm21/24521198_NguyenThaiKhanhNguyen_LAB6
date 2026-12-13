@@ -1,6 +1,6 @@
 # Lab 6
 
-Read project_rules.md, TASK_DECOMPOSITION.md, AI_FAILURE_AUDIT.md and README.md before changes. Scope: Ex 0.1 through Ex 3.1 and Sprint 1-3; no Ex 3.2 or Homework. Work only in this independent repository; never modify Lab 5. Preserve existing changes. Commit coherent changes; do not push this batch.
+Read project_rules.md, TASK_DECOMPOSITION.md, AI_FAILURE_AUDIT.md and README.md before changes. Scope: Ex 0.1 through Ex 3.1 and Sprint 1-3, plus Ex 3.2/live-defense preparation in README only. No Homework or new application features. Work only in this independent repository; never modify Lab 5. Preserve existing changes. The current user explicitly authorizes pushing main, monitoring hosted Actions, fixing genuine CI failures and publishing the acceptance/defense documentation. Never force-push, overwrite remote changes or weaken gates.
 
 Stack: React 19/createRoot, strict TypeScript 7, Vite/plain CSS; Express 5, Mongoose 8, Firebase, Cloudinary and Pusher. Dev-only QA CLI uses AI SDK 7 and the existing official MCP stdio server. No agent administration UI in the feed.
 
@@ -18,4 +18,4 @@ Native SDK user-approval must display the exact diff and digest first. Pending/r
 
 Secrets stay in ignored server env files. No credentials, tokens, private keys or raw provider errors in source, frontend, logs, fixtures, workflow or evidence. Do not send sensitive content to a model. Clearly distinguish mocks/fixtures from real MCP, browser and service calls. Do not claim full WCAG certification from static/partial checks.
 
-PR rules: describe final behavior and validation; state mock/live boundaries, unexecuted hosted CI and known dependency risks; keep task status accurate and record only observed AI mistakes. Check git diff/status for unrelated files and secret leaks. Keep Mongoose 8; no forced audit fixes, unsupported driver overrides or automatic major upgrades. No extra reports/screenshots. Publish only on a fresh explicit request for this scope.
+PR rules: describe final behavior and validation; state mock/live boundaries, the exact verified hosted-CI SHA/run and known dependency risks; keep task status accurate and record only observed AI mistakes. Check git diff/status for unrelated files and secret leaks. Keep Mongoose 8; no forced audit fixes, unsupported driver overrides or automatic major upgrades. No extra reports/screenshots. Publish within the explicit current authorization; recheck the remote and preserve remote history.

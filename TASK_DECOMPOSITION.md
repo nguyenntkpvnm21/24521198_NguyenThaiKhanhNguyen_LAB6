@@ -1,6 +1,6 @@
 # Lab 6 — Task decomposition
 
-Current scope: Ex 0.1 through Ex 3.1, Sprint 1-3. No Ex 3.2. No Homework. The earlier submission through Ex 2.1 remains historical; this new batch must not be pushed. Canonical filename: **TASK_DECOMPOSITION.md**.
+Current scope: Ex 0.1 through Ex 3.1, Sprint 1-3, plus Ex 3.2/live-defense README preparation only; no Homework. The latest user request authorizes main pushes and hosted CI verification without force or loss of remote changes. Canonical filename: **TASK_DECOMPOSITION.md**.
 
 **Nghiệm thu chức năng Ex 1.1, Ex 1.2 và Sprint 2: PASS bằng browser/dịch vụ thật.** API đã restart qua `npm run api`, mọi biến bắt buộc có mặt; health `ready`, `missing: []`. Không còn blocker cấu hình/upload. Rủi ro dependency Mongoose 8 còn mở, không đánh dấu npm audit sạch.
 
@@ -62,7 +62,7 @@ Người dùng đã yêu cầu push toàn bộ lịch sử từ khởi tạo đ�
 
 > Agent đã triển khai; kiểm thử điều phối/approval bằng mock model; MCP/browser đã gọi thật; chưa thực hiện inference model thật.
 
-Baseline was checked at `main` / `c30d79b`, clean and synchronized with origin before this batch. The supplied older summary was stale: committed evidence already closes real Cloudinary/MongoDB/two-tab upload, so it is not treated as a current blocker. No report work continues. Lab 5 is untouched; this batch is not pushed.
+Baseline was checked at `main` / `c30d79b`, clean and synchronized with origin before this batch. The supplied older summary was stale: committed evidence already closes real Cloudinary/MongoDB/two-tab upload, so it is not treated as a current blocker. No report work continues. Lab 5 is untouched. This records the pre-publication state; the later authorized push and hosted CI are recorded below.
 
 | Requirement | Implemented / evidence | Acceptance status |
 | --- | --- | --- |
@@ -80,7 +80,7 @@ Current browser scope is the running signed-out feed at http://127.0.0.1:5176/ (
 
 ### Final verification and local commits
 
-- Code/tooling commit: `de2c8c5` (`feat(qa): add SDK agent with scoped approvals and real MCP tooling`). Documentation/evidence is committed separately in this batch. No push.
+- Code/tooling commit: `de2c8c5` (`feat(qa): add SDK agent with scoped approvals and real MCP tooling`). Documentation/evidence was committed separately; this is the historical local-verification stage before the authorized publication recorded below.
 - Final sequential checks: `npm run typecheck`, `npm run lint`, `npm test`, `npm run build`: **PASS**. **57 tests** = 14 web + 11 API + 6 MCP + 26 QA. QA tests cover cumulative 15-step limit, pending/reject/cancel/approve, stale and substituted patches, secret/outside/link boundaries, recoverable tool/schema errors, deadline/cancellation, late connection cleanup and redacted close failures. Model and MCP doubles in unit tests are explicit; real stdio acceptance is separate.
 - `npm run qa:acceptance`: PASS with real MCP transports and scripted SDK model. Each approval run closed its MCP connection. Temporary synthetic fixtures were removed. `npm run qa:scan`: both real tools complete, 0 findings on the actual project after fixture cleanup.
 - Optional live-inference CLI `npm run qa` previously reported no configured model, 0 writes and liveModelVerified false. This is a recorded verification boundary, **not a blocker** for the agreed mock-based acceptance or CI. No Ollama installation, model download or API credit is needed. The existing provider adapter is retained.
@@ -95,13 +95,38 @@ Start state: `main` / `d1c188a`, clean, two local commits ahead of origin. Scope
 | --- | --- | --- |
 | AGENTS.md | Setup for locked installs; stack/scope; required checks; tools and native approval rules; secrets; mock/live distinction; CI commands and PR rules | Updated |
 | Actual ESLint | Root lint runs ESLint 10.17.0 recommended JS/TS rules plus existing Oxlint. Isolated tooling uses typescript-eslint 8.75.0 with supported TS 6.0.3; application TS 7.0.2 is unchanged | Local lint PASS |
-| GitHub Actions | `.github/workflows/ci.yml`; official actions pinned to verified v7 SHAs; Ubuntu 24.04, Node 24.15.0, locked installs, read-only contents, deadline; push/PR/manual triggers | Workflow implemented; hosted execution not performed because this batch is not pushed |
+| GitHub Actions | `.github/workflows/ci.yml`; official actions pinned to verified v7 SHAs; Ubuntu 24.04, Node 24.15.0, locked installs, read-only contents, deadline; push/PR/manual triggers | Hosted GitHub Actions PASS for `2241dfe6acedbb914733e2c61fff351305b57a57`; see run 49089956359 below |
 | Vitest and QA | Existing suites and mock-model approval fixture; real MCP stdio; no live inference or paid dependency | Existing scripts reused; explicit mock/real boundaries retained |
 | Playwright | `test:browser:ci` selects the existing feed UI test; independent port 5177 and no live service config; API fixture; local installed Chrome vs hosted Playwright Chromium | Local CI-mode browser run: 1 PASS, no live auth/upload writes |
 | Workflow check | Official actionlint 1.7.12 release binary; download checksum verified before execution; checks YAML, workflow fields, expressions and action inputs. ShellCheck/pyflakes unavailable and explicitly disabled locally; steps are direct npm commands | actionlint PASS (exit 0); not a hosted GitHub Actions run |
 
 Previous real MCP/browser evidence files remain available under `qa/evidence`. Ordinary CI Playwright fixture coverage is not substituted for those MCP calls. Real model inference is unperformed, not marked PASS and not a blocker for the accepted mock-based scope. No Ollama/model installation or API-credit purchase occurred. Known Mongoose runtime advisories and the existing 509.28 kB chunk remain outside this CI change.
 
-Remote already exists: `origin` points to https://github.com/nguyenntkpvnm21/24521198_NguyenThaiKhanhNguyen_LAB6. No push/dispatch was performed. After publishing is authorized, `git push origin main` uploads the workflow and triggers it; inspect the repository Actions page. Manual workflow_dispatch requires the workflow on the default branch and Actions enabled. No new remote/model secret setup is required.
+Remote verified: `origin` points to https://github.com/nguyenntkpvnm21/24521198_NguyenThaiKhanhNguyen_LAB6. After explicit user authorization, fetched remote main, confirmed it was an ancestor, and ran `git push origin main` successfully. No force, remote overwrite, new remote or model secret setup was needed. The actual push-triggered hosted CI result is recorded below.
 
-Final local verification for Ex 3.1: isolated ESLint `npm ci` PASS; `npm run typecheck` PASS; `npm run lint` PASS (ESLint plus Oxlint); `npm test` **57 PASS** (14 web + 11 API + 6 MCP + 26 QA); `npm run build` PASS; `npm run qa:scan` real stdio complete with 0 findings; `npm run qa:acceptance` PASS with mock model + real MCP (pending/reject/cancel 0 target writes, approve 1 exact fixture write, all connections closed); `npm run test:browser:ci` **1 PASS** in CI mode with installed local Chrome; actionlint **PASS**. The hosted Linux/Chromium job has not been executed; local results are not labelled as GitHub Actions PASS. Historical `qa/evidence/model-status.json` remains an optional live-CLI diagnostic, not a current acceptance blocker.
+Final local verification for Ex 3.1: isolated ESLint `npm ci` PASS; `npm run typecheck` PASS; `npm run lint` PASS (ESLint plus Oxlint); `npm test` **57 PASS** (14 web + 11 API + 6 MCP + 26 QA); `npm run build` PASS; `npm run qa:scan` real stdio complete with 0 findings; `npm run qa:acceptance` PASS with mock model + real MCP (pending/reject/cancel 0 target writes, approve 1 exact fixture write, all connections closed); `npm run test:browser:ci` **1 PASS** in CI mode with installed local Chrome; actionlint **PASS**. These are local results; hosted Linux/Chromium subsequently passed separately for the exact SHA/run below. Historical `qa/evidence/model-status.json` remains an optional live-CLI diagnostic, not a current acceptance blocker.
+
+## Published Ex 3.1 acceptance and Ex 3.2 preparation (2026-12-13)
+
+- Starting state: main at `2241dfe6acedbb914733e2c61fff351305b57a57`, working tree clean, correct fetch/push origin, three local commits ahead. Fetched origin/main and checked ancestry before normal `git push origin main`; remote advanced from c30d79b to 2241dfe. No remote changes overwritten.
+- **Actual hosted run:** [Lab 6 CI / 49089956359](https://github.com/nguyenntkpvnm21/24521198_NguyenThaiKhanhNguyen_LAB6/actions/runs/49089956359), exact head SHA `2241dfe6acedbb914733e2c61fff351305b57a57`, push event, main branch, workflow `.github/workflows/ci.yml`, job `checks`, conclusion **success**. GitHub REST runs/jobs responses were used; gh was not installed.
+
+| GitHub-hosted gate | Observed conclusion |
+| --- | --- |
+| Checkout and Node setup | success |
+| Application, MCP, QA and isolated ESLint locked installs | success (all four) |
+| Typecheck | success |
+| ESLint + Oxlint | success |
+| Vitest | success |
+| Build | success |
+| Real MCP stdio scans | success |
+| SDK mock-model approval fixture + real MCP stdio | success |
+| Install Playwright Chromium | success |
+| Playwright fixture UI regression | success |
+| Post-job cleanup / complete job | success |
+
+All conclusions above are from completed hosted job steps, not local results. No failure occurred in the implementation acceptance run, so no CI workaround/fix was introduced. The preserved unit/approval tests use the existing mock model; no live model inference is claimed. Hosted fixture Playwright does not repeat real auth/upload or establish new MCP-browser evidence. Existing actual MCP/browser evidence remains under qa/evidence.
+
+README now maps the six groups from Lab 6 Web.pptx slide 16 to existing code, gives the requested 60s architecture/upload/security + 60s AI debugging/verification + 60s code/commit script, and includes dedup/cleanup/Zod/stdio/agent limits/approval/mock-limit questions. Ex 3.2 is **preparation documented**, not a claim that an oral defense occurred. No Homework, framework, database or new feature was added.
+
+Remaining boundaries/risks: real model inference remains unperformed by agreement; prior browser trace has no INP; lazy-image dimension issue and 509.28 kB chunk remain unchanged; the previously documented two critical runtime Mongoose/driver audit entries remain open. Functional CI success does not clear these advisories. Documentation commits after the implementation SHA trigger separate CI; the implementation run remains pinned above and the latest published run is checked before reporting completion.

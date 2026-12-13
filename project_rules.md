@@ -1,6 +1,6 @@
 # Project rules — Lab 6
 
-- Scope: Ex 0.1-3.1, Sprint 1-3; no Ex 3.2; no Homework, Redis, queues, roles or moderation. The latest request authorizes local implementation and commits, not push.
+- Scope: Ex 0.1-3.1, Sprint 1-3, and Ex 3.2/live-defense README preparation only; no Homework, Redis, queues, roles, moderation or new frameworks/features. The latest user request authorizes main pushes, real Actions acceptance, necessary CI fixes and documentation. No force-push or remote-history overwrite.
 - Stack: React 19/createRoot, strict TypeScript, Vite, plain CSS; Express 5, Mongoose 8, Firebase Modular/Admin, Zod, Pusher; independent TypeScript MCP stdio package. Independent dev-only QA package: AI SDK 7, local Ollama by default, actual MCP clients.
 - Keep Lab 5 files, data and services untouched. Use lab6 database, lab6_posts/lab6_upload_intents collections, lab6-evidence channel and server-controlled lab6 media prefix.
 - Secrets belong only in ignored server environment files. VITE_* is public. Never log tokens, credentials or raw provider errors. Track only placeholder .env.example.
@@ -10,7 +10,7 @@
 - Realtime: one publishing path after MongoDB persistence, from the create route. No Change Stream claim. Failed publication must not turn a saved post into an apparent failed write; duplicates must stay idempotent. No event-driven feed refetch.
 - MCP: official SDK/API only; stdout protocol, stderr diagnostics. Read-only tools, fixed repository root, no traversal/symlinks, bounded text files, redacted findings. Static accessibility checks are limited, not WCAG certification.
 - Keep meaningful regression tests; reproduce observed failures before fixing where practical. Run typecheck/lint/test/build for web/API/MCP and real stdio client calls. Distinguish doubles, browser checks and real services in TASK_DECOMPOSITION.md.
-- Commit coherent groups, preserve existing changes, update task status and observed-failure audit. Earlier push authorization covered Ex 2.1 only; do not push this batch. Report creation is cancelled.
+- Commit coherent groups, preserve existing changes, update task status and observed-failure audit. Current authorization includes the existing Lab 6 commits and necessary CI fixes/documentation on main; retain all remote changes and all verification gates. Report creation is cancelled.
 
 - Reload configuration operationally with npm run api after env edits; wait for /api/v2/health ready. Report required variable names/presence only. Do not diagnose by dumping signatures, request headers, provider responses or env values.
 - Live upload acceptance is explicit opt-in (LAB6_LIVE_UPLOAD=1 plus server env). Use safe illustrative PNGs and genuine services; retain the successful Demo post for user screenshots, clean disposable test accounts and test-owned rejected assets. Never delete unrelated records/assets or modify Lab 5.
