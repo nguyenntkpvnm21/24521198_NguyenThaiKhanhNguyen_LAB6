@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-13",
+  "transport": "official MCP client -> stdio child process -> existing Lab 6 MCP server",
+  "model": "AI SDK MockLanguageModelV4, scripted test double",
+  "liveModelVerified": false,
+  "advertisedOutputSchemas": true,
+  "scanners": {
+    "syntheticCredentialDetected": true,
+    "componentCodes": [
+      "CLICKABLE_DIV",
+      "BUTTON_WITHOUT_NAME"
+    ],
+    "structuredContentMatchesSchema": true,
+    "invalidInputRejected": true,
+    "recoverableLimitIsError": true,
+    "subsequentCallSucceeded": true
+  },
+  "approval": [
+    {
+      "decision": "pending",
+      "status": "pending",
+      "targetWrites": 0,
+      "expectedBytes": true,
+      "steps": 3,
+      "realMcpTools": [
+        "check_env_leaks",
+        "audit_wcag_buttons"
+      ],
+      "connectionClosed": true
+    },
+    {
+      "decision": "reject",
+      "status": "completed",
+      "targetWrites": 0,
+      "expectedBytes": true,
+      "steps": 4,
+      "realMcpTools": [
+        "check_env_leaks",
+        "audit_wcag_buttons"
+      ],
+      "connectionClosed": true
+    },
+    {
+      "decision": "cancel",
+      "status": "cancelled",
+      "targetWrites": 0,
+      "expectedBytes": true,
+      "steps": 3,
+      "realMcpTools": [
+        "check_env_leaks",
+        "audit_wcag_buttons"
+      ],
+      "connectionClosed": true
+    },
+    {
+      "decision": "approve",
+      "status": "completed",
+      "targetWrites": 1,
+      "expectedBytes": true,
+      "steps": 4,
+      "realMcpTools": [
+        "check_env_leaks",
+        "audit_wcag_buttons"
+      ],
+      "connectionClosed": true
+    }
+  ],
+  "fixtureCleanup": true
+}

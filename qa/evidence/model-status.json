@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-13",
+  "sdk": "ai@7.1.5",
+  "protocolAdapter": "@ai-sdk/openai@4.0.134",
+  "providerDefault": "ollama (loopback only)",
+  "liveModelVerified": false,
+  "missingEnvironmentVariables": ["QA_MODEL"],
+  "localServiceReachable": false,
+  "blocker": "No Ollama installation/service or configured local model was found. No paid API call was made or required.",
+  "scopeOfOtherEvidence": "SDK approval tests use scripted MockLanguageModelV4. MCP stdio and browser MCP evidence use real transports and browser."
+}

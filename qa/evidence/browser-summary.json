@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-13",
+  "url": "http://127.0.0.1:5176/",
+  "browser": "owned headless Chrome; isolated throwaway user-data-dir; never attached to user Chrome/profile",
+  "transports": [
+    "Playwright MCP 0.0.87 via stdio + CDP",
+    "Chrome DevTools MCP 1.16.0 via stdio + same CDP"
+  ],
+  "accessibilitySnapshotCaptured": true,
+  "domAuditFile": "qa/evidence/playwright-dom-audit.txt",
+  "traceCaptured": true,
+  "traceFile": "qa/.runtime/performance-trace.json.gz (ignored, private raw trace)",
+  "metrics": {
+    "LCP_ms": 1221,
+    "CLS": 0,
+    "INP_ms": null
+  },
+  "INP_note": "Not measured: navigation trace has no qualifying user interaction; no synthetic value supplied.",
+  "limitations": "Development build on this machine, single navigation, signed-out feed only. Snapshot/DOM checks are not full WCAG certification. Raw trace stays ignored; published evidence is redacted."
+}

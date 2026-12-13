@@ -1,6 +1,6 @@
 # Lab 6 — Task decomposition
 
-Phạm vi: Ex 0.1 → Ex 2.1, gồm Sprint 1–2. Không Ex 2.2+, Sprint 3, Homework. Tên chuẩn: **TASK_DECOMPOSITION.md**.
+Current scope: Ex 0.1 through Ex 2.2, Sprint 1-3. No Homework. The earlier submission through Ex 2.1 remains historical; this new batch must not be pushed. Canonical filename: **TASK_DECOMPOSITION.md**.
 
 **Nghiệm thu chức năng Ex 1.1, Ex 1.2 và Sprint 2: PASS bằng browser/dịch vụ thật.** API đã restart qua `npm run api`, mọi biến bắt buộc có mặt; health `ready`, `missing: []`. Không còn blocker cấu hình/upload. Rủi ro dependency Mongoose 8 còn mở, không đánh dấu npm audit sạch.
 
@@ -54,6 +54,33 @@ Không còn blocker nghiệm thu chức năng trong phạm vi Ex 0.1–2.1. Rủ
 
 Quy tắc: project_rules.md. Lỗi AI thực sự: AI_FAILURE_AUDIT.md. Setup, live-test command và audit nguồn chính thức: README.md.
 
-## Nộp bài qua GitHub
+## GitHub submission through Ex 2.1 (historical)
 
 Người dùng đã yêu cầu push toàn bộ lịch sử từ khởi tạo đến hết Ex 2.1 lên nhánh main của https://github.com/nguyenntkpvnm21/24521198_NguyenThaiKhanhNguyen_LAB6. Không có Ex 2.2/Sprint 3/Homework. Chỉ .env.example placeholder được theo dõi; các env riêng tư, node_modules và build outputs bị ignore. Kiểm tra trước push: 93 blobs trong lịch sử, 0 private env path và 0 match với secret đang cấu hình; không in giá trị. Kết quả chức năng và rủi ro npm audit giữ nguyên như các phần trên.
+
+## Ex 2.2 and Sprint 3 - current batch (2026-12-13)
+
+Baseline was checked at `main` / `c30d79b`, clean and synchronized with origin before this batch. The supplied older summary was stale: committed evidence already closes real Cloudinary/MongoDB/two-tab upload, so it is not treated as a current blocker. No report work continues. Lab 5 is untouched; this batch is not pushed.
+
+| Requirement | Implemented / evidence | Acceptance status |
+| --- | --- | --- |
+| Ex 2.2 agent SDK/tool loop | AI SDK 7.1.5 ToolLoopAgent, current v7 approval policy, 15 cumulative steps, deadline, redacted recoverable MCP errors, finally cleanup; CLI only | Implementation and scripted SDK regression PASS. **Live model not verified**, no local Ollama model/service configured; missing `QA_MODEL`. No OpenAI credits required |
+| Existing audit tools through real transport | Official MCP client 2.5.0, child stdio, actual list/call, output schema validation; no new MCP tools | PASS real MCP, independently of model availability |
+| Approval gate | SDK approval request/response, exact reviewed diff digest, target bounds and base SHA-256, second check before write | PASS SDK + real MCP with scripted model: pending/reject/cancel 0 writes; approve 1 exact fixture write. No deliberate faults/patches in app source |
+| Scanner negative fixtures | Synthetic random credential and bad temporary JSX; generated under ignored runtime fixture directory then removed | PASS real stdio: credential detected; CLICKABLE_DIV and BUTTON_WITHOUT_NAME; structuredContent matches schema; finding-limit isError true, later valid call succeeds |
+| Playwright MCP | Actual 0.0.87 stdio server + owned Chrome CDP; snapshot and DOM evaluation | PASS signed-out running feed. Visible buttons named, two upload controls labelled, h1/h2/h3 structure. Not a complete WCAG audit |
+| Chrome DevTools MCP | Actual 1.16.0 stdio + same isolated Chrome, console/network/performance trace | PASS. LCP 1221 ms; CLS 0.00; INP unavailable. No console errors/failed requests in capture; API 304 and persisted CDN images 200. Non-blocking issue: lazy images need explicit dimensions (3) |
+| Sprint 3 complete acceptance | MCP, scanner fixtures, schema/isError/recovery, SDK approval and browser evidence are real where labelled; setup/tool/PR rules updated | Independent requirements PASS; **overall model-driven agent acceptance remains incomplete** until a real configured tool-capable model runs. Scripted analysis is never marked live PASS |
+
+Evidence files: `qa/evidence/sprint3-acceptance.json`, `model-status.json`, `playwright-accessibility.txt`, `playwright-dom-audit.txt`, `devtools-console.txt`, `devtools-network.txt`, `devtools-performance.txt`, `browser-summary.json`. Raw trace: `qa/.runtime/performance-trace.json.gz` (ignored, not committed). Fixtures, browser profile, node_modules, build outputs and all private env files are not committed.
+
+Current browser scope is the running signed-out feed at http://127.0.0.1:5176/ (Dòng bằng chứng / Đăng bằng chứng). No auth or cloud writes were repeated because application/auth/media code is unaffected. Original live service acceptance above remains historical evidence. The npm runtime advisory risk above remains open; QA package install reported 0 vulnerabilities.
+
+### Final verification and local commits
+
+- Code/tooling commit: `de2c8c5` (`feat(qa): add SDK agent with scoped approvals and real MCP tooling`). Documentation/evidence is committed separately in this batch. No push.
+- Final sequential checks: `npm run typecheck`, `npm run lint`, `npm test`, `npm run build`: **PASS**. **57 tests** = 14 web + 11 API + 6 MCP + 26 QA. QA tests cover cumulative 15-step limit, pending/reject/cancel/approve, stale and substituted patches, secret/outside/link boundaries, recoverable tool/schema errors, deadline/cancellation, late connection cleanup and redacted close failures. Model and MCP doubles in unit tests are explicit; real stdio acceptance is separate.
+- `npm run qa:acceptance`: PASS with real MCP transports and scripted SDK model. Each approval run closed its MCP connection. Temporary synthetic fixtures were removed. `npm run qa:scan`: both real tools complete, 0 findings on the actual project after fixture cleanup.
+- `npm run qa`: intentionally **blocked**, reports provider ollama, missing `QA_MODEL`, targetWrites 0 and liveModelVerified false. Local Ollama service/model unavailable. Paid credentials are not required; no fake model response was substituted.
+- Current audits: root **2 critical** (unchanged Mongoose/driver runtime path above); independent QA package **0 vulnerabilities**. Build retains unchanged 509.28 kB web chunk. No automatic dependency major upgrade.
+- Pre-commit review: 0 tracked/unignored private env paths, 0 files matching configured private values; values were compared only in memory, never printed. Owned QA Chrome processes remaining: 0. User browser/profile, application auth/media code and Lab 5 were not modified.

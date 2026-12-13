@@ -1,7 +1,7 @@
 # Project rules — Lab 6
 
-- Scope: Ex 0.1–2.1, Sprint 1–2 only; no Ex 2.2+, Sprint 3, Homework, Redis, queues, roles or moderation.
-- Stack: React 19/createRoot, strict TypeScript, Vite, plain CSS; Express 5, Mongoose 8, Firebase Modular/Admin, Zod, Pusher; independent TypeScript MCP stdio package.
+- Scope: Ex 0.1-2.2, Sprint 1-3; no Homework, Redis, queues, roles or moderation. The latest request authorizes local implementation and commits, not push.
+- Stack: React 19/createRoot, strict TypeScript, Vite, plain CSS; Express 5, Mongoose 8, Firebase Modular/Admin, Zod, Pusher; independent TypeScript MCP stdio package. Independent dev-only QA package: AI SDK 7, local Ollama by default, actual MCP clients.
 - Keep Lab 5 files, data and services untouched. Use lab6 database, lab6_posts/lab6_upload_intents collections, lab6-evidence channel and server-controlled lab6 media prefix.
 - Secrets belong only in ignored server environment files. VITE_* is public. Never log tokens, credentials or raw provider errors. Track only placeholder .env.example.
 - Validate boundary data with Zod. Verify Bearer ID tokens with Firebase Admin; derive authorUid and username from verified identity, never client claims.
@@ -10,9 +10,15 @@
 - Realtime: one publishing path after MongoDB persistence, from the create route. No Change Stream claim. Failed publication must not turn a saved post into an apparent failed write; duplicates must stay idempotent. No event-driven feed refetch.
 - MCP: official SDK/API only; stdout protocol, stderr diagnostics. Read-only tools, fixed repository root, no traversal/symlinks, bounded text files, redacted findings. Static accessibility checks are limited, not WCAG certification.
 - Keep meaningful regression tests; reproduce observed failures before fixing where practical. Run typecheck/lint/test/build for web/API/MCP and real stdio client calls. Distinguish doubles, browser checks and real services in TASK_DECOMPOSITION.md.
-- Commit coherent groups, update the task table and observed-failure audit; push only on explicit user request. The current submission request authorizes publishing all completed work through Ex 2.1. No duplicate reports or unsolicited evidence screenshots.
+- Commit coherent groups, preserve existing changes, update task status and observed-failure audit. Earlier push authorization covered Ex 2.1 only; do not push this batch. Report creation is cancelled.
 
 - Reload configuration operationally with npm run api after env edits; wait for /api/v2/health ready. Report required variable names/presence only. Do not diagnose by dumping signatures, request headers, provider responses or env values.
 - Live upload acceptance is explicit opt-in (LAB6_LIVE_UPLOAD=1 plus server env). Use safe illustrative PNGs and genuine services; retain the successful Demo post for user screenshots, clean disposable test accounts and test-owned rejected assets. Never delete unrelated records/assets or modify Lab 5.
 - Record actual post ID and boolean MongoDB owner/media comparisons, measured XHR progress, CDN/reload, two-tab event/card counts and event-driven GET count. Separate provider/SDK doubles from real evidence. Keep diagnostics redacted on failure.
 - Dependency review must include runtime path, affected versions and official advisory references. Keep Mongoose 8 unless scope changes; no audit fix --force, major upgrade, or unsupported driver override. The current two critical entries remain open because the declared ~6.20.0 driver range has no full compatible fix. Functional acceptance does not close that risk. Leave the 509 kB chunk unchanged for this task.
+
+- QA: use a supported SDK tool loop and native approval policy. Maximum 15 cumulative model steps, bounded timeout, no default approval, and transport/browser cleanup. Do not claim live model PASS without a configured model and actual model output. Local Ollama is the default; paid API use is optional, never an assumed prerequisite.
+- Patch tools: show exact diff/digest; pending/reject/cancel means zero target writes. Only approved exact single-file existing-text patches inside the repo; block private env/secret files, traversal, links, stale bases and digest changes. No shell tool and no automatic source edits for demos. Keep demo faults in generated ignored fixtures and clean them afterward.
+- Preserve the existing two-tool MCP surface. QA read/apply are local SDK tools, not extra MCP server features. Exclude browser .runtime profiles from scanning; continue scanning source fixtures. stdout is MCP protocol only, stderr diagnostics; validate structuredContent/outputSchema and recoverable isError.
+- Browser acceptance must use actual Playwright MCP and Chrome DevTools MCP via stdio. Use an owned isolated browser/profile; do not disturb existing login/storage. Retain raw trace only in ignored runtime storage and redact shared evidence. Report measured metrics only; unavailable INP stays unmeasured. Ordinary Playwright tests do not prove MCP use.
+- Required checks now include QA source/tests: npm run typecheck, npm run lint, npm test, npm run build. PRs describe final behavior, validation and remaining blockers; distinguish test doubles from actual MCP/model/browser/services. Do not repeat unaffected auth or create paid resources/model downloads without need.

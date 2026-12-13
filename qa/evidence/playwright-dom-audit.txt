@@ -1,0 +1,101 @@
+### Result
+{
+  "headings": [
+    {
+      "level": 1,
+      "text": "Mỗi dữ kiện,một góc nhìn."
+    },
+    {
+      "level": 2,
+      "text": "Nhật ký sự kiện"
+    },
+    {
+      "level": 3,
+      "text": "Ghi nhận ban đầu"
+    },
+    {
+      "level": 3,
+      "text": "Đối chiếu nguồn"
+    },
+    {
+      "level": 3,
+      "text": "Bổ sung ngữ cảnh"
+    },
+    {
+      "level": 3,
+      "text": "Chờ xác minh"
+    },
+    {
+      "level": 2,
+      "text": "Dòng bằng chứng"
+    },
+    {
+      "level": 3,
+      "text": "Lab 6 report demo"
+    },
+    {
+      "level": 3,
+      "text": "Lab 6 nghiệm thu · Demo"
+    },
+    {
+      "level": 2,
+      "text": "Đăng bằng chứng"
+    }
+  ],
+  "buttons": [
+    {
+      "name": "Đăng nhập",
+      "disabled": false
+    },
+    {
+      "name": "Đăng ký",
+      "disabled": false
+    },
+    {
+      "name": "♡ Like",
+      "disabled": false
+    },
+    {
+      "name": "✓ Verify",
+      "disabled": false
+    },
+    {
+      "name": "Chia sẻ bài viết của Lab 6 report demo",
+      "disabled": false
+    },
+    {
+      "name": "♡ Like",
+      "disabled": false
+    },
+    {
+      "name": "✓ Verify",
+      "disabled": false
+    },
+    {
+      "name": "Chia sẻ bài viết của Lab 6 nghiệm thu · Demo",
+      "disabled": false
+    },
+    {
+      "name": "Đăng bằng chứng ↗",
+      "disabled": true
+    }
+  ],
+  "inputs": [
+    {
+      "type": "textarea",
+      "name": "Mô tả / ngữ cảnh",
+      "required": true
+    },
+    {
+      "type": "file",
+      "name": "Ảnh đính kèm",
+      "required": true
+    }
+  ],
+  "unnamedVisibleButtons": 0,
+  "unlabeledVisibleInputs": 0
+}
+### Ran Playwright code
+```js
+await page.evaluate('() => {\n    const visible = e => !!(e.getClientRects().length);\n    const name = e => e.getAttribute(\'aria-label\') || (e.getAttribute(\'aria-labelledby\') || \'\').split(/\\s+/).map(id => document.getElementById(id)?.textContent || \'\').join(\' \').trim() || e.textContent?.trim() || e.getAttribute(\'title\') || \'\';\n    return { headings: [...document.querySelectorAll(\'h1,h2,h3,h4,h5,h6\')].filter(visible).map(e => ({level:Number(e.tagName[1]),text:e.textContent?.trim()})), buttons:[...document.querySelectorAll(\'button\')].filter(visible).map(e => ({name:name(e),disabled:e.disabled})), inputs:[...document.querySelectorAll(\'input,textarea,select\')].filter(visible).map(e => ({type:e.type || e.tagName,name:e.getAttribute(\'aria-label\') || [...(e.labels || [])].map(l => l.textContent?.trim()).join(\' \') || \'\',required:e.required})), unnamedVisibleButtons:[...document.querySelectorAll(\'button\')].filter(e => visible(e) && !name(e)).length, unlabeledVisibleInputs:[...document.querySelectorAll(\'input,textarea,select\')].filter(e => visible(e) && !e.getAttribute(\'aria-label\') && !(e.labels?.length) && !e.getAttribute(\'aria-labelledby\')).length };\n  }');
+```

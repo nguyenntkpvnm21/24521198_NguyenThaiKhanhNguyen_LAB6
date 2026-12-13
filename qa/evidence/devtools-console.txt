@@ -1,0 +1,6 @@
+## Console messages
+Showing 1-4 of 4 (Page 1 of 1).
+msgid=1 [debug] [vite] connecting... (1 args)
+msgid=2 [debug] [vite] connected. (1 args)
+msgid=3 [info] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold (2 args)
+msgid=4 [issue] Lazy-loaded images should have explicit dimensions (count: 3)

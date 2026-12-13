@@ -1,0 +1,56 @@
+The raw trace data was saved to D:\web-lab-6\lab6\qa\.runtime\performance-trace.json.gz.
+The performance trace has been stopped.
+## Summary of Performance trace findings:
+URL: http://127.0.0.1:5176/
+Trace bounds: {min: 69788203692µs, max: 69794423979µs}
+CPU throttling: 1x
+Network throttling: none
+
+# Available insight sets
+
+The following is a list of insight sets. An insight set covers a specific part of the trace, split by navigations. The insights within each insight set are specific to that part of the trace. Be sure to consider the insight set id and bounds when calling functions. If no specific insight set or navigation is mentioned, assume the user is referring to the first one.
+
+## insight set id: NAVIGATION_0
+
+URL: http://127.0.0.1:5176/
+Bounds: {min: 69788211446µs, max: 69794423979µs}
+Metrics (lab / observed):
+  - LCP: 1221 ms, event: (eventKey: r-12761, ts: 69789432319), nodeId: 76
+  - LCP breakdown:
+    - TTFB: 8 ms, bounds: {min: 69788211446µs, max: 69788219683µs}
+    - Render delay: 1,213 ms, bounds: {min: 69788219683µs, max: 69789432319µs}
+  - CLS: 0.00, event: (eventKey: c-18544, ts: 69789711722)
+Metrics (field / real users): n/a – no data for this page in CrUX
+Available insights:
+  - insight name: LCPBreakdown
+    description: Each [subpart has specific improvement strategies](https://developer.chrome.com/docs/performance/insights/lcp-breakdown). Ideally, most of the LCP time should be spent on loading the resources, not within delays.
+    relevant trace bounds: {min: 69788211446µs, max: 69789432319µs}
+    example question: Help me optimize my LCP score
+    example question: Which LCP subpart was most problematic?
+    example question: What can I do to reduce the LCP time for this page load?
+  - insight name: CLSCulprits
+    description: Layout shifts occur when elements move absent any user interaction. [Investigate the causes of layout shifts](https://developer.chrome.com/docs/performance/insights/cls-culprit), such as elements being added, removed, or their fonts changing as the page loads.
+    relevant trace bounds: {min: 69789711722µs, max: 69790711722µs}
+    example question: Help me optimize my CLS score
+    example question: How can I prevent layout shifts on this page?
+  - insight name: NetworkDependencyTree
+    description: [Avoid chaining critical requests](https://developer.chrome.com/docs/performance/insights/network-dependency-tree) by reducing the length of chains, reducing the download size of resources, or deferring the download of unnecessary resources to improve page load
+    relevant trace bounds: {min: 69788212332µs, max: 69789521484µs}
+    example question: How do I optimize my network dependency tree?
+  - insight name: DOMSize
+    description: A large DOM can increase the duration of style calculations and layout reflows, impacting page responsiveness. A large DOM will also increase memory usage. [Learn how to avoid an excessive DOM size](https://developer.chrome.com/docs/performance/insights/dom-size).
+    relevant trace bounds: {min: 69789101784µs, max: 69789395645µs}
+    example question: How can I reduce the size of my DOM?
+
+# Custom tracks
+
+The following is a list of custom tracks or track groups from the extensibility API.
+
+## Group: Scheduler ⚛
+
+  - Track: Blocking
+  - Track: Transition
+  - Track: Suspense
+  - Track: Idle
+
+## Track: Components ⚛

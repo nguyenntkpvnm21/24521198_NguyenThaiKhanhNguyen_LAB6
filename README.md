@@ -1,6 +1,6 @@
 # Lab 6 · Justice Journal
 
-React 19/createRoot + TypeScript strict + Vite/CSS, Firebase Modular/Admin, Zod, Express 5, Mongoose 8, Cloudinary signed direct upload, Pusher Channels. Phạm vi: Ex 0.1–2.1, Sprint 1–2; không Ex 2.2+, Sprint 3, Homework.
+React 19/createRoot + strict TypeScript + Vite/CSS, Firebase Modular/Admin, Express 5, Mongoose 8, Cloudinary signed direct upload, Pusher Channels. Current scope: Ex 0.1-2.2 and Sprint 1-3; no Homework. This batch is local only, not pushed.
 
 ## Setup và chạy
 
@@ -9,6 +9,7 @@ Node.js 24, npm, Chrome (hoặc đặt `LAB6_BROWSER_PATH`):
 ```powershell
 npm ci
 npm --prefix mcp ci
+npm --prefix qa ci
 ```
 
 Tạo `.env.local` cho các biến `VITE_*`, `.env.server.local` cho phần server; xem tên biến/placeholder ở `.env.example`. Không ghi đè file cấu hình đang có. Chạy hai terminal:
@@ -33,10 +34,10 @@ Firebase Console → Authentication → Sign-in method: bật Email/Password; Au
 ## Kiểm chứng
 
 ```powershell
-npm run typecheck   # web + API/scripts + MCP
-npm run lint        # web/API + MCP
+npm run typecheck   # web + API/scripts + MCP + QA
+npm run lint        # web/API + MCP + QA
 npm test            # web + API + MCP; MCP test gọi subprocess stdio thật
-npm run build       # dist/, dist-server/, mcp/dist/
+npm run build       # dist/, dist-server/, mcp/dist/, qa/dist/
 npm run test:browser
 ```
 
@@ -107,3 +108,30 @@ Hai mục critical đều thuộc runtime (`npm audit --omit=dev` vẫn báo 2),
 Registry kiểm tra hiện tại: Mongoose 8 mới nhất là 8.24.13, khai báo mongodb `~6.20.0`; chỉ có 6.20.0 trong range tương thích đã khai báo. Driver 6.22.0 vá riêng timeout, ngoài range đó và không xử lý toàn bộ advisory. Không override driver để tự nhận đã sửa. npm gợi ý Mongoose 9.13.4 (mongodb `~7.9`) nhưng thay đổi major chưa được cho phép; không chạy `npm audit fix --force`, không đổi package/lock chỉ để che cảnh báo. Trạng thái cuối vẫn 2 critical entries, cần quyết định dependency ở đầu việc riêng.
 
 Build web vẫn có cảnh báo chunk 509.28 kB; build PASS và chunk chưa được tối ưu theo yêu cầu. Bằng chứng chức năng PASS không thay thế việc xử lý security dependency.
+
+## QA agent and Sprint 3 (Ex 2.2)
+
+The dev CLI lives in `qa/`; it adds no feed/admin screens. Versions verified against installed declarations and official docs: `ai` **7.1.5**, `@ai-sdk/openai` **4.0.134**, MCP client **2.5.0**, Playwright MCP **0.0.87**, Chrome DevTools MCP **1.16.0**. The OpenAI-named adapter implements the compatible chat protocol for **local Ollama**; its name does not imply a paid OpenAI request. The default endpoint is loopback and remote Ollama URLs are blocked. No model ID is hardcoded.
+
+```powershell
+npm --prefix qa ci
+npm run build
+npm run qa:scan        # real existing MCP server; no model needed
+npm run qa:acceptance  # real MCP + scripted SDK model/approval decisions, temporary fixture only
+npm run qa:browser    # actual Playwright MCP + Chrome DevTools MCP; API/web must be running
+npm run qa            # live model CLI; reports blocked if model is not configured
+```
+
+For a local model, install/start Ollama separately and choose an already installed model that supports tool calling. Put `QA_PROVIDER=ollama` and `QA_MODEL=<installed model identifier>` in ignored `.env.qa.local`; `QA_OLLAMA_URL` is optional (default `http://127.0.0.1:11434/v1`). No paid key or credits are needed for this local route. No Ollama service/model was available on this machine during acceptance: **live model reasoning/tool selection is NOT verified**. The only missing environment variable for the default route is `QA_MODEL`; the local model service is also a prerequisite. No model download or paid call was performed. `QA_PROVIDER=openai` is an optional explicit configuration and would additionally require `OPENAI_API_KEY`; it is not required for this assignment implementation.
+
+The agent uses `ToolLoopAgent`, `isStepCount`, native `toolApproval: { apply_reviewed_patch: 'user-approval' }`, `tool-approval-request`, and `tool-approval-response` from SDK 7. It calls the two existing audit tools over real stdio, validates structured content, and can read a bounded safe text file to obtain its base hash before proposing a unified diff. This SDK's per-tool `needsApproval` is deprecated and is not used. The cumulative budget is 15 model steps across approval resumes, no retries, a default 60-second run deadline (hard cap 120 seconds), bounded MCP requests, and cleanup in finally.
+
+A patch pauses in the SDK before execution. The CLI prints the exact diff and SHA-256 review digest; approval requires typing `approve <digest>` in the interactive terminal. `reject`, `cancel`, non-interactive stdin or no answer never grants permission. Pending is cancelled safely when the CLI exits; there is no silent background application or persisted approval. Only one existing safe project text file is supported per proposal. Traversal, outside paths, symlinks/hard links, private/credential files, oversized/binary content, changed base bytes and digest substitutions are blocked. A resumed approved call rechecks the target immediately before writing. No creates/deletes/renames or shell execution are exposed. Demo fixture creation/cleanup is separate from measured target-file writes.
+
+Evidence under [`qa/evidence/`](qa/evidence/): real scanner fixture detections/schema/error recovery and SDK pending/reject/cancel **0 target writes**, approve **1 exact target write**; a genuine Playwright MCP accessibility snapshot plus limited DOM inspection; genuine DevTools MCP console/network output and trace summary. Scripted `MockLanguageModelV4` is labelled explicitly throughout and is not a live model result. Browser runners launch an owned headless Chrome profile under ignored `qa/.runtime`, attach both MCP servers only to that browser, then close clients and that owned browser. They do not attach to the user's Chrome/session. Raw performance trace stays in ignored `qa/.runtime/performance-trace.json.gz`; published summaries redact sensitive URL fields. Chrome usage statistics/CrUX requests are disabled.
+
+Measured development navigation: **LCP 1221 ms, CLS 0.00; INP not measured** (no qualifying interaction in this trace). Snapshot/DOM review found named visible buttons, labels on the two visible upload inputs and one h1 with structured h2/h3 headings. No console error or failed network request in that capture; `/api/v2/posts` returned 304 on trace reload and two persisted CDN images returned 200. DevTools reported a non-blocking issue: lazy-loaded images lack explicit dimensions (count 3). This is a signed-out feed check, not full WCAG certification or a production benchmark; it does not repeat auth/upload regression. The known 509 kB chunk and runtime Mongoose advisory risk remain separate.
+
+Official API references: [AI SDK agents](https://ai-sdk.dev/docs/agents/building-agents), [SDK approvals](https://ai-sdk.dev/docs/agents/tool-approvals), [approval policy](https://ai-sdk.dev/docs/agents/policy-tool-approvals), [Ollama compatible API](https://docs.ollama.com/api/openai-compatibility), [Playwright MCP](https://github.com/microsoft/playwright-mcp), [Chrome DevTools MCP](https://github.com/ChromeDevTools/chrome-devtools-mcp). Commands were also checked against each installed MCP server's `--help` and `listTools` schema. Ordinary Playwright E2E tests remain distinct from these MCP calls.
+
+Latest verification (2026-12-13): typecheck/lint/build PASS; **57 tests PASS** (14 web, 11 API, 6 MCP, 26 QA). Code commit `de2c8c5`; real MCP/browser results and the remaining live-model blocker are listed in TASK_DECOMPOSITION.md. Current root audit remains 2 critical; independent QA audit is 0. This batch has not been pushed.

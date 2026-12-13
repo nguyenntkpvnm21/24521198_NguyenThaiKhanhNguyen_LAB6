@@ -21,3 +21,16 @@ Chỉ ghi lỗi thực tế đã quan sát trong các lượt triển khai, khô
 | Khởi động và typecheck E2E mới | Kiểm tra health ngay sau restart thất bại; TS18047 do biến document MongoDB che khuất DOM document trong callback browser | Đợi health ready bằng bounded poll, đổi tên persisted. Typecheck/lint/30 regression và live upload E2E PASS. d27eaed |
 
 Cloudinary 401/INVALID_SIGNATURE trước lần restart cuối **không ghi thành lỗi AI/adapter**: env file có mtime sau process startup; probe với cấu hình hiện tại upload 200; cùng code ứng dụng PASS sau restart. Không đủ căn cứ quy lỗi code hoặc người nhập cấu hình. Advisory dependency cũng không mặc định là lỗi AI. Kết quả live và post ID nằm ở TASK_DECOMPOSITION.md; không có giá trị credential/token trong audit này.
+
+## Ex 2.2 / Sprint 3 observed corrections
+
+| Context | Observed AI-authored mistake | Correction and evidence |
+| --- | --- | --- |
+| Model setup | Initial question presented OPENAI_API_KEY as a prerequisite although the task did not mandate a paid provider | Default provider changed to local Ollama with configurable model; paid key is optional only for explicit openai configuration. No paid call made; actual local model remains unverified. Config regression covers default and loopback URL guard |
+| Installed API integration | Typecheck rejected `parsePatch(diff, { strict: true })` and the compound approval filter did not narrow ContentPart | Checked installed diff 8 / AI SDK 7 declarations; removed nonexistent parse option and split discriminated-union filters. Source and test typecheck PASS; exact-path/base/digest and SDK approval tests validate behavior |
+| DevTools package discovery | Assumed old build/src/index.js path produced MODULE_NOT_FOUND during helper discovery | Read actual package bin metadata; use out/Default/gen/src/bin/chrome-devtools-mcp.js and actual listTools schemas. Real browser trace/console/network capture succeeded |
+| Recovery acceptance helper | First helper used maxFindings=1 for recovery while its fixture intentionally contains two findings; it printed subsequentCallSucceeded=false without failing the harness | Separate deliberate limit-error call from recovery with maxFindings=100; assert both isError and successful recovery. Updated sprint3-acceptance.json records both true |
+
+No model/service failure is invented as an AI error. DevTools' image-dimension issue is recorded as a browser observation without assigning authorship. No secret values or private tokens are included.
+
+Implementation corrections above are covered by code commit `de2c8c5` and final strict typecheck/lint, 57 regression tests, real MCP fixture/approval acceptance and real browser MCP evidence. Scripted SDK output is explicitly labelled and does not close live-model acceptance.

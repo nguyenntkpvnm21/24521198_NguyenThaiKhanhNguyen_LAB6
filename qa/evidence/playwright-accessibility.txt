@@ -1,0 +1,136 @@
+### Page
+- Page URL: http://127.0.0.1:5176/
+- Page Title: Lab 6 · Justice Journal
+### Snapshot r2
+```yaml
+- generic [ref=e2]:
+  - link "Đến nội dung chính" [ref=e3] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=e4]:
+    - link "Lab 6 · Trang đầu" [ref=e5] [cursor=pointer]:
+      - /url: "#"
+      - generic [aria-hidden] [ref=e6]: J/
+      - generic [ref=e7]:
+        - text: JUSTICE JOURNAL
+        - generic [ref=e8]: LAB 6 · SOCIAL EVIDENCE FEED
+    - generic [ref=e9]:
+      - button "Đăng nhập" [ref=e120] [cursor=pointer]
+      - button "Đăng ký" [ref=e121] [cursor=pointer]
+  - main [ref=e11]:
+    - region "Mỗi dữ kiện, một góc nhìn." [ref=e12]:
+      - paragraph [ref=e13]: GHI NHẬN. ĐỐI CHIẾU. THẤU HIỂU.
+      - heading [level=1] [ref=e15]:
+        - text: Mỗi dữ kiện,
+        - emphasis [ref=e16]: một góc nhìn.
+      - paragraph [ref=e17]: Một nơi để ghi lại dòng sự kiện, bổ sung ngữ cảnh và cùng kiểm tra thông tin trước khi kết luận.
+      - paragraph [ref=e18]: "#JusticeForHimassTanVuu"
+      - generic [aria-hidden] [ref=e19]:
+        - generic [ref=e20]: GIỮ LẠI
+        - strong [ref=e21]: NGỮCẢNH
+        - generic [ref=e23]: ĐẶT CÂU HỎI
+    - generic [ref=e24]:
+      - generic [ref=e25]: LAB 6 · DEMO
+      - paragraph [ref=e26]: Stories và bài mẫu là minh họa, không phải bằng chứng thật. Like/Verify chỉ ghi nhận lựa chọn trên trang này; không xác nhận tính đúng sai.
+    - region "Nhật ký sự kiện" [ref=e27]:
+      - generic [ref=e28]:
+        - heading "Nhật ký sự kiện" [level=2] [ref=e29]
+        - generic [ref=e30]: Minh họa · Demo
+      - list [ref=e31]:
+        - listitem [ref=e32]:
+          - generic [aria-hidden] [ref=e33]: "01"
+          - generic [ref=e34]:
+            - heading "Ghi nhận ban đầu" [level=3] [ref=e35]
+            - paragraph [ref=e36]: Lưu mốc thời gian và nguồn gốc thông tin.
+        - listitem [ref=e37]:
+          - generic [aria-hidden] [ref=e38]: "02"
+          - generic [ref=e39]:
+            - heading "Đối chiếu nguồn" [level=3] [ref=e40]
+            - paragraph [ref=e41]: So sánh các bản ghi, đánh dấu điểm chưa rõ.
+        - listitem [ref=e42]:
+          - generic [aria-hidden] [ref=e43]: "03"
+          - generic [ref=e44]:
+            - heading "Bổ sung ngữ cảnh" [level=3] [ref=e45]
+            - paragraph [ref=e46]: Đọc đầy đủ nội dung trước khi kết luận.
+        - listitem [ref=e47]:
+          - generic [aria-hidden] [ref=e48]: "04"
+          - generic [ref=e49]:
+            - heading "Chờ xác minh" [level=3] [ref=e50]
+            - paragraph [ref=e51]: Giữ câu hỏi mở khi chưa có đủ dữ kiện.
+    - generic [ref=e52]:
+      - region "Dòng bằng chứng" [ref=e53]:
+        - generic [ref=e54]:
+          - heading "Dòng bằng chứng" [level=2] [ref=e55]
+          - generic [ref=e56]: 2 bài
+        - status [ref=e57]: Đã kết nối · Nhận bài mới trực tiếp
+        - generic [ref=e60]:
+          - article "Bài viết của Lab 6 report demo" [ref=e122]:
+            - generic [ref=e123]:
+              - generic [aria-hidden] [ref=e124]: L
+              - generic [ref=e125]:
+                - heading "Lab 6 report demo" [level=3] [ref=e126]
+                - time [ref=e127]: 16:19 11 thg 12, 2026 · ICT
+            - paragraph [ref=e128]: DEMO - Lab 6 report capture. This safe illustration demonstrates direct upload and realtime delivery; it is not real incident evidence.
+            - img "Ảnh đính kèm từ nguồn gửi; cần đối chiếu ngữ cảnh." [ref=e129]
+            - generic [ref=e130]:
+              - generic [aria-hidden] [ref=e131]: ◉
+              - text: Chưa xác minh
+            - generic "Thao tác cá nhân với bài viết" [ref=e132]:
+              - button "Like" [ref=e133] [cursor=pointer]:
+                - generic [aria-hidden] [ref=e134]: ♡
+                - text: Like
+              - button "Verify" [ref=e135] [cursor=pointer]:
+                - generic [aria-hidden] [ref=e136]: ✓
+                - text: Verify
+              - button "Chia sẻ bài viết của Lab 6 report demo" [ref=e137] [cursor=pointer]:
+                - generic [aria-hidden] [ref=e138]: ↗
+                - text: Chia sẻ
+          - article "Bài viết của Lab 6 nghiệm thu · Demo" [ref=e139]:
+            - generic [ref=e140]:
+              - generic [aria-hidden] [ref=e141]: L
+              - generic [ref=e142]:
+                - heading "Lab 6 nghiệm thu · Demo" [level=3] [ref=e143]
+                - time [ref=e144]: 15:51 11 thg 12, 2026 · ICT
+            - paragraph [ref=e145]: DEMO NGHIỆM THU LAB 6 — ảnh minh họa an toàn, không phải bằng chứng thật. 9e0282c7-bab9-40d2-baaa-048313fc7ca4
+            - img "Ảnh đính kèm từ nguồn gửi; cần đối chiếu ngữ cảnh." [ref=e146]
+            - generic [ref=e147]:
+              - generic [aria-hidden] [ref=e148]: ◉
+              - text: Chưa xác minh
+            - generic "Thao tác cá nhân với bài viết" [ref=e149]:
+              - button "Like" [ref=e150] [cursor=pointer]:
+                - generic [aria-hidden] [ref=e151]: ♡
+                - text: Like
+              - button "Verify" [ref=e152] [cursor=pointer]:
+                - generic [aria-hidden] [ref=e153]: ✓
+                - text: Verify
+              - button "Chia sẻ bài viết của Lab 6 nghiệm thu · Demo" [ref=e154] [cursor=pointer]:
+                - generic [aria-hidden] [ref=e155]: ↗
+                - text: Chia sẻ
+      - complementary [ref=e95]:
+        - region "Đăng bằng chứng" [ref=e96]:
+          - generic [ref=e97]: ĐÓNG GÓP CÓ TRÁCH NHIỆM
+          - heading "Đăng bằng chứng" [level=2] [ref=e98]
+          - paragraph [ref=e99]: Ảnh gửi trực tiếp đến dịch vụ media; bài chỉ được lưu sau khi server kiểm tra.
+          - generic [ref=e100]:
+            - group [ref=e101]:
+              - generic [ref=e102]:
+                - generic [ref=e103]: Mô tả / ngữ cảnh
+                - textbox "Mô tả / ngữ cảnh" [required] [ref=e104]:
+                  - /placeholder: Bạn ghi nhận được điều gì? Nguồn ở đâu?
+              - generic [ref=e105]:
+                - generic [ref=e106]: Ảnh đính kèm
+                - generic [ref=e107]:
+                  - generic [aria-hidden] [ref=e108]: ↑
+                  - button "Ảnh đính kèm" [ref=e109]
+                  - generic [ref=e110]: JPEG, PNG hoặc WebP · Tối đa 5 MB
+            - paragraph [ref=e111]: Đăng nhập để upload và lưu bài. Bạn vẫn có thể chọn ảnh xem trước.
+            - button "Đăng bằng chứng" [disabled] [ref=e112]:
+              - text: Đăng bằng chứng
+              - generic [aria-hidden] [ref=e113]: ↗
+        - generic [ref=e114]:
+          - text: “
+          - paragraph [ref=e115]: Chia sẻ điều bạn có thể đối chiếu.Giữ chỗ cho điều bạn chưa biết.
+          - generic [ref=e116]: MỘT LỜI NHẮC TRƯỚC KHI CHIA SẺ
+  - contentinfo [ref=e117]:
+    - generic [ref=e118]: JUSTICE JOURNAL / LAB 6
+    - generic [ref=e119]: Thông tin cần được kiểm chứng.
+```
