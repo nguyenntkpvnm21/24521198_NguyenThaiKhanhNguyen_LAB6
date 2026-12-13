@@ -1,0 +1,64 @@
+{
+  "url": "https://lab6-24521198.onrender.com",
+  "date": "2026-12-13",
+  "browser": "Real isolated Chrome via Playwright API; not a Playwright MCP claim",
+  "modelInference": false,
+  "status": "PASS",
+  "checks": {
+    "health": {
+      "status": "ready",
+      "missingNames": []
+    },
+    "firebase": {
+      "registration": true,
+      "signOut": true,
+      "signIn": true,
+      "sessionAfterReload": true,
+      "productionDomain": true
+    },
+    "upload": {
+      "signStatus": 201,
+      "binaryStatus": 200,
+      "postStatus": 201,
+      "directBinaryRequests": 1,
+      "measuredProgressEvents": 1,
+      "safePngBytes": 18893,
+      "bearerPresent": true
+    },
+    "mongo": {
+      "database": "lab6",
+      "authorUidMatches": true,
+      "mediaUrlMatches": true,
+      "timestampIsDate": true,
+      "oneDocumentForIntent": true
+    },
+    "realtime": {
+      "tabACards": 1,
+      "tabBCards": 1,
+      "tabAEvents": 1,
+      "tabBEvents": 1,
+      "eventDrivenGets": 0,
+      "tabBReloaded": false,
+      "cdnDecodedInBothTabs": true
+    },
+    "reload": {
+      "getStatus": 200,
+      "postPresent": true
+    }
+  },
+  "cleanup": {
+    "disposableAccountDeleted": true,
+    "successfulDemoPostRetained": true
+  },
+  "postId": "6b1e9ef00aae96f1b709bcfe",
+  "hosting": {
+    "provider": "Render",
+    "plan": "free",
+    "serviceId": "srv-dcf9rb0473hc739ukpcg",
+    "deployId": "dep-dcf9rbo473hc739ukqog",
+    "commit": "de6fea83d79682365bfed6660d70852d36438e65",
+    "deployedAt": "2026-12-13T13:30:28.351492Z",
+    "autoDeployTrigger": "checksPass",
+    "ciRun": "https://github.com/nguyenntkpvnm21/24521198_NguyenThaiKhanhNguyen_LAB6/actions/runs/49115209694"
+  }
+}
