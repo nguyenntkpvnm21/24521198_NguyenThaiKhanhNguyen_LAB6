@@ -63,3 +63,14 @@ it('does not misclassify generated password templates or autocomplete values as 
   expect(result.ok).toBe(true)
   expect(result.findings).toEqual([])
 })
+
+it('excludes QA browser runtime profiles without hiding source fixtures', async () => {
+  const root = await fixture()
+  await mkdir(join(root, '.runtime'))
+  await writeFile(join(root, '.runtime', 'Profile.tsx'), '<button />')
+  await mkdir(join(root, 'fixtures'))
+  await writeFile(join(root, 'fixtures', 'Demo.tsx'), '<button />')
+  const result = await scan(root, 'audit_wcag_buttons')
+  expect(result.ok).toBe(true)
+  expect(result.findings.map(f => f.path)).toEqual(['fixtures/Demo.tsx'])
+})

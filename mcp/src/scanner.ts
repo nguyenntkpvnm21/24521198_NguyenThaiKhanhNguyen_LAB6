@@ -9,7 +9,7 @@ export const findingSchema = z.object({ path: z.string(), line: z.number().int()
 export const outputSchema = z.object({ ok: z.boolean(), complete: z.boolean(), scannedFiles: z.number().int().nonnegative(), skippedFiles: z.number().int().nonnegative(), findings: z.array(findingSchema), limitations: z.array(z.string()), error: z.string().nullable() })
 export type AuditResult = z.infer<typeof outputSchema>
 type Finding = z.infer<typeof findingSchema>
-const excluded = new Set(['.git', 'node_modules', 'dist', 'dist-server', '.cache', '.agents', '.codex'])
+const excluded = new Set(['.git', 'node_modules', 'dist', 'dist-server', '.cache', '.runtime', '.agents', '.codex'])
 const textExtensions = new Set(['.ts', '.tsx', '.js', '.jsx', '.mjs', '.cjs', '.json', '.md', '.html', '.css', '.yml', '.yaml', '.txt', '.toml'])
 const isEnv = (path: string) => /^\.env(?:$|\.)/.test(basename(path)) && basename(path) !== '.env.example'
 const safePath = (root: string, path: string) => { const name = relative(root, path); return name !== '..' && !name.startsWith(`..${sep}`) && !name.startsWith(sep) }

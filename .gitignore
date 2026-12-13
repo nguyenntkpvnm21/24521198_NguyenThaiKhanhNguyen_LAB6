@@ -18,3 +18,6 @@ logs/
 Thumbs.db
 
 dist-server/
+
+qa/.runtime/
+qa/fixtures/runtime-*/

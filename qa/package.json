@@ -1,0 +1,33 @@
+{
+  "name": "lab6-qa-agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.test.json",
+    "build": "tsc",
+    "lint": "oxlint --deny-warnings src test",
+    "test": "npm run build && vitest run",
+    "start": "node --env-file-if-exists=../.env.qa.local dist/cli.js",
+    "browser": "node dist/browser.js",
+    "acceptance": "node dist/acceptance.js"
+  },
+  "dependencies": {
+    "@ai-sdk/openai": "4.0.134",
+    "@modelcontextprotocol/client": "2.5.0",
+    "ai": "7.1.5",
+    "diff": "^8.0.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/mcp": "0.0.87",
+    "@types/node": "^26.6.6",
+    "chrome-devtools-mcp": "1.16.0",
+    "oxlint": "^1.97.0",
+    "typescript": "~7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

@@ -5,11 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 5176 --strictPort",
-    "build": "npm run build:web && npm run build:api && npm --prefix mcp run build",
-    "lint": "npm run lint:web-api && npm --prefix mcp run lint",
+    "build": "npm run build:web && npm run build:api && npm --prefix mcp run build && npm --prefix qa run build",
+    "lint": "npm run lint:web-api && npm --prefix mcp run lint && npm --prefix qa run lint",
     "preview": "vite preview",
-    "typecheck": "npm run typecheck:web && npm run typecheck:api && npm --prefix mcp run typecheck",
-    "test": "npm run test:web && npm run test:api && npm --prefix mcp test",
+    "typecheck": "npm run typecheck:web && npm run typecheck:api && npm --prefix mcp run typecheck && npm --prefix qa run typecheck",
+    "test": "npm run test:web && npm run test:api && npm --prefix mcp test && npm --prefix qa run test",
     "test:browser": "playwright test",
     "api": "node --env-file-if-exists=.env.server.local --import tsx server/index.ts",
     "typecheck:web": "tsc -b",
@@ -18,7 +18,11 @@
     "build:api": "tsc -p server/tsconfig.json",
     "test:api": "vitest run --config vitest.api.config.ts",
     "test:web": "vitest run",
-    "lint:web-api": "oxlint --deny-warnings src server scripts e2e *.ts"
+    "lint:web-api": "oxlint --deny-warnings src server scripts e2e *.ts",
+    "qa": "npm --prefix qa start",
+    "qa:scan": "npm --prefix qa start -- scan",
+    "qa:acceptance": "npm --prefix qa run acceptance",
+    "qa:browser": "npm --prefix qa run browser"
   },
   "dependencies": {
     "cloudinary": "^2.11.0",
