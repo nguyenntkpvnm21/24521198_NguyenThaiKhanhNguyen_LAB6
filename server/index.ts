@@ -1,3 +1,5 @@
+import { dirname, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { setServers } from 'node:dns'
 import { applicationDefault, getApps, initializeApp } from 'firebase-admin/app'
 import { getAuth } from 'firebase-admin/auth'
@@ -33,7 +35,9 @@ let pusher: Pusher | null = null
 if (['PUSHER_APP_ID', 'PUSHER_KEY', 'PUSHER_SECRET', 'PUSHER_CLUSTER'].every(configured)) pusher = new Pusher({ appId: process.env.PUSHER_APP_ID!, key: process.env.PUSHER_KEY!, secret: process.env.PUSHER_SECRET!, cluster: process.env.PUSHER_CLUSTER!, useTLS: true })
 else missing.push(...['PUSHER_APP_ID', 'PUSHER_KEY', 'PUSHER_SECRET', 'PUSHER_CLUSTER'].filter((name) => !configured(name)))
 const app = createApi({
-  repository, media, missing, clientOrigin: process.env.CLIENT_ORIGIN || 'http://127.0.0.1:5176',
+  repository, media, missing,
+  clientOrigin: process.env.CLIENT_ORIGIN || process.env.RENDER_EXTERNAL_URL || 'http://127.0.0.1:5176',
+  staticDirectory: process.env.NODE_ENV === 'production' ? resolve(dirname(fileURLToPath(import.meta.url)), '../dist') : undefined,
   async verifyToken(token) {
     if (!adminAvailable) throw new HttpError(503, 'Xác thực server chưa được cấu hình.', 'SERVICE_UNAVAILABLE')
     const decoded = await getAuth().verifyIdToken(token, true)
@@ -41,5 +45,6 @@ const app = createApi({
   },
   async publish(post) { if (!pusher) return false; await pusher.trigger('lab6-evidence', 'post-created', post); return true },
 })
-const port = z.coerce.number().int().min(1024).max(65535).parse(process.env.API_PORT || 3006)
-app.listen(port, '127.0.0.1', () => console.error(`Lab 6 API listening on http://127.0.0.1:${port}; ${missing.length ? 'degraded configuration' : 'ready'}.`))
+const port = z.coerce.number().int().min(1024).max(65535).parse(process.env.PORT || process.env.API_PORT || 3006)
+const host = process.env.NODE_ENV === 'production' ? '0.0.0.0' : '127.0.0.1'
+app.listen(port, host, () => console.error(`Lab 6 API listening on http://${host}:${port}; ${missing.length ? 'degraded configuration' : 'ready'}.`))

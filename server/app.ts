@@ -11,6 +11,7 @@ export interface ApiDependencies {
   publish(post: ReturnType<typeof postDto>): Promise<boolean>
   clientOrigin: string
   missing: string[]
+  staticDirectory?: string
 }
 export function createApi(deps: ApiDependencies) {
   const app = express()
@@ -61,6 +62,7 @@ export function createApi(deps: ApiDependencies) {
     }
     res.status(result.isNew ? 201 : 200).json({ post: dto, realtimePublished })
   })
+  if (deps.staticDirectory) app.use(express.static(deps.staticDirectory, { dotfiles: 'deny', redirect: false }))
   app.use((_req, _res) => { throw new HttpError(404, 'Không tìm thấy endpoint.') })
   const errors: ErrorRequestHandler = (error: unknown, _req, res, _next) => {
     if (error instanceof ZodError) { res.status(400).json({ error: 'Dữ liệu yêu cầu chưa hợp lệ.', code: 'VALIDATION_ERROR' }); return }

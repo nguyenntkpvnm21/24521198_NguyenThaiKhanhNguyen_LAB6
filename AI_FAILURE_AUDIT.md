@@ -43,3 +43,12 @@ Implementation corrections above are covered by code commit `de2c8c5` and final 
 | CI Playwright selection | Initial filename glob and start-anchored grep selected no tests; runner failed with No tests found | Match full file path with a regex and match the test title suffix without a start anchor. The reused fixture UI test ran and passed; no pass-with-no-tests flag |
 
 The changed acceptance plan is a user-approved scope decision, not a new AI failure. No real model inference or hosted Actions result is invented.
+
+## Observed deployment-preparation corrections
+
+| Context | Observed AI-authored issue | Correction / evidence |
+| --- | --- | --- |
+| New hosting regression fixture | Direct throw in finally failed ESLint no-unsafe-finally | Moved the bounded cleanup guard into an async helper; kept all HTTP private-file/traversal assertions. ESLint and 58 regressions PASS |
+| Blueprint schema check | Guessed SchemaStore endpoint returned no schema; the existing AJV 6 rejected Render's draft2020 schema | Read the official schema URL from Render docs/catalog and used the already installed Python Draft202012Validator. Blueprint PASS; no project dependency change or validation suppression |
+
+Render HTTP 401 is recorded as an authentication blocker, not an AI error. A transient native Windows worker exit is not assigned to AI without evidence; the unchanged affected/full suites passed on rerun.

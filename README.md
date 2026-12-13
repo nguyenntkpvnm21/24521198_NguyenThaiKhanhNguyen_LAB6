@@ -242,3 +242,25 @@ Questions to rehearse:
 All eleven PNGs were reused from the existing capture, copied byte-for-byte into `qa/evidence/live-services`; provenance and SHA-256 hashes are in L. **09/10/11 are rendered summaries of real logged observations, not raw DevTools/MongoDB-console/protocol screenshots.** Images illustrate the app/recorded checks; the JSON assertions are the quantitative proof. Existing MCP/browser evidence was retained unchanged; [devtools-performance.txt](qa/evidence/devtools-performance.txt) contains the actual trace output, while raw trace remains ignored at `qa/.runtime/performance-trace.json.gz`.
 
 Submission boundaries: orchestration/approval uses the mock model; MCP/browser calls are real where labelled; real model inference is unperformed. INP is unmeasured and live defense has not occurred. The dependency review is complete but security remediation remains open (2 critical runtime entries above); passing functional CI does not clear that risk. No new feature, Homework, report document or new screenshot was generated in this review.
+
+## Deploy the existing EX app (Render Free)
+
+The user authorized deployment of the existing EX frontend/API. The Lab 6 slide deck (slides 3, 11, 15 and 33) requires protected uploads, modern Mongoose usage, secret hygiene and verified CI; it does **not** specify a zero-critical `npm audit` gate or require a Mongoose 9 migration. The two documented driver audit entries remain open and are not described as fixed or clean. Deployment preparation does not add Homework features or real model inference.
+
+`npm run build:deploy` builds the Vite frontend and Express API. `NODE_ENV=production npm start` serves `dist/` and `/api/v2/*` from one Node process/origin; `PORT` takes precedence on the host, production binds `0.0.0.0`, and the API uses `RENDER_EXTERNAL_URL` for CORS unless `CLIENT_ORIGIN` is explicitly set. Development still uses the existing ports/scripts. Only the built `dist` directory is static; source/private env paths are not served.
+
+`render.yaml` is the reviewed Blueprint: one **Free** Node web service, no Render database/disk/paid resource, build `npm ci --include=dev && npm run build:deploy`, start `npm start`, health `/api/v2/health`, auto-deploy after CI checks pass. Host private values are supplied as environment variables; Firebase Admin JSON is a Render secret file `firebase-admin.json` referenced by `GOOGLE_APPLICATION_CREDENTIALS=/etc/secrets/firebase-admin.json`. Reuse the existing Firebase/MongoDB/Cloudinary/Pusher configuration privately. Do not copy the local Windows credential path or localhost `CLIENT_ORIGIN` into the host. Keep private values out of render.yaml, source, CI logs and frontend variables.
+
+To let the assistant finish deployment without sharing secrets in chat:
+
+1. Sign in at https://dashboard.render.com using your GitHub account.
+2. Open **Account Settings > API Keys > Create API key**, name it `Lab6-deploy`, and select your workspace.
+3. Grant **Services: Read & write**, **Environment variables and secret files: Write**, **Deploys: Run**, **Monitoring: Read**, then select **Generate API key**.
+4. Put the key in ignored `D:\web-lab-6\lab6\.env.deploy.local` as `RENDER_API_KEY=<your key>` and save. Do not send it in chat or commit it. This is a hosting-management key, not a paid AI-model key.
+5. Report that configuration is ready. No service is created until Render accepts the key. HTTP 401 means the key must be replaced/activated; HTTP 403 requires checking its workspace/permissions.
+
+Manual Dashboard alternative: connect this repository's main branch, use the build/start/health settings above, select **Free**, fill the named env variables privately and upload the Firebase Admin secret file. Add the eventual hostname to Firebase authorized domains if required by the selected sign-in flow. If Atlas restricts inbound connections, allow the service's documented outbound addresses; do not publish credentials or silently broaden network access.
+
+Local production smoke: frontend/hashed assets 200, health ready with no missing names, real feed GET 200 (2 existing posts), private env/source/unknown API paths 404, zero new writes. The production HTTP boundary fixture passed alongside 58 regression tests; no fixture is deployed as a real service result. Blueprint validation passed against Render's official draft2020 JSON schema. Actual external deployment remains **pending Render authentication**; the attempted key returned HTTP 401, and no online deployment URL is claimed.
+
+References: [Render Express deployment](https://render.com/docs/deploy-node-express-app), [Blueprint schema](https://render.com/docs/blueprint-spec), [API keys and permissions](https://render.com/docs/api-keys), [secret files](https://render.com/docs/configure-environment-variables#secret-files), [Free service limits](https://render.com/docs/free). Free services can sleep after 15 idle minutes and have usage limits; this plan is for the lab demo.

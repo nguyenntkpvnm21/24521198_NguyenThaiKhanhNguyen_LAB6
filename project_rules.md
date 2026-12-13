@@ -24,3 +24,5 @@
 - Required checks now include QA source/tests: npm run typecheck, npm run lint, npm test, npm run build. PRs describe final behavior, validation and remaining blockers; distinguish test doubles from actual MCP/model/browser/services. Do not repeat unaffected auth or create paid resources/model downloads without need.
 
 - Ex 3.1: maintain AGENTS.md and a GitHub Actions workflow reusing typecheck, actual ESLint, Vitest and fixture-only Playwright scripts. CI must not require private env, an application API, paid providers or Ollama. Preserve prior real MCP/browser evidence and mark hosted CI as unexecuted until actually run. Local CI browser uses port 5177 and no live service configuration.
+
+- Current authorized deployment scope: existing EX frontend/API only, one Render Free Node service, no new database/framework/Homework or paid resources. Production serves only dist plus the existing API, honors host PORT, and binds 0.0.0.0. Keep credentials private and the known advisory status accurate. Do not substitute local smoke/CI success for actual hosted deployment success.
