@@ -91,22 +91,24 @@ Accessibility audit dùng Babel JSX AST; dynamic labels, aria-labelledby targets
 
 Xem [TASK_DECOMPOSITION.md](TASK_DECOMPOSITION.md), [project_rules.md](project_rules.md), [AI_FAILURE_AUDIT.md](AI_FAILURE_AUDIT.md). Auth/Admin, direct upload Cloudinary, provider metadata/magic bytes, MongoDB persisted post/reload và DB → Pusher → hai tab đều đã xác minh thật. Test doubles của các nhánh độc lập vẫn được ghi riêng; không suy diễn chúng thành kết quả dịch vụ. Không còn blocker cấu hình/upload.
 
-### npm audit và ràng buộc Mongoose 8
+### npm audit: final dependency disposition (2026-12-13)
 
-Hai mục critical đều thuộc runtime (`npm audit --omit=dev` vẫn báo 2), không phải dev tooling:
+Fresh `npm audit --json` and `npm audit --omit=dev --json` both report **2 critical package entries**. The dependency path is **lab6 -> mongoose@8.24.13 -> mongodb@6.20.0**, entirely production/runtime. The Mongoose entry inherits the driver's severity; it is not a separate Mongoose-code advisory.
 
-| Package | Phiên bản / đường phụ thuộc | Tình trạng |
+| Package / installed version | Runtime path | Advisory / disposition |
 | --- | --- | --- |
-| mongoose | 8.24.13; lab6 → mongoose; node_modules/mongoose | Direct production dependency; severity kế thừa từ mongodb |
-| mongodb | 6.20.0; lab6 → mongoose → mongodb; node_modules/mongoose/node_modules/mongodb | Transitive production driver; có ba advisory dưới đây |
+| mongoose 8.24.13 | `node_modules/mongoose` (direct) | Critical through mongodb; the same driver advisories below. Latest Mongoose 8 remains 8.24.13 and declares mongodb `~6.20.0` |
+| mongodb 6.20.0 | `node_modules/mongoose/node_modules/mongodb` (transitive) | Critical SRV issue plus high timeout and moderate OIDC issues below; remains affected in the installed dependency tree |
 
-| Advisory chính thức | Mức độ / affected driver | Bản driver vá |
+| Official advisory | Affected versions / impact conditions | Fixed driver / compatibility |
 | --- | --- | --- |
-| [GHSA-qmhq-mh7j-xr7c: SRV target validation](https://github.com/advisories/GHSA-qmhq-mh7j-xr7c) | Critical; >=3.3.3 <7.8.0 | 7.8.0 |
-| [GHSA-77w5-j825-v4qm: timeout reply mixup](https://github.com/advisories/GHSA-77w5-j825-v4qm) | High; >=6.11 <6.22, hoặc >=7 <7.8; điều kiện timeoutMS | 6.22.0 / 7.8.0 |
-| [GHSA-c5cf-gf4q-92vj: OIDC environment confusion](https://github.com/advisories/GHSA-c5cf-gf4q-92vj) | Moderate; >=6.7 <7.9; điều kiện OIDC callbacks/environment | 7.9.0 |
+| [GHSA-qmhq-mh7j-xr7c](https://github.com/advisories/GHSA-qmhq-mh7j-xr7c), Critical, CVE-2026-126837 | >=3.3.3 <7.8.0. A crafted DNS SRV target can redirect `mongodb+srv://` traffic outside the expected domain; attacker must control DNS responses. TLS does not prevent this redirect | 7.8.0; outside the Mongoose 8 driver range. Official workaround: explicit trusted hosts with `mongodb://`, not applied here and not a package fix |
+| [GHSA-77w5-j825-v4qm](https://github.com/advisories/GHSA-77w5-j825-v4qm), High, CVE-2026-119179 | >=6.11 <6.22 or >=7 <7.8. Explicit experimental `timeoutMS` plus a nearly exhausted write deadline can return a connection with an unread reply to the pool, exposing a previous operation's response | 6.22.0 / 7.8.0. 6.22 is outside declared `~6.20.0` and does not fix the critical SRV or OIDC issues |
+| [GHSA-c5cf-gf4q-92vj](https://github.com/advisories/GHSA-c5cf-gf4q-92vj), Moderate, CVE-2026-126835 | >=6.7 <7.9. OIDC callback/human-callback combined with ENVIRONMENT can send callback tokens to a domain despite ALLOWED_HOSTS; less-trusted connection strings are a relevant input risk | 7.9.0; outside the Mongoose 8 driver range |
 
-Registry kiểm tra hiện tại: Mongoose 8 mới nhất là 8.24.13, khai báo mongodb `~6.20.0`; chỉ có 6.20.0 trong range tương thích đã khai báo. Driver 6.22.0 vá riêng timeout, ngoài range đó và không xử lý toàn bộ advisory. Không override driver để tự nhận đã sửa. npm gợi ý Mongoose 9.13.4 (mongodb `~7.9`) nhưng thay đổi major chưa được cho phép; không chạy `npm audit fix --force`, không đổi package/lock chỉ để che cảnh báo. Trạng thái cuối vẫn 2 critical entries, cần quyết định dependency ở đầu việc riêng.
+Current exposure was checked without printing configuration values: the configured URI **uses SRV**, so the critical attack's transport prerequisite exists; no malicious DNS test was attempted. The URI does **not** set `timeoutMS`; application code sets `serverSelectionTimeoutMS` (a different option). No OIDC callbacks are configured in the connection code, and no OIDC mechanism/environment is set in the URI. The connection URI is server configuration, not request input. These observations explain present conditions; they do not remove the installed advisories or establish zero risk.
+
+Registry recheck: **6.20.0 is the only published driver in the declared ~6.20.0 range**, and there is no newer Mongoose 8 patch. Therefore **no compatible package patch is available within the approved Mongoose 8 contract**. npm proposes Mongoose 9.13.4 (driver `~7.9`), a major migration outside this closure scope. No dependency/lock change, unsupported override, forced audit fix, advisory suppression or false clean-audit claim was made. **Security remediation remains OPEN: 2 critical entries.**
 
 Build web vẫn có cảnh báo chunk 509.28 kB; build PASS và chunk chưa được tối ưu theo yêu cầu. Bằng chứng chức năng PASS không thay thế việc xử lý security dependency.
 
@@ -217,3 +219,26 @@ Questions to rehearse:
 - **Agent limits?** Fifteen cumulative model steps across approval resumes, no model retries, a run deadline and bounded MCP requests; a step is not necessarily one tool call.
 - **Approval?** Pending/reject/cancel/no answer yields zero target writes. Approve must match the displayed patch digest; unsafe paths and stale bases remain rejected.
 - **Mock limitation?** It verifies the SDK/tool-loop and approval branches deterministically. It does not establish real model reasoning quality, provider compatibility or autonomous repair success. Real MCP/browser evidence is recorded separately.
+
+
+## EX submission evidence index (final review: 2026-12-13)
+
+[L: historical live-service capture](qa/evidence/live-services/evidence.json) is the preserved **11 December 2026** run at code baseline `c30d79b`, post **6b1bc0396fdaa044d96b78e8**. It independently records Firebase -> Cloudinary -> MongoDB -> reload -> two-tab Pusher; this PASS is not inferred from CI. The earlier retained post **6b1bb9af6fdaa044d96b78c9** remains documented in TASK_DECOMPOSITION.md with live E2E harness `e2e/upload-live.spec.ts` at `d27eaed`. Today's read-only review found both documents in lab6, one document per intent, valid timestamps and CDN HEAD 200; no new account/upload/post was created.
+
+| EX / Sprint | Result | Existing image / log to use | Limit |
+| --- | --- | --- | --- |
+| Ex 0.1 | PASS real auth and reload session | [01 validation](qa/evidence/live-services/01-auth-validation.png), [02 session](qa/evidence/live-services/02-auth-session.png); L `checks.auth` | Historical disposable account, deleted after capture; not a new CI auth run |
+| Ex 0.2 | PASS real delta/dedup without refetch | [05 tab A](qa/evidence/live-services/05-tab-a-post.png), [06 tab B](qa/evidence/live-services/06-tab-b-post.png); L `checks.realtime` | Card crops can be pixel-identical; independent-tab proof is the event/navigation/GET assertions in L |
+| Sprint 1 | PASS desktop/mobile UI | [07 desktop](qa/evidence/live-services/07-desktop-feed.png), [08 mobile](qa/evidence/live-services/08-mobile-post.png); L `checks.mobile` | Demo content; current CI UI regression uses an API fixture |
+| Ex 1.1 | PASS real signed direct upload and provider/magic verification | [03 MIME rejection](qa/evidence/live-services/03-media-validation.png), [04 preview](qa/evidence/live-services/04-upload-preview.png), [09 network summary](qa/evidence/live-services/09-live-network.png); L `network/checks.upload` | PNG 22,991 bytes; no dangerous upload tests; signatures/tokens omitted |
+| Ex 1.2 | PASS real MongoDB owner/media/timestamps and reload | [10 persistence summary](qa/evidence/live-services/10-persistence-realtime.png); L `checks.mongo/checks.reload` | Historical identity/media comparisons are boolean assertions, not current Firebase account reauthentication |
+| Sprint 2 | PASS entire real upload -> persistence -> reload -> two-tab chain | L `checks.upload/mongo/realtime/reload`; images 05/06/09/10 | One card/event per tab, no tab-B reload, 0 event-driven GETs; kept separate from fixture CI |
+| Ex 2.1 | PASS real MCP stdio/schema calls | [11 stdio summary](qa/evidence/live-services/11-mcp-stdio.png), [scanner/approval log](qa/evidence/sprint3-acceptance.json) | Bounded static scan; no full-secret or WCAG guarantee |
+| Ex 2.2 | PASS implementation and mock orchestration/approval | [sprint3-acceptance.json](qa/evidence/sprint3-acceptance.json), [model-status.json](qa/evidence/model-status.json) | Mock model only; no real inference or autonomous-repair claim |
+| Sprint 3 | PASS real MCP/browser checks and mock approval fixture | [accessibility snapshot](qa/evidence/playwright-accessibility.txt), [DOM audit](qa/evidence/playwright-dom-audit.txt), [console](qa/evidence/devtools-console.txt), [network](qa/evidence/devtools-network.txt), [trace summary](qa/evidence/browser-summary.json) | LCP 1221 ms, CLS 0; INP unmeasured; partial signed-out a11y audit |
+| Ex 3.1 | PASS hosted GitHub Actions | [implementation run](https://github.com/nguyenntkpvnm21/24521198_NguyenThaiKhanhNguyen_LAB6/actions/runs/49089956359), [published-documentation run](https://github.com/nguyenntkpvnm21/24521198_NguyenThaiKhanhNguyen_LAB6/actions/runs/49090427114) | Real Ubuntu/Chromium CI; provider/model doubles and API fixture remain explicit; no live upload in CI |
+| Ex 3.2 / defense | Preparation documented; live defense PENDING | README's six-group mapping, 60s/60s/60s script and question bank above | No oral defense has occurred; no Homework added |
+
+All eleven PNGs were reused from the existing capture, copied byte-for-byte into `qa/evidence/live-services`; provenance and SHA-256 hashes are in L. **09/10/11 are rendered summaries of real logged observations, not raw DevTools/MongoDB-console/protocol screenshots.** Images illustrate the app/recorded checks; the JSON assertions are the quantitative proof. Existing MCP/browser evidence was retained unchanged; [devtools-performance.txt](qa/evidence/devtools-performance.txt) contains the actual trace output, while raw trace remains ignored at `qa/.runtime/performance-trace.json.gz`.
+
+Submission boundaries: orchestration/approval uses the mock model; MCP/browser calls are real where labelled; real model inference is unperformed. INP is unmeasured and live defense has not occurred. The dependency review is complete but security remediation remains open (2 critical runtime entries above); passing functional CI does not clear that risk. No new feature, Homework, report document or new screenshot was generated in this review.

@@ -1,0 +1,173 @@
+{
+  "date": "11 December 2026",
+  "screenshots": {
+    "01-auth-validation": "01-auth-validation.png",
+    "02-auth-session": "02-auth-session.png",
+    "03-media-validation": "03-media-validation.png",
+    "04-upload-preview": "04-upload-preview.png",
+    "05-tab-a-post": "05-tab-a-post.png",
+    "06-tab-b-post": "06-tab-b-post.png",
+    "07-desktop-feed": "07-desktop-feed.png",
+    "08-mobile-post": "08-mobile-post.png",
+    "09-live-network": "09-live-network.png",
+    "10-persistence-realtime": "10-persistence-realtime.png",
+    "11-mcp-stdio": "11-mcp-stdio.png"
+  },
+  "network": [
+    {
+      "method": "POST",
+      "destination": "/api/v2/media/sign",
+      "status": 201,
+      "bearerPresent": true
+    },
+    {
+      "method": "POST",
+      "destination": "Cloudinary image upload (cloud identifier redacted)",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "destination": "/api/v2/posts",
+      "status": 201,
+      "bearerPresent": true
+    }
+  ],
+  "checks": {
+    "auth": {
+      "registration": true,
+      "signOut": true,
+      "signIn": true,
+      "persistedAfterReload": true
+    },
+    "upload": {
+      "signStatus": 201,
+      "binaryStatus": 200,
+      "postStatus": 201,
+      "progressEvents": 1,
+      "measuredProgress": true,
+      "directBinaryTransport": true
+    },
+    "mongo": {
+      "database": "lab6",
+      "collection": "lab6_posts",
+      "authorUidMatchesVerifiedFirebaseUser": true,
+      "mediaUrlMatchesStoredDocument": true,
+      "timestampsAreDates": true,
+      "actualProviderAndMagicBytesVerified": true,
+      "documentsForIntent": 1
+    },
+    "realtime": {
+      "tabACards": 1,
+      "tabBCards": 1,
+      "tabAEvents": 1,
+      "tabBEvents": 1,
+      "eventDrivenFeedGets": 0,
+      "tabBReloaded": false
+    },
+    "reload": {
+      "getStatus": 200,
+      "postPresentAfterReload": true,
+      "cdnImageDecoded": true
+    },
+    "mobile": {
+      "width": 390,
+      "noHorizontalOverflow": true
+    }
+  },
+  "postId": "6b1bc0396fdaa044d96b78e8",
+  "fileBytes": 22991,
+  "demoAccountDeleted": true,
+  "mcp": [
+    {
+      "tool": "check_env_leaks",
+      "inputSchemaPresent": true,
+      "outputSchemaPresent": true,
+      "isError": false,
+      "structuredContent": {
+        "ok": true,
+        "complete": true,
+        "scannedFiles": 61,
+        "skippedFiles": 1,
+        "findings": [],
+        "limitations": [
+          "Static, bounded audit only; no guarantee of all secrets or full WCAG compliance. No source snippets or credential values are returned."
+        ],
+        "error": null
+      }
+    },
+    {
+      "tool": "audit_wcag_buttons",
+      "inputSchemaPresent": true,
+      "outputSchemaPresent": true,
+      "isError": false,
+      "structuredContent": {
+        "ok": true,
+        "complete": true,
+        "scannedFiles": 12,
+        "skippedFiles": 1,
+        "findings": [],
+        "limitations": [
+          "Static, bounded audit only; no guarantee of all secrets or full WCAG compliance. No source snippets or credential values are returned.",
+          "Dynamic labels/expressions require browser review; CSS visibility, aria-labelledby references, focus order and full WCAG conformance are not established by this scan."
+        ],
+        "error": null
+      }
+    }
+  ],
+  "mcpProtocolErrors": 0,
+  "audit": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 2,
+      "total": 2
+    },
+    "packages": [
+      {
+        "name": "mongodb",
+        "severity": "critical",
+        "paths": [
+          "node_modules/mongoose/node_modules/mongodb"
+        ],
+        "versions": [
+          "6.20.0"
+        ],
+        "runtime": true
+      },
+      {
+        "name": "mongoose",
+        "severity": "critical",
+        "paths": [
+          "node_modules/mongoose"
+        ],
+        "versions": [
+          "8.24.13"
+        ],
+        "runtime": true
+      }
+    ]
+  },
+  "commit": "c30d79b",
+  "provenance": {
+    "reviewedAt": "2026-12-13",
+    "originalCaptureCommit": "c30d79b",
+    "originalCaptureDate": "11 December 2026",
+    "originalEvidenceSha256": "88e88ac30ad108241a0a7214a2baee6f55417f8663de1f51bed81d6d6e002e46",
+    "imageSha256": {
+      "01-auth-validation.png": "d76e67fd3433b9b60b7182bbed0d9ffaa2fbfb892eb8f66111bf4c76b90fc57a",
+      "02-auth-session.png": "0a318fe230c194426b4c6e950661bfe3a02385b6d4705d61f97e59a49a5fb33c",
+      "03-media-validation.png": "21e601f89a3754f55b473c1142304c182c98d90eae7c3f140fc57f47dce9173e",
+      "04-upload-preview.png": "af235d71abf310c1ddbff34d55901bd585a01c2360a6a39edd69d6346e2e15e9",
+      "05-tab-a-post.png": "e2f36a402a2977f7f7fe72b309d08f118ec535a67c55d832bc185c8d6bf6ef8c",
+      "06-tab-b-post.png": "e2f36a402a2977f7f7fe72b309d08f118ec535a67c55d832bc185c8d6bf6ef8c",
+      "07-desktop-feed.png": "4aac45c1aaa9318fcf2613ad72e1af8714621e514936e91cda6e14f77487d025",
+      "08-mobile-post.png": "b5a851c1f4f725cae2c89a2d0dfc68335f948671cbb2057c9510dd435c18ec74",
+      "09-live-network.png": "75597f8f877fef9abc4c8e6e8465cfb1463c5c3728f3cd8291b946017b0c7592",
+      "10-persistence-realtime.png": "a078769655ea39f57ff9c4b027255a0f70339d87a8196cdbfc7bd0e46921b02b",
+      "11-mcp-stdio.png": "eff698181ecae2283d98e6183e3eebd1996e87175a85a75ed9464ac95b9dee9b"
+    },
+    "exportNote": "Reused existing capture; screenshot paths normalized to sibling filenames. No new auth/upload/realtime run performed during this review. Images 09-11 are rendered summaries of actual recorded observations, not raw DevTools, MongoDB console or protocol screenshots. Tab A/B card crops may be pixel-identical; independent-tab assertions are in checks.realtime."
+  }
+}
