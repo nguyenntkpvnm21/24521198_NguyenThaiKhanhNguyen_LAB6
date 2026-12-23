@@ -264,6 +264,21 @@ Boundaries: auth/Cloudinary uploads were unaffected and not repeated; prior real
 | Tracing / Web Vitals receiver | Naturally sampled production trace 3191e75f7ab64aaf8f921d76a15ef77a read back from Sentry, unchanged sampling 0.1. Explicit metric-span attributes confirm **LCP 388 ms, INP 128 ms, CLS 0.0006384965578715007**. Local preview session only, not hosted-user RUM; placeholder/aggregate zeros not counted |
 | Existing hosting | Render Free lab6-24521198 auto-deployed code SHA 8806136 after checksPass; API health 200/ready/missing [], tracker 200/version 3. Correct repo/build/start/PORT/private env/secret-file names reviewed read-only; no paid resource, Lab 5 or hosting-env mutation. [deployment-review.json](qa/evidence/hw3/deployment-review.json) |
 | Accessibility | **Hosted URL Lighthouse 100/100**, [accessibility-hosted.json](qa/evidence/hw3/accessibility-hosted.json); separate from local accessibility.json and browser-session Web Vitals. Automated partial audit, not certification |
-| Still open | Render build environment lacks **VITE_SENTRY_DSN**; user must add it privately from .env.local and choose Save, rebuild, and deploy, then verify a new hosted event. Firebase authorized domain/custom-domain checks and source-map/release/readable-stack work remain explicit; no hosted Sentry acceptance claim |
+| Subsequent hosted closure | DSN/configuration and real hosted receipt are now verified in the HW3-hosted milestone below. Two critical runtime entries remain open; source-map/release/readable-stack additions are outside this checkpoint |
 
 UI: https://lab6-24521198.onrender.com/#man-dan-fc ; same-origin API /api/v2. Source/docs follow-up triggers separate CI; final-SHA verification is returned in the handoff. Existing fixture/mock vs real-service boundaries and earlier one real tracker E2E are preserved; auth/upload not repeated. **Two critical runtime entries remain OPEN**, no audit-clean claim. No new report/feature/Bonus or forced push.
+
+
+### HW3-hosted Sentry final milestone (2026-12-24)
+
+| Check | Actual hosted result |
+| --- | --- |
+| Deployment / health | Existing Free Lab 6 service; same code SHA `37b8861511fcca38b26071e578b77cd47b8e956e`, deploy `dep-dcm0t7uq1p3s73cmco90`. Reconciled only the missing DSN and rebuilt. Health 200/ready/missing [], tracker 200/version 3 |
+| Source | https://lab6-24521198.onrender.com/#man-dan-fc ; actual hosted browser/SDK, no local app server or local receipt substitution |
+| Real receipt | Event **e6c9ff1c5dde4008914e878f524cbb20**, Sentry received **2026-12-23T18:12:24.989875Z** = **2026-12-24 01:12:24 UTC+07:00**. [Exact receipt API](https://sentry.io/api/0/projects/nguyen-thai-khanh-nguyen/lab6-frontend/events/e6c9ff1c5dde4008914e878f524cbb20/), [LAB6-FRONTEND-2](https://nguyen-thai-khanh-nguyen.sentry.io/issues/170450499/) |
+| HW3-hosted label | Remote frame filename contains the unique HW3-hosted trigger marker. Existing safe message/qa_scope remain HW3 as enforced by the unchanged data filter. Exact new event/project/time/marker verified via authenticated CLI, not merely an ID or HTTP 200. Source URL is browser-observed; request URL stays redacted |
+| Hosted tracing / Web Vitals | Remote trace **7cb14e63be2f4f139d4313387e56bc09**; actual explicit metric-span values **LCP 668 ms, INP 32 ms, CLS 0.0005107972462972006**, equal to the hosted browser-session view. Normal 10% sampling preserved; one hosted session, not local values or production percentiles |
+| Cleanup / privacy | Only the temporary owned trigger script was supplied to the isolated test context; app/API/deployed SDK/Pusher/Sentry traffic real. Trigger removed/browser closed; no user/request/extra/breadcrumb/DSN/token content recorded |
+| Evidence / scope | [sentry-hosted-verification.json](qa/evidence/hw3/sentry-hosted-verification.json), screenshots 06-tracker-hosted.png / 07-web-vitals-hosted.png. No source/dependency/workflow changes, source-map pipeline, full test rerun, new feature or report |
+
+**Conclusion: HW3 functional acceptance, including hosted Sentry reception and hosted LCP/INP/CLS, PASS. Two known critical runtime dependency entries remain OPEN.** Previous 98-regression/4-fixture CI on the unchanged deployed code remains applicable; this checkpoint verifies hosted services separately. Historical local-only/missing-DSN records retain their capture-time meaning. Source maps/readable stack source context remain unconfigured and outside the requested scope.
