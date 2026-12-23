@@ -1,0 +1,59 @@
+{
+  "checkedAt": "2026-12-23T17:36:40.607Z",
+  "source": "actual running React/Vite application; normal SDK init; genuine DOM click handler exception",
+  "appUrl": "http://127.0.0.1:5176/",
+  "project": "lab6-frontend",
+  "sdk": {
+    "initialized": true,
+    "dsnPresent": true,
+    "traceSampleRate": 1,
+    "privacyFilter": true,
+    "projectMatches": true
+  },
+  "sdkFlush": true,
+  "expectedBrowserExceptions": 1,
+  "envelopeResponses": [
+    200,
+    200
+  ],
+  "eventId": "5f7348983ef049e69e38768d1a264b84",
+  "title": "Lab 6 application error (details redacted)",
+  "environment": "local-development",
+  "hasUser": false,
+  "hasRequest": false,
+  "hasExtra": false,
+  "hasBreadcrumbs": false,
+  "messageWasRedacted": true,
+  "frameCount": 1,
+  "remoteReceipt": "PASS: exact event independently read via authenticated CLI",
+  "temporaryTriggerRemoved": true,
+  "issue": {
+    "id": "170447971",
+    "shortId": "LAB6-FRONTEND-1",
+    "title": "Error: Lab 6 application error (details redacted)",
+    "url": "https://nguyen-thai-khanh-nguyen.sentry.io/issues/170447971/"
+  },
+  "receivedMessage": "Lab 6 application error (details redacted)",
+  "receivedAt": "2026-12-23T17:36:43.380967Z",
+  "remotePrivacy": {
+    "requestEntryAbsent": true,
+    "breadcrumbsAbsent": true
+  },
+  "traces": {
+    "count": 1,
+    "confirmed": true,
+    "names": [
+      "Lab 6 browser operation"
+    ],
+    "ids": [
+      "622b0f36c44744cbabcb0d2fa046cb24"
+    ]
+  },
+  "stackTrace": {
+    "frameCount": 1,
+    "hasSourceContext": false,
+    "productionSourcemaps": "NOT CONFIGURED; production stack readability remains pending"
+  },
+  "environmentFile": ".env.local (ignored; DSN value omitted)",
+  "tokenOrDsnIncluded": false
+}

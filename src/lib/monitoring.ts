@@ -38,7 +38,7 @@ export function monitoringOptions(dsn: string | undefined): Sentry.BrowserOption
     dsn, environment: import.meta.env.DEV ? 'local-development' : 'production-build',
     defaultIntegrations: false,
     integrations: [Sentry.browserTracingIntegration(), Sentry.globalHandlersIntegration(), Sentry.browserApiErrorsIntegration()],
-    tracesSampleRate: 0.1, tracePropagationTargets: [],
+    tracesSampleRate: import.meta.env.DEV ? 1.0 : 0.1, tracePropagationTargets: [],
     dataCollection: { userInfo: false, cookies: false, httpHeaders: false, httpBodies: [], urlQueryParams: false,
       graphQL: { document: false, variables: false }, genAI: { inputs: false, outputs: false }, mcp: { inputs: false, outputs: false },
       databaseQueryData: false, queues: false, stackFrameVariables: false, frameContextLines: 0 },
