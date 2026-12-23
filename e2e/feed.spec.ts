@@ -36,6 +36,9 @@ test('keyboard dialog, personal actions, native file preview and responsive feed
 
   const stories = page.getByRole('list', { name: 'Incident Stories minh họa' })
   await stories.focus()
+  // Reproduce a delayed native dialog-close notification after focus moved on.
+  await page.locator('dialog').dispatchEvent('close')
+  await expect(stories).toBeFocused()
   await page.keyboard.press('End')
   await expect.poll(() => stories.evaluate((element) => element.scrollLeft)).toBeGreaterThan(0)
   await page.keyboard.press('Home')

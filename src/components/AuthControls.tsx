@@ -25,6 +25,14 @@ export function AuthControls({ session }: { session: AuthSession }) {
     } else if (!open && element.open) element.close()
   }, [open])
 
+  function closed() {
+    const element = dialog.current
+    // A queued close event can arrive after reopening or after focus moved on.
+    if (element?.open) return
+    setOpen(false)
+    const active = document.activeElement
+    if (!active || active === document.body || element?.contains(active)) opener.current?.focus()
+  }
   function show(nextMode: typeof mode, button: HTMLButtonElement) {
     opener.current = button
     setMode(nextMode)
@@ -93,7 +101,7 @@ export function AuthControls({ session }: { session: AuthSession }) {
       )}
       {session.error && <p role="alert">{session.error}</p>}
       {message && !open && <p className="auth-message" role="status">{message}</p>}
-      <dialog ref={dialog} onKeyDown={keepFocus} aria-labelledby={`${id}-title`} onCancel={() => setOpen(false)} onClose={() => { setOpen(false); opener.current?.focus() }}>
+      <dialog ref={dialog} onKeyDown={keepFocus} aria-labelledby={`${id}-title`} onCancel={() => setOpen(false)} onClose={closed}>
         <div className="dialog-heading">
           <h2 id={`${id}-title`}>{registering ? 'Tạo tài khoản' : 'Đăng nhập'}</h2>
           <button type="button" className="icon-button" aria-label="Đóng hộp thoại" onClick={() => setOpen(false)}>×</button>
