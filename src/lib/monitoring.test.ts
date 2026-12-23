@@ -19,6 +19,13 @@ it('redacts synthetic sensitive content from error events and streamed spans', (
   expect(JSON.stringify(span)).not.toContain(marker); expect(span.attributes['browser.web_vital.lcp.value']).toBe(123)
   expect(span.attributes['browser.web_vital.cls.value']).toBe(0.01)
   expect(span.attributes['sentry.op']).toBe('ui.webvital.lcp')
+  const verification = sanitizeError({ type: undefined, exception: { values: [{ value: 'HW3 Sentry production verification' }] } })
+  expect(verification.exception?.values?.[0]?.value).toBe('HW3 Sentry production verification')
+  expect(verification.tags).toEqual({ qa_scope: 'HW3', synthetic: 'true' })
+  const lookalike = sanitizeError({ type: undefined, tags: { unsafe: marker }, exception: { values: [{ value: `HW3 Sentry production verification ${marker}` }] } })
+  expect(lookalike.tags).toBeUndefined()
+  expect(JSON.stringify(lookalike)).not.toContain(marker)
+
 })
 it('keeps missing INP unknown and distinguishes CLS from milliseconds', () => {
   expect(vitalsStore.getSnapshot().INP).toBeNull(); expect(formatVital('INP', null)).toContain('Chưa có')

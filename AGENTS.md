@@ -1,6 +1,6 @@
 # Lab 6
 
-Read project_rules.md, TASK_DECOMPOSITION.md, AI_FAILURE_AUDIT.md and README.md before changes. Current authorized scope: Homework 3 Man Dan FC demo tracker, reaction Stories, Sentry/Web Vitals, local accessibility and production preparation. Reuse accepted EX/HW1/HW2; no Bonus/S3T Pulse, new report, push or Lab 5 changes. Preserve working-tree changes and historical evidence. Commit locally only; never force-push.
+Read project_rules.md, TASK_DECOMPOSITION.md, AI_FAILURE_AUDIT.md and README.md before changes. Current authorization: close HW3 with a normal origin/main push, exact-SHA Actions verification/fixes, production-preview Sentry verification and existing Lab 6 Render deployment/configuration review. Reuse accepted EX/HW1/HW2; no Bonus/S3T Pulse, new report, paid resources or Lab 5 changes. Preserve working-tree changes/history and every CI gate. Commit/push required fixes/docs normally; never force-push.
 
 Stack: React 19/createRoot, strict TypeScript 7, Vite/plain CSS, Zod; Express 5, Mongoose 8, Firebase, Cloudinary and Pusher. QA remains a dev-only AI SDK 7 ToolLoopAgent and official MCP stdio integration. No agent/admin UI in the social feed.
 

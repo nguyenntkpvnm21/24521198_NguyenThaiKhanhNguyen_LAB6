@@ -2,13 +2,16 @@ import * as Sentry from '@sentry/react'
 import type { ErrorEvent } from '@sentry/react'
 type StreamedSpanJSON = Parameters<NonNullable<Sentry.BrowserOptions['beforeSendSpan']>>[0]
 
+const HW3_VERIFICATION = 'HW3 Sentry production verification'
+
 // Construct an allowlisted event rather than trying to enumerate every secret key.
 export function sanitizeError(event: ErrorEvent): ErrorEvent {
   return {
     type: undefined, event_id: event.event_id, timestamp: event.timestamp, platform: 'javascript', level: 'error',
     environment: import.meta.env.DEV ? 'local-development' : 'production-build',
+    ...(event.exception?.values?.some(value => value.value === HW3_VERIFICATION) ? { tags: { qa_scope: 'HW3', synthetic: 'true' } } : {}),
     exception: { values: (event.exception?.values ?? [{ type: 'Error' }]).slice(0, 3).map(value => ({
-      type: 'Error', value: 'Lab 6 application error (details redacted)',
+      type: 'Error', value: value.value === HW3_VERIFICATION ? HW3_VERIFICATION : 'Lab 6 application error (details redacted)',
       stacktrace: { frames: value.stacktrace?.frames?.slice(-20).map(frame => ({
         filename: frame.filename?.match(/\/assets\/[a-zA-Z0-9_.-]+\.js/)?.[0] ?? '[redacted]',
         lineno: frame.lineno, colno: frame.colno,
