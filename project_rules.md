@@ -1,6 +1,6 @@
 # Project rules — Lab 6
 
-- Current scope: reuse completed EX/Sprint work and implement only Homework 1 gaps: accessible Stories navigation and optimistic post creation/reconciliation. No HW2/HW3/Bonus, Redis, offline queues, roles, moderation or new frameworks. The current HW1 batch is commit-only: do not push/deploy. Preserve all existing changes and remote history.
+- Current scope: reuse completed EX/Sprint work and implement only Homework 1 gaps: accessible Stories navigation and optimistic post creation/reconciliation. No HW2/HW3/Bonus, Redis, offline queues, roles, moderation or new frameworks. The current HW1 closeout authorizes normal pushes to origin/main, hosted Actions monitoring and necessary fixes/documentation; preserve every gate, existing changes and remote history. No HW2/new report.
 - Stack: React 19/createRoot, strict TypeScript, Vite, plain CSS; Express 5, Mongoose 8, Firebase Modular/Admin, Zod, Pusher; independent TypeScript MCP stdio package. Independent dev-only QA package: AI SDK 7, local Ollama by default, actual MCP clients.
 - Keep Lab 5 files, data and services untouched. Use lab6 database, lab6_posts/lab6_upload_intents collections, lab6-evidence channel and server-controlled lab6 media prefix.
 - Secrets belong only in ignored server environment files. VITE_* is public. Never log tokens, credentials or raw provider errors. Track only placeholder .env.example.

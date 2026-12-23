@@ -1,6 +1,6 @@
 # Lab 6 · Justice Journal
 
-React 19/createRoot + strict TypeScript + Vite/CSS, Firebase Modular/Admin, Express 5, Mongoose 8, Cloudinary signed direct upload, Pusher Channels. Current scope: completed Ex 0.1-3.1/Sprint 1-3, Ex 3.2 defense preparation, and Homework 1 only. EX commits/hosted CI are historical published evidence; the current HW1 batch is local, not pushed/deployed. No HW2/HW3/Bonus or unrelated features.
+React 19/createRoot + strict TypeScript + Vite/CSS, Firebase Modular/Admin, Express 5, Mongoose 8, Cloudinary signed direct upload, Pusher Channels. Current scope: completed Ex 0.1-3.1/Sprint 1-3, Ex 3.2 defense preparation, and Homework 1 only. EX commits/hosted CI are historical published evidence; the current HW1 closeout publishes commits and verifies hosted Actions as recorded below. No HW2/HW3/Bonus or unrelated features.
 
 ## Setup và chạy
 
@@ -280,7 +280,7 @@ HW1 reuses the EX Firebase auth/native forms, React 19/strict TypeScript/Zod, Fo
 
 Pending cards live separately from validated server posts. The existing server-owned upload intent is exposed as mediaIntentId in post DTOs/events; a confirmed post with that intent suppresses its temporary card immediately. POST response and Pusher event deduplicate by _id in either order. Failure removes only the temporary card, retains caption/file/preview and permits metadata-only retry; it cannot remove a post already confirmed by realtime. Pending cards say they are unsaved, disable personal/share actions, and never enter API payloads. Double-submit is blocked synchronously by the existing busy guard.
 
-Local verification: **typecheck/lint/66 Vitest tests/build PASS**, plus **2 Playwright browser fixture tests PASS** and real stdio MCP scans with 0 findings. CI selects both browser tests with test:browser:ci; the new failure test explicitly mocks auth/config/sign/upload/posts and requires no private provider/model setup. Unit doubles cover both response/event orders and initial-GET races. These local HW1 results are not a new hosted GitHub Actions PASS; this batch is not pushed/deployed.
+Local verification: **typecheck/lint/66 Vitest tests/build PASS**, plus **2 Playwright browser fixture tests PASS** and real stdio MCP scans with 0 findings. CI selects both browser tests with test:browser:ci; the new failure test explicitly mocks auth/config/sign/upload/posts and requires no private provider/model setup. Unit doubles cover both response/event orders and initial-GET races. These preserved local results are separate from hosted GitHub Actions acceptance below; CI keeps the fixture/double boundaries explicit.
 
 One new **real** Firebase -> Cloudinary -> MongoDB -> Pusher/reload flow passed, post **6b2bde5ae36a74223ed0d8e9**: PNG 22,991 bytes, measured progress, sign 201/binary 200/post 201, author/media/timestamps/index verified, one document per intent, one event/card per tab, no event-driven GET/no tab-B reload, CDN decoded and reload GET 200. No successful-flow console errors; missing/invalid token calls returned 401. The disposable account was deleted, Demo post/asset retained. For the pending screenshot only, forwarding the genuine metadata request is briefly held; upload and responses are real. Failure/race doubles remain separate. This uses ordinary Playwright, not an additional MCP browser run.
 
@@ -304,4 +304,21 @@ Use `npm run test:browser:ci` for isolated fixture UI checks; on Windows set LAB
 | [06 rollback fixture](qa/evidence/hw1/06-rollback-explicit-fixture.png) | Mocked failure: no pending card, form retained; explicitly labelled on screenshot |
 | [live assertions](qa/evidence/hw1/live-summary.json), [cleanup](qa/evidence/hw1/cleanup.json) | Sanitized real-service status/count/DB comparisons and disposable-account deletion |
 
-HW1 is ready locally at **http://127.0.0.1:5176/#post-6b2bde5ae36a74223ed0d8e9** (API port 3006). The hosted EX app has not received these HW1 changes. The two previously documented critical runtime dependency entries remain open; no forced/major upgrade or clean-audit claim. Build warning: current web chunk 511.45 kB. Agent mock-model boundaries, unmeasured INP and pending live defense remain unchanged; no HW2/HW3/Bonus work.
+HW1 is ready locally at **http://127.0.0.1:5176/#post-6b2bde5ae36a74223ed0d8e9** (API port 3006). Hosted CI verification is separate from the preserved browser/service evidence; no new hosted browser acceptance is claimed in this closeout. The two previously documented critical runtime dependency entries remain open; no forced/major upgrade or clean-audit claim. Build warning after the focus correction: current web chunk 511.56 kB. Agent mock-model boundaries, unmeasured INP and pending live defense remain unchanged; no HW2/HW3/Bonus work.
+
+
+### HW1 hosted GitHub Actions acceptance
+
+Published implementation: **`afbaa97e5775cef428f62c82d9ef2ace708568ac`** on `origin/main`; [actual successful run 51365997069](https://github.com/nguyenntkpvnm21/24521198_NguyenThaiKhanhNguyen_LAB6/actions/runs/51365997069). This is hosted Ubuntu/Chromium evidence, separate from the local checks above. The completed run/job logs verify every gate:
+
+| Hosted gate | Result |
+| --- | --- |
+| Locked installs, strict typecheck, ESLint/Oxlint | PASS |
+| Vitest regressions | **66 PASS**: 22 web + 12 API + 6 MCP + 26 QA |
+| Build | PASS; >500 kB warning retained |
+| Official MCP stdio scans / native SDK approval | PASS; approval orchestration uses the labelled mock model |
+| Playwright fixture UI | **2 PASS**; includes delayed dialog-close focus regression and optimistic rollback/retry |
+
+The first hosted runs exposed delayed dialog-close focus restoration stealing focus from Stories. The corrected handler preserves a user's outside focus; the existing browser test now reproduces the delayed notification deterministically while retaining End/Home assertions. All gates remain enabled. Details and the unsuccessful CSS-snap hypothesis are in [AI_FAILURE_AUDIT.md](AI_FAILURE_AUDIT.md).
+
+Response/event reordering and rollback use doubles/fixtures. The separate [real-service evidence](qa/evidence/hw1/live-summary.json) proves Firebase–Cloudinary–MongoDB–Pusher upload, reload and two-tab delivery for post `6b2bde5ae36a74223ed0d8e9`; these services are not rerun by hosted CI. **Two known critical runtime dependency entries remain OPEN.** HW1 functional/CI acceptance is complete; no HW2/Bonus or new report. A documentation-only follow-up is pushed and its own final-SHA CI is verified in the handoff; the pinned run above identifies the accepted application source, not a claim that future commits inherit success.
