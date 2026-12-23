@@ -1,6 +1,6 @@
 # Lab 6 · Justice Journal
 
-React 19/createRoot + strict TypeScript + Vite/CSS, Firebase Modular/Admin, Express 5, Mongoose 8, Cloudinary signed direct upload, Pusher Channels. Current scope: completed Ex 0.1-3.1/Sprint 1-3, Ex 3.2 defense preparation, and Homework 1; the current Homework 2 implementation is local/commit-only. EX/HW1 commits and hosted CI acceptance are published evidence below; HW2 currently has local verification only. No HW3/Bonus or unrelated features; HW2 is not pushed/deployed.
+React 19/createRoot + strict TypeScript + Vite/CSS, Firebase Modular/Admin, Express 5, Mongoose 8, Cloudinary signed direct upload, Pusher Channels. Current scope: completed Ex 0.1-3.1/Sprint 1-3, Ex 3.2 defense preparation, and Homework 1; Homework 2 publication/hosted acceptance is recorded below. EX/HW1 commits and hosted CI acceptance are published evidence below; HW2 hosted verification is recorded in its acceptance section. No HW3/Bonus or unrelated features; HW2 is published with hosted CI; no new hosted application/browser acceptance is implied.
 
 ## Setup và chạy
 
@@ -324,7 +324,7 @@ The first hosted runs exposed delayed dialog-close focus restoration stealing fo
 Response/event reordering and rollback use doubles/fixtures. The separate [real-service evidence](qa/evidence/hw1/live-summary.json) proves Firebase–Cloudinary–MongoDB–Pusher upload, reload and two-tab delivery for post `6b2bde5ae36a74223ed0d8e9`; these services are not rerun by hosted CI. **Two known critical runtime dependency entries remain OPEN.** HW1 functional/CI acceptance is complete; no HW2/Bonus or new report. A documentation-only follow-up is pushed and its own final-SHA CI is verified in the handoff; the pinned run above identifies the accepted application source, not a claim that future commits inherit success.
 
 
-## Homework 2 (local acceptance, 2026-12-23)
+## Homework 2 (implementation and acceptance, 2026-12-23)
 
 Baseline: published HW1 `08d97985b10e3412f0aef2e3778a3631550863fe`. HW2 reuses the existing MCP server, Git/regex scanner, Babel parser, Playwright, guarded diff code and AI SDK ToolLoopAgent. Added only the three required typed MCP tools and an optional HW2 tool profile in the existing agent. Shared patch guards live in mcp/src/patch.ts; qa/src/patch.ts re-exports the same API. QA prebuild/pretypecheck generates those shared declarations, so clean installs work without checked-in dist. No app feature/auth/upload behavior, provider, transport or agent architecture is replaced.
 
@@ -346,10 +346,27 @@ npm run hw2:acceptance           # real fixture checks + read-only audit of runn
 npm run hw2:acceptance -- --ci    # fixtures only; no private API/model/dev server
 ```
 
-Local gates **PASS**: typecheck, ESLint/Oxlint, **73 Vitest regressions** (22 web + 12 API + 12 MCP + 27 QA), build and the existing **2 browser fixture tests**. Both EX stdio tools/SDK approval acceptance still PASS, with historical evidence preserved byte-for-byte. Workflow YAML was parsed and compared with HW1: every original step/permission is unchanged, with one added HW2 acceptance step after installing Chromium. Its exact command passed locally; **HW2 has not been pushed and hosted Actions has not been run for HW2**.
+Local gates **PASS**: typecheck, ESLint/Oxlint, **73 Vitest regressions** (22 web + 12 API + 12 MCP + 27 QA), build and the existing **2 browser fixture tests**. Both EX stdio tools/SDK approval acceptance still PASS, with historical evidence preserved byte-for-byte. Workflow YAML was parsed and compared with HW1: every original step/permission is unchanged, with one added HW2 acceptance step after installing Chromium. Its exact command passed locally; the later **real hosted acceptance is recorded below** and keeps fixture/live distinctions explicit.
 
 [Real HW2 acceptance evidence](qa/evidence/hw2/acceptance.json): synthetic source credential detected by AST without returning its value; invalid browser fixture has **3 findings** (unnamed button, unlabelled input, heading skip), valid fixture **0**, and running signed-out Lab 6 route **0 within this partial scope**. Actual snapshots were collected; only bytes/hash are shared. External redirect blocked, navigation timeout returned a recoverable error with browser closed, and the next valid call succeeded. Direct real MCP pending/reject/cancel/approve returned 0/0/0/1 writes with exact bytes. The real SDK loop with scripted mock model also returned 0/0/0/1; approve called all three actual MCP tools. The loop stopped at exactly **15 steps**, zero writes, closed transport. All generated fixture files and HTTP servers were cleaned; no app source defect was introduced. Demo without TTY stayed pending with zero writes and cleanup.
 
 Verification boundaries: the model and approval decisions in acceptance are scripted doubles; MCP JSON-RPC transport, filesystem guards, Chromium and accessibility queries are real. This is the Lab 6 MCP tool using Playwright library, not a claim of a new run of the separate Playwright MCP/DevTools MCP servers. Live provider/auth/upload was not repeated. Accessibility coverage is partial, signed-out and read-only; no full WCAG certification or real model inference. Snapshot digests do not certify accessibility.
 
-API references checked: [SDK input_required](https://ts.sdk.modelcontextprotocol.io/v2/servers/input-required.html), [client request handlers](https://ts.sdk.modelcontextprotocol.io/v2/clients/server-requests.html), [Playwright ariaSnapshot](https://playwright.dev/docs/api/class-locator#locator-aria-snapshot). Installed TypeScript 7.0.2 has no createSourceFile/compiler AST export; the already-installed Babel parser is reused, with no extra parser. Playwright 1.66.0 and diff 8.0.4 match the existing tool families. The shared diff parser was patched within major 8 for [GHSA-73rr-hh4g-fpgx](https://github.com/advisories/GHSA-73rr-hh4g-fpgx); independent MCP/QA installs report no vulnerabilities after that patch. **The separately documented two critical Mongoose/driver runtime entries remain OPEN; the app audit is not clean.** No forced fix, major migration, HW3/Bonus or HW2 report. The requested HW1 PDF is an external submission artifact, not committed app source.
+API references checked: [SDK input_required](https://ts.sdk.modelcontextprotocol.io/v2/servers/input-required.html), [client request handlers](https://ts.sdk.modelcontextprotocol.io/v2/clients/server-requests.html), [Playwright ariaSnapshot](https://playwright.dev/docs/api/class-locator#locator-aria-snapshot). Installed TypeScript 7.0.2 has no createSourceFile/compiler AST export; the already-installed Babel parser is reused, with no extra parser. Playwright 1.66.0 and diff 8.0.4 match the existing tool families. The shared diff parser was patched within major 8 for [GHSA-73rr-hh4g-fpgx](https://github.com/advisories/GHSA-73rr-hh4g-fpgx); independent MCP/QA installs report no vulnerabilities after that patch. **The separately documented two critical Mongoose/driver runtime entries remain OPEN; the app audit is not clean.** No forced fix, major migration or HW3/Bonus. User-requested HW1/HW2 PDFs are external submission artifacts, not committed app source.
+
+
+### HW2 hosted GitHub Actions acceptance
+
+Published implementation SHA: **`42ce9647f32ca9cec027eb8a824cfc57f8551dc5`**; [actual successful run 51378920870](https://github.com/nguyenntkpvnm21/24521198_NguyenThaiKhanhNguyen_LAB6/actions/runs/51378920870). Public run/job logs confirm every gate on that exact application source:
+
+| Hosted gate | Actual result |
+| --- | --- |
+| Locked installs, strict typecheck, ESLint/Oxlint | PASS |
+| Vitest | **73 PASS**: 22 web + 12 API + 12 MCP + 27 QA |
+| Build, real EX MCP scans and existing mock SDK approval fixture | PASS |
+| HW2 typed MCP / real Chromium / mock approval fixture | PASS; the pipeline runs `npm run hw2:acceptance -- --ci` after installing Chromium |
+| Existing Playwright UI fixture regressions | **2 PASS**, no assertion or gate removed |
+
+The hosted HW2 gate listed the three typed tools with readOnlyHint true/true/false and matching schemas. Real Chromium found 3 issues in the invalid fixture and 0 in the valid fixture; timeout/redirect blocking and recovery passed. Direct MCP and native SDK approval branches each proved **pending/reject/cancel = 0 target writes; approve = 1 exact reviewed patch**. The scripted mock-model agent called the actual MCP tools, stopped at 15 steps, and closed its transport; all fixtures were cleaned. MCP transport/browser/filesystem calls are real; orchestration/model and acceptance decisions are scripted doubles, not real model inference.
+
+[Preserved local real MCP/browser evidence](qa/evidence/hw2/acceptance.json) additionally records the running signed-out Lab 6 route (0 findings in the limited audit scope). Hosted CI uses its own temporary browser fixture, does not require that dev server and does not overwrite this local evidence. **Two critical runtime dependency entries remain OPEN**; successful CI does not make the app audit clean. HW2 functional/CI acceptance is complete; no HW3/Bonus or new app feature. A documentation-only follow-up is checked independently on its own final SHA before handoff; this pinned implementation run does not claim coverage of later commits.
