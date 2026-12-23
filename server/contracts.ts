@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import type { TrackerStore } from './tracker-repository.js'
 
 export const MAX_BYTES = 5 * 1024 * 1024
 export const mimeSchema = z.enum(['image/jpeg', 'image/png', 'image/webp'])
@@ -8,6 +9,7 @@ export interface Identity { uid: string; username: string }
 export interface Intent { id: string; ownerUid: string; publicId: string; mimeType: z.infer<typeof mimeSchema>; size: number; expiresAt: Date }
 export interface StoredPost { _id: string; authorUid: string; username: string; caption: string; mediaUrl: string; mediaIntentId: string; createdAt: Date; updatedAt: Date }
 export interface Repository {
+  tracker?: TrackerStore
   saveIntent(intent: Intent): Promise<void>
   getIntent(id: string): Promise<Intent | null>
   findPost(intentId: string): Promise<StoredPost | null>

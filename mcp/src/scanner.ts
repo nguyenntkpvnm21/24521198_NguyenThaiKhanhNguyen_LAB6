@@ -75,15 +75,18 @@ export async function scan(root: string, tool: 'check_env_leaks' | 'audit_wcag_b
       if (isEnv(file)) continue // Check Git status only; never read private env values.
       if (!textExtensions.has(extname(file)) && !['.gitignore', '.env.example'].includes(basename(file))) { result.skippedFiles++; continue }
       if (tool === 'audit_wcag_buttons' && !/\.[jt]sx$/.test(file)) continue
+      // Dependency locks can grow with legitimate tooling; scan their full text
+      // under a separate bound. Source limits and the 8 MiB total remain intact.
+      const fileLimit = basename(file) === 'package-lock.json' ? 512 * 1024 : 256 * 1024
       const size = (await lstat(file)).size
-      if (size > 256 * 1024) { result.skippedFiles++; result.complete = false; continue }
+      if (size > fileLimit) { result.skippedFiles++; result.complete = false; continue }
       totalBytes += size
       if (totalBytes > 8 * 1024 * 1024) { result.complete = false; break }
       // Recheck canonical path immediately before reading to reject symlink escapes.
       const canonical = await realpath(file)
       if (!safePath(collected.root, canonical) || (await lstat(file)).isSymbolicLink()) { result.skippedFiles++; continue }
       const handle = await open(file, 'r')
-      const buffer = Buffer.alloc(256 * 1024 + 1)
+      const buffer = Buffer.alloc(fileLimit + 1)
       let length = 0
       try {
         while (length < buffer.length) {
@@ -92,7 +95,7 @@ export async function scan(root: string, tool: 'check_env_leaks' | 'audit_wcag_b
           length += bytesRead
         }
       } finally { await handle.close() }
-      if (length > 256 * 1024) { result.skippedFiles++; result.complete = false; continue }
+      if (length > fileLimit) { result.skippedFiles++; result.complete = false; continue }
       const bytes = buffer.subarray(0, length)
       if (bytes.includes(0)) { result.skippedFiles++; continue }
       const text = bytes.toString('utf8')

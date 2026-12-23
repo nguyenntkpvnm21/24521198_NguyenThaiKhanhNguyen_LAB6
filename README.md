@@ -370,3 +370,49 @@ Published implementation SHA: **`42ce9647f32ca9cec027eb8a824cfc57f8551dc5`**; [a
 The hosted HW2 gate listed the three typed tools with readOnlyHint true/true/false and matching schemas. Real Chromium found 3 issues in the invalid fixture and 0 in the valid fixture; timeout/redirect blocking and recovery passed. Direct MCP and native SDK approval branches each proved **pending/reject/cancel = 0 target writes; approve = 1 exact reviewed patch**. The scripted mock-model agent called the actual MCP tools, stopped at 15 steps, and closed its transport; all fixtures were cleaned. MCP transport/browser/filesystem calls are real; orchestration/model and acceptance decisions are scripted doubles, not real model inference.
 
 [Preserved local real MCP/browser evidence](qa/evidence/hw2/acceptance.json) additionally records the running signed-out Lab 6 route (0 findings in the limited audit scope). Hosted CI uses its own temporary browser fixture, does not require that dev server and does not overwrite this local evidence. **Two critical runtime dependency entries remain OPEN**; successful CI does not make the app audit clean. HW2 functional/CI acceptance is complete; no HW3/Bonus or new app feature. A documentation-only follow-up is checked independently on its own final SHA before handoff; this pinned implementation run does not claim coverage of later commits.
+
+
+## Homework 3 — Man Dan FC demo tracker
+
+Reuses accepted EX/HW1/HW2 (baseline `80a7b6a6ba57cc860996f989c3a0dcd45afef885`), StoriesStrip, MongoDB and the existing Pusher connection. Adds a compact **labelled demo** dashboard at `/#man-dan-fc`, recent results/reaction Stories, Zod-validated tracker rules, read-only GET `/api/v2/tracker`, versioned match deltas and a server-only demo CLI. No public tracker mutation, new admin UI, football provider, Bonus or S3T Pulse.
+
+```powershell
+npm run api
+npm run dev
+# In another terminal, using existing ignored .env.server.local:
+npm run tracker:demo -- seed            # inserts demo only if absent; never resets it
+npm run tracker:demo -- update loss 9   # persist demo match/rank, then publish delta
+npm run tracker:demo -- update draw 8   # illustrative streak reset and rank rise
+npm run tracker:demo -- replay          # repeat current version; no additional DB match
+```
+
+Open two tabs at **http://127.0.0.1:5176/#man-dan-fc**. CLI writes only `lab6/lab6_tracker`, fixed `man-dan-fc-demo`; it requires the existing `MONGODB_URI`, `PUSHER_APP_ID`, `PUSHER_KEY`, `PUSHER_SECRET`, `PUSHER_CLUSTER`. Keep their values private. Seed/update publishes only after persistence; optimistic compare-and-set rejects concurrent updates. Streak counts finished matches only; wins/draws reset it, IDs/revisions deduplicate and times normalize. Rank/penultimate labels are derived. The demo retains at most 200 matches and rejects overflow rather than silently truncating history. A delta has at most 10 match upserts; per-match timestamps and standing version handle reordering without full-feed/tracker refetch. Missing initial API data stays unavailable, not an invented partial baseline.
+
+| Local acceptance | Evidence | Limits |
+| --- | --- | --- |
+| Tracker + real MongoDB/Pusher, two tabs/replay/reload PASS | [live-acceptance.json](qa/evidence/hw3/live-acceptance.json), [direct Mongo comparison](qa/evidence/hw3/mongo-verification.json), [tab A](qa/evidence/hw3/01-tracker-tab-a-real.png), [tab B](qa/evidence/hw3/02-tracker-tab-b-real.png) | Football data is demo. Version 2 -> 3; each tab 1 matching entry, 2 events including replay, 0 event-driven GETs. A/B images intentionally show the same state; JSON assertions prove independent tabs |
+| Keyboard/mobile PASS | [mobile](qa/evidence/hw3/04-tracker-mobile-real.png), e2e/tracker.spec.ts | Ordinary Playwright; CI uses API/WebSocket fixtures, live E2E uses real providers |
+| Web Vitals collected after real foreground interaction | [values](qa/evidence/hw3/live-acceptance.json), [screenshot](qa/evidence/hw3/03-web-vitals-local-production.png) | Local production build on port 3016: LCP **92 ms**, INP **24 ms**, CLS **0.0006385** (unitless); one browser-session sample, not production-user percentiles. Missing samples remain unknown |
+| Sentry integration/privacy tests PASS | src/lib/monitoring.ts and monitoring.test.ts | **Actual event receipt not verified: VITE_SENTRY_DSN missing** |
+| Lighthouse Accessibility **100/100** | [result](qa/evidence/hw3/accessibility.json), [actual report screenshot](qa/evidence/hw3/05-lighthouse-local-production.png) | Lighthouse 13.9.1, local production only, partial automated audit; no deployed URL/full-WCAG claim |
+| typecheck/lint/98 Vitest/build; 4 browser fixture tests; 1 live tracker E2E PASS | Existing npm scripts, [MCP/approval compatibility](qa/evidence/hw3/compatibility.json) | 30 web + 28 API + 13 MCP + 27 QA; hosted HW3 CI not run because this task does not push |
+
+Sentry **11.29.0** is compatible with React 19 and uses [official React setup/error hooks](https://docs.sentry.io/platforms/javascript/guides/react/) plus [data collection/before-send options](https://docs.sentry.io/platforms/javascript/guides/react/configuration/options/). This SDK version uses `dataCollection` and streamed `beforeSendSpan`; no copied deprecated `sendDefaultPii`/transaction API. Browser tracing and React errors are configured with allowlisted output; no Replay, breadcrumbs, user identity, form text, request headers/body or URL queries. Add optional **`VITE_SENTRY_DSN`** to ignored client env and Render's build environment, then rebuild/restart. This is the public ingestion DSN, **never** a Sentry auth token/API key. Empty/invalid DSN disables delivery while the app and local metrics work. No real Sentry event is claimed. [web-vitals 6.2.3](https://github.com/GoogleChrome/web-vitals) supplies actual LCP/INP/CLS callbacks; values are shown under the footer's browser-session details.
+
+Local production check uses existing scripts, without changing Render/Lab 5:
+
+```powershell
+npm run build:deploy
+$env:NODE_ENV='production'; $env:PORT='3016'; npm start
+# Separate terminal, explicit opt-in (adds ONE labelled demo match):
+$env:LAB6_TRACKER_LIVE='1'; $env:LAB6_HW3_EVIDENCE='1'
+$env:LAB6_TRACKER_URL='http://127.0.0.1:3016'
+node node_modules/@playwright/test/cli.js test e2e/tracker-live.spec.ts
+# Remove these task env overrides after the checks in each relevant terminal.
+```
+
+Run the unchanged local gates: `npm run typecheck`, `npm run lint`, `npm test`, `npm run build`, `npm run test:browser:ci`. Existing CI includes all tracker boundary tests and four fixture browser tests, blanks Firebase/Pusher/Sentry and needs no paid providers/model/Ollama. Lockfile growth required a separate **512 KiB fully scanned package-lock.json bound**; the scanner retains its **256 KiB source / 8 MiB total** limits and old rejection tests, with a new large-lock detection/redaction/overflow regression. No gate/file was skipped. Real stdio/SDK/mock/browser compatibility reruns preserve historical HW2/EX evidence byte-for-byte.
+
+To repeat the installed Lighthouse tool, run `node node_modules/lighthouse/cli/index.js http://127.0.0.1:3016 --only-categories=accessibility --chrome-flags="--headless=new" --output=json --output-path=qa/.runtime/hw3-lighthouse-repeat.json` (select an existing Chrome with `--chrome-path` if needed). Raw full reports stay ignored; submission evidence is compact.
+
+Deployment is **prepared, not published for HW3**: retain the existing Render Free Node service and build/start/private server environment/Firebase authorized-domain setup; optional DSN is a build-time variable. A later authorized push + successful exact-SHA Actions/Render deployment, health/tracker smoke and Lighthouse on the actual hosted URL are still required. Existing EX deployment does not prove HW3 is live. **Two known critical runtime Mongoose 8/driver entries remain OPEN**; no major upgrade/forced audit fix. Current ~696 kB web chunk warning retained. Agent orchestration/approval remains mock-model testing with real MCP/browser calls; no real inference or oral defense claimed. This task creates screenshots/evidence and a local commit only, no report or push.

@@ -1,10 +1,11 @@
 import { useEffect, useState, type Dispatch, type SetStateAction } from 'react'
 import Pusher from 'pusher-js'
+import { TRACKER_EVENT } from '../../server/tracker-contracts'
 import { pusherSettings } from '../lib/config'
 import { postSchema, type Post } from '../lib/schemas'
 
 export type RealtimeStatus = 'unconfigured' | 'connecting' | 'live' | 'error'
-export function usePusherDelta(setPosts: Dispatch<SetStateAction<Post[]>>) {
+export function usePusherDelta(setPosts: Dispatch<SetStateAction<Post[]>>, onTracker?: (payload: unknown) => void) {
   const [status, setStatus] = useState<RealtimeStatus>(pusherSettings ? 'connecting' : 'unconfigured')
   useEffect(() => {
     if (!pusherSettings) return
@@ -18,6 +19,7 @@ export function usePusherDelta(setPosts: Dispatch<SetStateAction<Post[]>>) {
       if (!parsed.success) return
       setPosts((current) => current.some((post) => post._id === parsed.data._id) ? current : [parsed.data, ...current])
     }
+    const receiveTracker = (payload: unknown) => { if (active) onTracker?.(payload) }
     const ready = () => { if (active) setStatus('live') }
     const failed = () => { if (active) setStatus('error') }
     const stateChanged = ({ current }: { current: string }) => {
@@ -32,6 +34,7 @@ export function usePusherDelta(setPosts: Dispatch<SetStateAction<Post[]>>) {
         client = new Pusher(key, { cluster, forceTLS: true })
         channel = client.subscribe(channelName)
         channel.bind(event, receive)
+        if (onTracker) channel.bind(TRACKER_EVENT, receiveTracker)
         channel.bind('pusher:subscription_succeeded', ready)
         channel.bind('pusher:subscription_error', failed)
         client.connection.bind('state_change', stateChanged)
@@ -41,6 +44,7 @@ export function usePusherDelta(setPosts: Dispatch<SetStateAction<Post[]>>) {
     return () => {
       active = false
       channel?.unbind(event, receive)
+      if (onTracker) channel?.unbind(TRACKER_EVENT, receiveTracker)
       channel?.unbind('pusher:subscription_succeeded', ready)
       channel?.unbind('pusher:subscription_error', failed)
       client?.connection.unbind('state_change', stateChanged)
@@ -48,6 +52,6 @@ export function usePusherDelta(setPosts: Dispatch<SetStateAction<Post[]>>) {
       client?.unsubscribe(channelName)
       client?.disconnect()
     }
-  }, [setPosts])
+  }, [setPosts, onTracker])
   return status
 }

@@ -73,3 +73,18 @@ it('exposes connection failure and recovers after a subscription succeeds', asyn
   act(() => client.handlers.get('pusher:subscription_succeeded')?.({}))
   expect(screen.getByText('live')).toBeInTheDocument()
 })
+
+it('routes tracker events on the same connection and removes its handler on cleanup', async () => {
+  const onTracker = vi.fn()
+  const setPosts = vi.fn()
+  function TrackerHarness() { usePusherDelta(setPosts, onTracker); return null }
+  const view = render(<TrackerHarness />)
+  await waitFor(() => expect(transport.instances).toHaveLength(1))
+  const client = transport.instances[0]!
+  const receive = client.handlers.get('tracker-updated')!
+  act(() => receive({ version: 2 }))
+  expect(onTracker).toHaveBeenCalledWith({ version: 2 }); expect(setPosts).not.toHaveBeenCalled()
+  view.unmount()
+  expect(client.handlers.size).toBe(0); expect(client.disconnect).toHaveBeenCalledTimes(1)
+  act(() => receive({ version: 3 })); expect(onTracker).toHaveBeenCalledTimes(1)
+})

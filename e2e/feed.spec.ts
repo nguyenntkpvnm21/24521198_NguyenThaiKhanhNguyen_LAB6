@@ -1,8 +1,13 @@
+import { demoTracker } from '../server/tracker-contracts.js'
 import { mkdir } from 'node:fs/promises'
 import { expect, test } from '@playwright/test'
 import { randomUUID } from 'node:crypto'
 
 const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jG9kAAAAASUVORK5CYII=', 'base64')
+test.beforeEach(async ({ page }) => {
+  await page.route('**/api/v2/tracker', route => route.fulfill({ json: { tracker: demoTracker(new Date('2026-12-23T00:00:00Z')) } }))
+})
+
 test('keyboard dialog, personal actions, native file preview and responsive feed', async ({ page, context }) => {
   const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))

@@ -83,3 +83,12 @@ Corrected application source `afbaa97e5775cef428f62c82d9ef2ace708568ac` passed [
 | Reusing the diff dependency | Initial new MCP install selected 8.0.2; npm audit identified the known low-severity parse/apply advisory | Pin compatible 8.0.4 before acceptance/commit; keep the existing QA parser at that patched version and preserve the unrelated two critical runtime entries |
 
 HW2 corrections above passed 73 regressions, strict typecheck/lint/build, existing browser regressions and real modern MCP/Chromium + mock SDK acceptance. Scripted approval is distinguished from genuine transport/browser calls; no real model or provider failure is invented.
+
+
+## HW3 local implementation corrections
+
+- An edit using PowerShell Get-Content without explicit UTF-8 corrupted Vietnamese literals in the existing browser fixture. ESLint detected irregular whitespace before acceptance. Restored that file from the clean HW2 Git version and reapplied only the tracker fixture additions using explicit UTF-8; no accepted baseline test/assertion was removed. No service or user data changed.
+- Initial Sentry integration assumed an exported span type and a data-collection option name that SDK 11.29.0 does not expose. Strict typecheck rejected them. Corrected against installed official declarations: derive the span type from BrowserOptions.beforeSendSpan, use stackFrameVariables/frameContextLines, and supply ErrorEvent.type. No real Sentry delivery was claimed.
+
+- Initial full regression exposed the root lockfile growing from 261,165 to 306,496 bytes beyond the scanner's 256 KiB source bound after legitimate HW3 tooling installation. Added a separate 512 KiB dependency-lock bound while still scanning every byte, retaining the 256 KiB source/8 MiB total limits and all old rejection assertions. New regression proves detection/redaction inside a 300 KiB lock and rejection beyond both bounds. No file was excluded and no gate was disabled.
+- Reusing Stories introduced a control name containing the old carousel name, making an existing partial-name browser locator ambiguous. Gave tracker controls distinct Man Dan FC names; kept the existing browser assertions intact and re-ran all four browser fixture tests.

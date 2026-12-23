@@ -1,7 +1,9 @@
+> Current authorization: HW3 only; preserve EX/HW1/HW2, no push/report/Bonus/S3T Pulse or Lab 5 changes. Historical task-specific permissions below do not authorize publication in this task.
+
 # Project rules — Lab 6
 
-- Current scope: requested HW1 PDF plus HW2 only: three typed MCP tools over existing stdio, real browser route checks, existing SDK/mock approval. Reuse EX/QA architecture; no HW3/Bonus, model install/API credit, Streamable HTTP or unrelated features. Current closeout authorizes normal origin/main pushes, hosted Actions verification/fixes and the requested HW2 PDF; preserve existing changes/history and all CI gates.
-- Stack: React 19/createRoot, strict TypeScript, Vite, plain CSS; Express 5, Mongoose 8, Firebase Modular/Admin, Zod, Pusher; independent TypeScript MCP stdio package. Independent dev-only QA package: AI SDK 7, local Ollama by default, actual MCP clients.
+- Historical HW2 scope: requested HW1 PDF plus HW2 only: three typed MCP tools over existing stdio, real browser route checks, existing SDK/mock approval. Reuse EX/QA architecture; no HW3/Bonus, model install/API credit, Streamable HTTP or unrelated features. Current closeout authorizes normal origin/main pushes, hosted Actions verification/fixes and the requested HW2 PDF; preserve existing changes/history and all CI gates.
+- Stack: React 19/createRoot, strict TypeScript, Vite, plain CSS; Express 5, Mongoose 8, Firebase Modular/Admin, Zod, Pusher; independent TypeScript MCP stdio package. Independent dev-only QA package: AI SDK 7, accepted mock-model orchestration and actual MCP clients; optional provider adapters remain available.
 - Keep Lab 5 files, data and services untouched. Use lab6 database, lab6_posts/lab6_upload_intents collections, lab6-evidence channel and server-controlled lab6 media prefix.
 - Secrets belong only in ignored server environment files. VITE_* is public. Never log tokens, credentials or raw provider errors. Track only placeholder .env.example.
 - Validate boundary data with Zod. Verify Bearer ID tokens with Firebase Admin; derive authorUid and username from verified identity, never client claims.
@@ -30,3 +32,13 @@
 - HW1: keep transient pending cards separate from validated server posts; correlate with the existing server-owned media intent ID. Response/event order must never duplicate a post. Roll back only the pending card on failure, preserve form data, and retain server-confirmed events. Pending cards are not saved posts; disable their personal/share actions. Use real progress, no fake upload/auth. Existing local Like/Verify need no persistence API. Necessary sanitized HW1 screenshots may be saved in qa/evidence/hw1; no separate survey/report document.
 
 - Current report authorization includes the requested HW2 PDF, reusing existing evidence. Its prompt URL is pending user input; do not substitute a prior prompt. HW2 evidence stays compact under qa/evidence/hw2. Patch proposals are limited to one safe existing JSX button aria-label insertion; exact diff/base/digest approval and path protections are required. Route audits default to Lab 6 loopback only, use isolated real Chromium and clean up, and are partial accessibility checks.
+
+## Homework 3 current rules
+
+- Fixed, labelled Man Dan FC demo only. Persist to lab6_tracker; read-only GET endpoint, server/operator CLI for seed/update/replay. No public mutation or admin UI. Keep existing posts/media/auth intact.
+- Zod boundaries, finished matches only, win/draw breaks streak, chronological normalization, latest-revision match-ID dedup, actual totalTeams-1 penultimate and derived rank movement. Reject history overflow rather than silently miscount a truncated streak.
+- Expected-version database update precedes tracker-updated publication. Delta upserts share the existing Pusher connection, do not replace/refetch the feed; support initial-GET races, replays and out-of-order events with cleanup. Failed baseline GET cannot become a fabricated complete tracker from a partial delta.
+- Sentry 11.29 React SDK and Web Vitals 6.2.3 use actual installed APIs. VITE_SENTRY_DSN optional; missing DSN means no real delivery claim. Explicit data-collection restrictions, no replay and allowlisted outgoing error/span fields; never send identity, form contents, credentials, headers/body/query or raw errors. LCP/INP ms; CLS unitless; missing INP unknown. Local/demo measurement is not production-user RUM.
+- Existing CI includes tracker edge tests and four browser fixtures, with no provider/model requirements. Preserve all gates. Scanner reads package-lock.json fully under a separate 512 KiB cap; source 256 KiB and aggregate 8 MiB limits remain, with oversize regression assertions intact.
+- Existing Render Free build/start is prepared only: this task does not push/deploy HW3. Local Lighthouse Accessibility 100/100 is automated evidence, not deployed-site acceptance or full WCAG certification. Keep the two known critical runtime entries open.
+- Evidence/screenshots belong to qa/evidence/hw3; reuse them for a later requested report. No report now. Commit locally and state Sentry/deployment/hosted-CI blockers honestly.

@@ -2,6 +2,7 @@ import { createHash, randomUUID } from 'node:crypto'
 import express, { type ErrorRequestHandler, type RequestHandler } from 'express'
 import cors from 'cors'
 import { z, ZodError } from 'zod'
+import { trackerSchema } from './tracker-contracts.js'
 import { createPostSchema, HttpError, postDto, signSchema, type Identity, type MediaProvider, type Repository } from './contracts.js'
 
 export interface ApiDependencies {
@@ -29,6 +30,11 @@ export function createApi(deps: ApiDependencies) {
     next()
   }
   app.get('/api/v2/health', (_req, res) => res.json({ status: deps.missing.length ? 'degraded' : 'ready', missing: deps.missing }))
+  app.get('/api/v2/tracker', async (_req, res) => {
+    if (!deps.repository.tracker) throw new HttpError(503, 'Demo tracker unavailable', 'SERVICE_UNAVAILABLE')
+    const state = await deps.repository.tracker.read()
+    res.set('Cache-Control', 'no-store').json({ tracker: state ? trackerSchema.parse(state) : null })
+  })
   app.post('/api/v2/media/sign', requireAuth, async (req, res) => {
     const input = signSchema.parse(req.body)
     const identity = res.locals.identity as Identity

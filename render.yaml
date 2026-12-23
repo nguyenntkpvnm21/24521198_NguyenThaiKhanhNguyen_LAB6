@@ -1,4 +1,6 @@
-# Existing EX application only. Secrets are supplied privately in Render.
+# Existing Lab 6 application; HW3 is prepared locally, not published in this task.
+# Optional VITE_SENTRY_DSN is a public build-time DSN, never a Sentry auth token.
+# Add it privately in Render Environment and rebuild if Sentry delivery is desired.
 services:
   - type: web
     name: lab6-24521198

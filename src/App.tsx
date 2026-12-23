@@ -1,3 +1,6 @@
+import { TrackerPanel } from './components/TrackerPanel'
+import { WebVitalsPanel } from './components/WebVitalsPanel'
+import { useTracker } from './hooks/useTracker'
 import { AuthControls } from './components/AuthControls'
 import { EvidenceUploadForm } from './components/EvidenceUploadForm'
 import { PostStream } from './components/PostStream'
@@ -10,12 +13,13 @@ import { useFeed } from './hooks/useFeed'
 function App() {
   const session = useAuth()
   const { posts, setPosts, addPost, beginPost, settlePost, loading, error, reload } = useFeed()
-  const realtime = usePusherDelta(setPosts)
+  const tracker = useTracker()
+  const realtime = usePusherDelta(setPosts, tracker.receiveDelta)
   return (
     <>
       <a className="skip-link" href="#main">Đến nội dung chính</a>
       <header className="site-header">
-        <a className="brand" href="#" aria-label="Lab 6 · Trang đầu"><span className="brand-mark" aria-hidden="true">J/</span><span>JUSTICE JOURNAL<small>LAB 6 · SOCIAL EVIDENCE FEED</small></span></a>
+        <a className="brand" href="#" title="Trang đầu"><span className="brand-mark" aria-hidden="true">J/</span><span>JUSTICE JOURNAL<small>LAB 6 · SOCIAL EVIDENCE FEED</small></span></a>
         <AuthControls session={session} />
       </header>
       <main id="main" className="page-shell">
@@ -28,6 +32,7 @@ function App() {
         </section>
         <div className="demo-banner"><span className="demo-label">LAB 6 · DEMO</span><p>Stories và bài mẫu là minh họa, không phải bằng chứng thật. Like/Verify chỉ ghi nhận lựa chọn trên trang này; không xác nhận tính đúng sai.</p></div>
         <StoriesStrip stories={stories} />
+        <TrackerPanel tracker={tracker.tracker} status={tracker.status} realtime={realtime} />
         <div className="feed-layout">
           <PostStream posts={posts} status={realtime} error={error} loading={loading} onReload={reload} />
           <aside className="feed-sidebar">
@@ -36,6 +41,7 @@ function App() {
           </aside>
         </div>
       </main>
+      <WebVitalsPanel />
       <footer className="site-footer"><span>JUSTICE JOURNAL / LAB 6</span><span>Thông tin cần được kiểm chứng.</span></footer>
     </>
   )

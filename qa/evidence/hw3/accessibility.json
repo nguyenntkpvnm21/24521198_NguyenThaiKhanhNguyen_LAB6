@@ -1,0 +1,14 @@
+{
+  "capturedAt": "2026-12-23T16:54:33.374Z",
+  "environment": "local production build, npm run build:deploy + NODE_ENV=production PORT=3016 npm start",
+  "url": "http://127.0.0.1:3016/",
+  "tool": "Lighthouse 13.9.1",
+  "accessibility": 100,
+  "target": 95,
+  "pass": true,
+  "failedAutomatedAudits": [],
+  "manualChecksNotCertified": true,
+  "rawReportSha256": "d5d35666175cf66070aa62963d8d8875c625426d35aa7e560c897f38b8dd15a2",
+  "rawReportsIgnored": "qa/.runtime/hw3-lighthouse.report.{json,html}",
+  "deployedUrlAudited": false
+}

@@ -1,4 +1,5 @@
 import mongoose from 'mongoose'
+import { createTrackerStore } from './tracker-repository.js'
 import type { Intent, Repository, StoredPost } from './contracts.js'
 
 export async function connectRepository(uri: string): Promise<Repository> {
@@ -20,6 +21,7 @@ export async function connectRepository(uri: string): Promise<Repository> {
   await Promise.all([IntentModel.init(), PostModel.init()])
   const toPost = (doc: { _id: unknown; authorUid: string; username: string; caption: string; mediaUrl: string; mediaIntentId: string; createdAt: Date; updatedAt: Date }): StoredPost => ({ ...doc, _id: String(doc._id) })
   return {
+    tracker: createTrackerStore(connection),
     async saveIntent(intent) { await IntentModel.create(intent) },
     async getIntent(id) { return await IntentModel.findOne({ id }).lean() as Intent | null },
     async findPost(intentId) { const doc = await PostModel.findOne({ mediaIntentId: intentId }).lean(); return doc ? toPost(doc) : null },

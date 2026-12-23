@@ -1,0 +1,29 @@
+{
+  "checkedAt": "2026-12-23T17:01:41.851774+00:00",
+  "baselineSha": "80a7b6a6ba57cc860996f989c3a0dcd45afef885",
+  "branch": "main",
+  "typecheck": "PASS",
+  "lint": "PASS",
+  "vitest": {
+    "web": 30,
+    "api": 28,
+    "mcp": 13,
+    "qa": 27,
+    "total": 98
+  },
+  "build": "PASS (web chunk warning ~696 kB retained)",
+  "browserFixtures": {
+    "passed": 4,
+    "services": "explicit API/WebSocket/auth fixtures; no providers/model"
+  },
+  "liveTrackerBrowser": {
+    "passed": 1,
+    "services": "actual MongoDB/Pusher; labelled demo football data"
+  },
+  "existingCiCommandsAllPreserved": true,
+  "historicalEvidencePreserved": true,
+  "hostedHw3Ci": "NOT RUN; no push authorized",
+  "sentryDelivery": "NOT VERIFIED: VITE_SENTRY_DSN missing",
+  "realModelInference": false,
+  "criticalDependencyEntriesOpen": 2
+}

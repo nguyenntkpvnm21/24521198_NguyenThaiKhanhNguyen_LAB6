@@ -1,0 +1,12 @@
+{
+  "checkedAt": "2026-12-23T16:55:34.799Z",
+  "database": "lab6",
+  "collection": "lab6_tracker",
+  "demoOnly": true,
+  "version": 3,
+  "versionMatchesLiveEvidence": true,
+  "matchId": "demo-ce1c2cb0-0102-4bab-a25b-a1e15742cb6a",
+  "matchingDocuments": 1,
+  "matchingMatchEntries": 1,
+  "timestampsAreDates": true
+}

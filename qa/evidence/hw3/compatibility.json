@@ -1,0 +1,45 @@
+{
+  "checkedAt": "2026-12-23T16:56:33.562Z",
+  "legacyRealStdioScans": [
+    {
+      "tool": "check_env_leaks",
+      "complete": true,
+      "findings": 0
+    },
+    {
+      "tool": "audit_wcag_buttons",
+      "complete": true,
+      "findings": 0
+    }
+  ],
+  "legacyApprovalMockModel": [
+    {
+      "decision": "pending",
+      "targetWrites": 0,
+      "closed": true
+    },
+    {
+      "decision": "reject",
+      "targetWrites": 0,
+      "closed": true
+    },
+    {
+      "decision": "cancel",
+      "targetWrites": 0,
+      "closed": true
+    },
+    {
+      "decision": "approve",
+      "targetWrites": 1,
+      "closed": true
+    }
+  ],
+  "hw2FixtureAcceptance": {
+    "realMcpStdio": true,
+    "realChromium": true,
+    "fixtureCleanup": true,
+    "liveRouteNotRerun": true
+  },
+  "historicalEvidencePreserved": true,
+  "realModelInference": false
+}

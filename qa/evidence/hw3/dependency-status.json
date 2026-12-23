@@ -1,0 +1,40 @@
+{
+  "checkedAt": "2026-12-23T17:00:47.392Z",
+  "counts": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 2,
+    "total": 2
+  },
+  "critical": [
+    {
+      "name": "mongodb",
+      "range": "3.3.3 - 7.9.0-dev.20261119.sha.37e6a04c",
+      "isDirect": false,
+      "nodes": [
+        "node_modules/mongoose/node_modules/mongodb"
+      ],
+      "fixAvailable": {
+        "name": "mongoose",
+        "version": "9.13.6",
+        "isSemVerMajor": true
+      }
+    },
+    {
+      "name": "mongoose",
+      "range": "0.0.3 - 0.0.6 || 5.7.6 - 9.11.4",
+      "isDirect": true,
+      "nodes": [
+        "node_modules/mongoose"
+      ],
+      "fixAvailable": {
+        "name": "mongoose",
+        "version": "9.13.6",
+        "isSemVerMajor": true
+      }
+    }
+  ],
+  "status": "Known runtime Mongoose 8 / MongoDB driver entries remain OPEN; no force fix or major upgrade"
+}

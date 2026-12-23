@@ -5,8 +5,8 @@ import base from './playwright.config.ts'
 export default defineConfig({
   ...base,
   forbidOnly: true,
-  testMatch: /feed\.spec\.ts$/,
-  grep: /keyboard dialog, personal actions, native file preview and responsive feed$|HW1 optimistic rollback and retry with explicit auth and API fixtures$/,
+  testMatch: /(feed|tracker)\.spec\.ts$/,
+  grep: /keyboard dialog, personal actions, native file preview and responsive feed$|HW1 optimistic rollback and retry with explicit auth and API fixtures$|HW3 tracker fixture:/,
   use: {
     ...base.use,
     baseURL: 'http://127.0.0.1:5177',
@@ -22,7 +22,7 @@ export default defineConfig({
       VITE_FIREBASE_API_KEY: '', VITE_FIREBASE_AUTH_DOMAIN: '',
       VITE_FIREBASE_PROJECT_ID: '', VITE_FIREBASE_APP_ID: '',
       VITE_PUSHER_KEY: '', VITE_PUSHER_CLUSTER: '',
-      VITE_PUSHER_CHANNEL: '', VITE_PUSHER_EVENT: '',
+      VITE_PUSHER_CHANNEL: '', VITE_PUSHER_EVENT: '', VITE_SENTRY_DSN: '',
     },
   },
 })

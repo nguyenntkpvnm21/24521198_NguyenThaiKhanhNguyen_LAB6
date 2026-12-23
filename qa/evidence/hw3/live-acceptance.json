@@ -1,0 +1,42 @@
+{
+  "capturedAt": "2026-12-23T16:51:25.528Z",
+  "environment": "http://127.0.0.1:3016",
+  "services": "real MongoDB lab6/lab6_tracker + Pusher; demo football data; ordinary Playwright (not MCP)",
+  "versionBefore": 2,
+  "versionAfter": 3,
+  "matchId": "demo-ce1c2cb0-0102-4bab-a25b-a1e15742cb6a",
+  "databaseViaReadOnlyApi": {
+    "versionMatches": true,
+    "uniqueMatch": true
+  },
+  "losingStreak": 5,
+  "eventsPerTabIncludingReplay": [
+    2,
+    2
+  ],
+  "cardsPerTab": [
+    1,
+    1
+  ],
+  "eventDrivenGetCount": [
+    0,
+    0
+  ],
+  "noEventRefetchAssertedBeforeReload": true,
+  "noTabBNavigation": true,
+  "persistedAfterReload": true,
+  "keyboard": "PASS",
+  "mobile390": "PASS",
+  "applicationConsoleErrors": 0,
+  "vitals": {
+    "LCP": 92,
+    "INP": 24,
+    "CLS": 0.0006384965578715007
+  },
+  "units": {
+    "LCP": "ms",
+    "INP": "ms",
+    "CLS": "unitless"
+  },
+  "sentryDelivery": "NOT VERIFIED: VITE_SENTRY_DSN missing"
+}

@@ -74,3 +74,18 @@ it('excludes QA browser runtime profiles without hiding source fixtures', async 
   expect(result.ok).toBe(true)
   expect(result.findings.map(f => f.path)).toEqual(['fixtures/Demo.tsx'])
 })
+
+it('scans growing dependency locks completely, redacts findings and keeps separate source/lock bounds', async () => {
+  const root = await fixture()
+  const fakeSecret = `synthetic-${randomUUID()}`
+  await writeFile(join(root, 'package-lock.json'), ' '.repeat(300 * 1024) + `{"api_secret":"${fakeSecret}"}`)
+  const scanned = await scan(root, 'check_env_leaks')
+  expect(scanned.ok).toBe(true); expect(scanned.complete).toBe(true)
+  expect(scanned.findings.some(f => f.path === 'package-lock.json' && f.code === 'HARDCODED_CREDENTIAL')).toBe(true)
+  expect(JSON.stringify(scanned)).not.toContain(fakeSecret)
+  await writeFile(join(root, 'package-lock.json'), ' '.repeat(512 * 1024 + 1))
+  expect((await scan(root, 'check_env_leaks')).error).toContain('SCAN_LIMIT')
+  await writeFile(join(root, 'package-lock.json'), '{}')
+  await writeFile(join(root, 'source.ts'), ' '.repeat(256 * 1024 + 1))
+  expect((await scan(root, 'check_env_leaks')).error).toContain('SCAN_LIMIT')
+})
