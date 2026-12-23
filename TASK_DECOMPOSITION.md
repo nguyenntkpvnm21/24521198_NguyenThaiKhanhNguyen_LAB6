@@ -1,6 +1,6 @@
 # Lab 6 — Task decomposition
 
-Current scope: Homework 3 implementation/verification only, reusing accepted EX/HW1/HW2. Commit locally; no push, new report, Bonus/S3T Pulse or Lab 5 changes. HW2 baseline 80a7b6a6ba57cc860996f989c3a0dcd45afef885 remains the last hosted acceptance. Canonical filename: **TASK_DECOMPOSITION.md**.
+Current scope: HW3 closeout with authorized normal origin/main pushes, exact-SHA GitHub Actions, real production-preview Sentry verification and review of the existing Lab 6 Free Render deployment. Preserve EX/HW1/HW2/history/gates; no force-push, paid resources, report, Bonus/S3T Pulse or Lab 5 changes. Earlier no-push/local-only statements are historical. Canonical filename: **TASK_DECOMPOSITION.md**.
 
 **Nghiệm thu chức năng Ex 1.1, Ex 1.2 và Sprint 2: PASS bằng browser/dịch vụ thật.** API đã restart qua `npm run api`, mọi biến bắt buộc có mặt; health `ready`, `missing: []`. Không còn blocker cấu hình/upload. Rủi ro dependency Mongoose 8 còn mở, không đánh dấu npm audit sạch.
 
@@ -252,3 +252,18 @@ Boundaries: auth/Cloudinary uploads were unaffected and not repeated; prior real
 - Automatic browser tracing also read back from Sentry after allowing a normal navigation span to end. Development sampling 1.0, production 0.1; errors/tracing only, no Replay/log capture additions. Evidence: [sentry-verification.json](qa/evidence/hw3/sentry-verification.json). Historical JSON that says DSN missing retains its original capture-time meaning.
 - Follow-up local typecheck/lint/98 regressions/full build PASS. No dependency change, auth/upload rerun, push, hosted CI or deployment. Two known critical runtime entries stay OPEN.
 - **Local Sentry transport/receipt closed. Production remains pending**: Render build DSN/release, approved source-map upload and fresh hosted event/readable frames. Current privacy-restricted event has one frame but no source context; no readable-production-stack claim. Test issue left open; no silent resolve.
+
+
+### HW3 publication / production-preview / existing hosting acceptance (2026-12-24)
+
+| Criterion | Actual result / evidence |
+| --- | --- |
+| Normal publication | Correct `main` and origin checked; fetched remote ancestry, no force or overwrite. Published code SHA **8806136f0c073943f252cf8a9ff79ea948334af3**, including 8da7b59/3238ffe |
+| Hosted CI | [51398945376](https://github.com/nguyenntkpvnm21/24521198_NguyenThaiKhanhNguyen_LAB6/actions/runs/51398945376) **PASS on that exact code SHA**; 98 regressions + 4 browser fixtures, all original gates retained. [hosted-ci.json](qa/evidence/hw3/hosted-ci.json). No real-service/model secrets required; HW3 edge/fixture tests are in the existing pipeline |
+| Production-preview Sentry receipt | Rebuild + production start on local 3016. Exact fixed HW3 label accepted by privacy filter, real DOM-handler exception sent through normal SDK init. Authenticated CLI confirms event c5dd8e54b4a4412480d38ac201ec7295/project/tags and [LAB6-FRONTEND-2](https://nguyen-thai-khanh-nguyen.sentry.io/issues/170450499/); not merely local ID/HTTP 200. [sentry-production-verification.json](qa/evidence/hw3/sentry-production-verification.json) |
+| Tracing / Web Vitals receiver | Naturally sampled production trace 3191e75f7ab64aaf8f921d76a15ef77a read back from Sentry, unchanged sampling 0.1. Explicit metric-span attributes confirm **LCP 388 ms, INP 128 ms, CLS 0.0006384965578715007**. Local preview session only, not hosted-user RUM; placeholder/aggregate zeros not counted |
+| Existing hosting | Render Free lab6-24521198 auto-deployed code SHA 8806136 after checksPass; API health 200/ready/missing [], tracker 200/version 3. Correct repo/build/start/PORT/private env/secret-file names reviewed read-only; no paid resource, Lab 5 or hosting-env mutation. [deployment-review.json](qa/evidence/hw3/deployment-review.json) |
+| Accessibility | **Hosted URL Lighthouse 100/100**, [accessibility-hosted.json](qa/evidence/hw3/accessibility-hosted.json); separate from local accessibility.json and browser-session Web Vitals. Automated partial audit, not certification |
+| Still open | Render build environment lacks **VITE_SENTRY_DSN**; user must add it privately from .env.local and choose Save, rebuild, and deploy, then verify a new hosted event. Firebase authorized domain/custom-domain checks and source-map/release/readable-stack work remain explicit; no hosted Sentry acceptance claim |
+
+UI: https://lab6-24521198.onrender.com/#man-dan-fc ; same-origin API /api/v2. Source/docs follow-up triggers separate CI; final-SHA verification is returned in the handoff. Existing fixture/mock vs real-service boundaries and earlier one real tracker E2E are preserved; auth/upload not repeated. **Two critical runtime entries remain OPEN**, no audit-clean claim. No new report/feature/Bonus or forced push.

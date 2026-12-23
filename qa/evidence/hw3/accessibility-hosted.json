@@ -1,0 +1,13 @@
+{
+  "capturedAt": "2026-12-23T17:56:03.775Z",
+  "environment": "actual hosted Render URL; Lighthouse lab audit, not production-user RUM",
+  "url": "https://lab6-24521198.onrender.com/",
+  "deployedCodeSha": "8806136f0c073943f252cf8a9ff79ea948334af3",
+  "tool": "Lighthouse 13.9.1",
+  "accessibility": 100,
+  "target": 95,
+  "failedAutomatedAudits": [],
+  "rawReportSha256": "3e06e0711d21e58e829ef77abc9a6d8957d91d8753af71a427e0e21d785e7129",
+  "rawReportIgnored": "qa/.runtime/hw3-hosted-lighthouse.json",
+  "fullWcagCertification": false
+}

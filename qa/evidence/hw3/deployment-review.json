@@ -1,0 +1,63 @@
+{
+  "checkedAt": "2026-12-23T17:54:24.620Z",
+  "readOnly": true,
+  "serviceId": "srv-dcf9rb0473hc739ukpcg",
+  "name": "lab6-24521198",
+  "repo": "https://github.com/nguyenntkpvnm21/24521198_NguyenThaiKhanhNguyen_LAB6",
+  "branch": "main",
+  "plan": "free",
+  "url": "https://lab6-24521198.onrender.com",
+  "suspended": "not_suspended",
+  "autoDeployTrigger": "checksPass",
+  "buildCommand": "npm ci --include=dev && npm run build:deploy",
+  "startCommand": "npm start",
+  "healthCheckPath": "/api/v2/health",
+  "environmentReadHttp": 200,
+  "environmentPresence": {
+    "VITE_PUSHER_EVENT": true,
+    "VITE_PUSHER_CHANNEL": true,
+    "GOOGLE_APPLICATION_CREDENTIALS": true,
+    "NODE_VERSION": true,
+    "NODE_ENV": true,
+    "VITE_PUSHER_CLUSTER": true,
+    "VITE_PUSHER_KEY": true,
+    "VITE_FIREBASE_APP_ID": true,
+    "VITE_FIREBASE_PROJECT_ID": true,
+    "VITE_FIREBASE_AUTH_DOMAIN": true,
+    "VITE_FIREBASE_API_KEY": true,
+    "CLOUDINARY_API_SECRET": true,
+    "CLOUDINARY_API_KEY": true,
+    "CLOUDINARY_CLOUD_NAME": true,
+    "PUSHER_CLUSTER": true,
+    "PUSHER_SECRET": true,
+    "PUSHER_KEY": true,
+    "PUSHER_APP_ID": true,
+    "MONGODB_URI": true
+  },
+  "sentryDsnMatchesLocal": false,
+  "clientOriginMatchesHosted": true,
+  "secretFileNames": [
+    "firebase-admin.json"
+  ],
+  "latestDeploys": [
+    {
+      "id": "dep-dcm0kb3l550s73d7elqg",
+      "status": "live",
+      "commit": "8806136f0c073943f252cf8a9ff79ea948334af3",
+      "finishedAt": "2026-12-23T17:52:39.18964Z"
+    },
+    {
+      "id": "dep-dclv9drncjis73bksnug",
+      "status": "deactivated",
+      "commit": "80a7b6a6ba57cc860996f989c3a0dcd45afef885",
+      "finishedAt": "2026-12-23T16:21:16.696456Z"
+    },
+    {
+      "id": "dep-dclv7qijnfac73evtgrg",
+      "status": "deactivated",
+      "commit": "42ce9647f32ca9cec027eb8a824cfc57f8551dc5",
+      "finishedAt": "2026-12-23T16:17:46.108594Z"
+    }
+  ],
+  "changesMade": false
+}

@@ -92,3 +92,8 @@ HW2 corrections above passed 73 regressions, strict typecheck/lint/build, existi
 
 - Initial full regression exposed the root lockfile growing from 261,165 to 306,496 bytes beyond the scanner's 256 KiB source bound after legitimate HW3 tooling installation. Added a separate 512 KiB dependency-lock bound while still scanning every byte, retaining the 256 KiB source/8 MiB total limits and all old rejection assertions. New regression proves detection/redaction inside a 300 KiB lock and rejection beyond both bounds. No file was excluded and no gate was disabled.
 - Reusing Stories introduced a control name containing the old carousel name, making an existing partial-name browser locator ambiguous. Gave tracker controls distinct Man Dan FC names; kept the existing browser assertions intact and re-ran all four browser fixture tests.
+
+
+## HW3 production-preview evidence interpretation correction
+
+The first trace-readback helper recursively treated Sentry's aggregate `browser_web_vital` default-zero fields as individual measurements, overwriting a real LCP value. This was caught during review before committing the new evidence. The final readback accepts only explicitly present `span.data` metric keys with their actual span IDs: LCP 388 ms, INP 128 ms and CLS 0.0006384965578715007. No aggregate placeholder zero is presented as a measured metric. Application tracing/sampling was not changed to manufacture data.

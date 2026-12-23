@@ -1,0 +1,97 @@
+{
+  "verifiedAt": "2026-12-23T17:59:09.961094+00:00",
+  "sha": "8806136f0c073943f252cf8a9ff79ea948334af3",
+  "runUrl": "https://github.com/nguyenntkpvnm21/24521198_NguyenThaiKhanhNguyen_LAB6/actions/runs/51398945376",
+  "conclusion": "success",
+  "environment": "real GitHub Actions Ubuntu/Chromium",
+  "regressionCounts": {
+    "web": 30,
+    "api": 28,
+    "mcp": 13,
+    "qa": 27,
+    "total": 98
+  },
+  "browserFixturesPassed": 4,
+  "hw3EdgeTestsInExistingPipeline": true,
+  "liveServiceCredentialsRequired": false,
+  "model": "mock orchestration/approval only; no real model inference",
+  "liveTrackerE2eNotRerunByCi": true,
+  "gates": [
+    {
+      "name": "Set up job",
+      "result": "success"
+    },
+    {
+      "name": "Checkout",
+      "result": "success"
+    },
+    {
+      "name": "Set up Node",
+      "result": "success"
+    },
+    {
+      "name": "Install application dependencies",
+      "result": "success"
+    },
+    {
+      "name": "Install MCP dependencies",
+      "result": "success"
+    },
+    {
+      "name": "Install QA dependencies",
+      "result": "success"
+    },
+    {
+      "name": "Install isolated ESLint toolchain",
+      "result": "success"
+    },
+    {
+      "name": "Typecheck",
+      "result": "success"
+    },
+    {
+      "name": "ESLint and existing Oxlint checks",
+      "result": "success"
+    },
+    {
+      "name": "Vitest regressions (provider and model doubles are labelled)",
+      "result": "success"
+    },
+    {
+      "name": "Build",
+      "result": "success"
+    },
+    {
+      "name": "Real MCP stdio scans",
+      "result": "success"
+    },
+    {
+      "name": "SDK approval fixture with mock model and real MCP stdio",
+      "result": "success"
+    },
+    {
+      "name": "Install Playwright Chromium",
+      "result": "success"
+    },
+    {
+      "name": "HW2 typed MCP and Chromium with mock approval fixtures",
+      "result": "success"
+    },
+    {
+      "name": "Playwright UI and HW3 tracker regression (API/WebSocket fixtures, no live services)",
+      "result": "success"
+    },
+    {
+      "name": "Post Set up Node",
+      "result": "success"
+    },
+    {
+      "name": "Post Checkout",
+      "result": "success"
+    },
+    {
+      "name": "Complete job",
+      "result": "success"
+    }
+  ]
+}

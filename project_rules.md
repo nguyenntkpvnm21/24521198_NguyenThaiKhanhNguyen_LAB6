@@ -1,3 +1,5 @@
+> Current closeout authorization: normal Lab 6 main pushes and exact-SHA Actions verification/fixes; real production-preview Sentry verification and read-only review of the existing Free Render service. No paid resources, new features/report/Bonus or Lab 5 changes. This supersedes historical no-push statements.
+
 > Current authorization: HW3 only; preserve EX/HW1/HW2, no push/report/Bonus/S3T Pulse or Lab 5 changes. Historical task-specific permissions below do not authorize publication in this task.
 
 # Project rules — Lab 6

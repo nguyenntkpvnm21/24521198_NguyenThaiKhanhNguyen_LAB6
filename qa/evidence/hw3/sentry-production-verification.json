@@ -1,0 +1,118 @@
+{
+  "capturedAt": "2026-12-23T17:51:44.027Z",
+  "environment": "LOCAL production build, not a deployed URL",
+  "url": "http://127.0.0.1:3016",
+  "project": "lab6-frontend",
+  "buildCommand": "npm run build",
+  "startCommand": "NODE_ENV=production PORT=3016 npm start",
+  "buildAsset": "/assets/index-Dy5e2ula.js",
+  "buildSha256": "73ecf5736aafdc0e651557067ee067e112aedc9c630fef2776cd251060d7a082",
+  "traceSampleRate": 0.1,
+  "samplingUnmodified": true,
+  "attempts": 24,
+  "event": {
+    "eventId": "c5dd8e54b4a4412480d38ac201ec7295",
+    "message": "HW3 Sentry production verification",
+    "environment": "production-build",
+    "tags": {
+      "qa_scope": "HW3",
+      "synthetic": "true"
+    },
+    "hasUser": false,
+    "hasRequest": false,
+    "hasExtra": false,
+    "hasBreadcrumbs": false
+  },
+  "ingestionHttpStatuses": [
+    200
+  ],
+  "traceIds": [],
+  "metricSpans": [],
+  "vitals": {
+    "LCP": 388,
+    "CLS": 0.0006384965578715007,
+    "INP": 128
+  },
+  "units": {
+    "LCP": "ms",
+    "INP": "ms",
+    "CLS": "unitless"
+  },
+  "missingInpMeansUnmeasured": true,
+  "remoteReceipt": "PASS: exact event/project/tags independently read through authenticated CLI",
+  "temporaryTriggerRemoved": true,
+  "issue": {
+    "id": "170450499",
+    "shortId": "LAB6-FRONTEND-2",
+    "title": "Error: HW3 Sentry production verification",
+    "url": "https://nguyen-thai-khanh-nguyen.sentry.io/issues/170450499/"
+  },
+  "receivedAt": "2026-12-23T17:48:08.181310Z",
+  "receivedMessage": "HW3 Sentry production verification",
+  "remoteQaScope": "HW3",
+  "productionTraceVerification": {
+    "checkedAt": "2026-12-23T17:53:57.216Z",
+    "additionalNavigations": 4,
+    "samplingUnmodified": true,
+    "rate": 0.1,
+    "traceIds": [
+      "3191e75f7ab64aaf8f921d76a15ef77a"
+    ],
+    "metricSpans": [
+      {
+        "spanId": "96f07aceabf7f961",
+        "traceId": "3191e75f7ab64aaf8f921d76a15ef77a",
+        "metrics": {
+          "LCP": 388
+        }
+      }
+    ],
+    "vitals": {
+      "LCP": 388
+    },
+    "selection": "Retain the first navigation naturally sampled by the running production SDK; read-only diagnostics, no random/sampling override"
+  },
+  "serverTraces": [
+    {
+      "id": "3191e75f7ab64aaf8f921d76a15ef77a",
+      "remoteReadback": true,
+      "metrics": {
+        "LCP": 388,
+        "CLS": 0.0006384965578715007,
+        "INP": 128
+      },
+      "metricSpans": [
+        {
+          "spanId": "96f07aceabf7f961",
+          "metrics": {
+            "LCP": 388
+          }
+        },
+        {
+          "spanId": "8c5bc2544cc42eae",
+          "metrics": {
+            "CLS": 0.0006384965578715007
+          }
+        },
+        {
+          "spanId": "adc835efcdcb4fdb",
+          "metrics": {
+            "INP": 128
+          }
+        }
+      ]
+    }
+  ],
+  "serverConfirmedMetrics": {
+    "LCP": 388,
+    "CLS": 0.0006384965578715007,
+    "INP": 128
+  },
+  "serverMetricLimits": {
+    "interpretation": "Only explicit per-span data attributes are accepted; aggregate placeholder zeros ignored",
+    "missing": []
+  },
+  "initialOutgoingMetricObservation": {},
+  "productionSourcemaps": "NOT CONFIGURED; no readable-production-stack claim",
+  "deployedSentryVerified": false
+}
