@@ -62,3 +62,10 @@ Render HTTP 401 is recorded as an authentication blocker, not an AI error. A tra
 | Adding the HW1 browser fixture to CI selection | A start-anchored title alternative selected only the original UI test because Playwright matches the full title/path | Remove the start anchor; verify that the browser command discovers and runs both tests (no pass-with-no-tests or skipped gate) |
 
 Both corrections above passed the final 2-test real-Chrome browser fixture run; all 66 regressions, typecheck/lint/build and real MCP scans passed. Fixtures are explicit doubles; real upload acceptance is separate under qa/evidence/hw1.
+
+
+## Homework 1 hosted-CI correction (2026-12-23)
+
+The first real hosted run for ed3bc97, [51363206596](https://github.com/nguyenntkpvnm21/24521198_NguyenThaiKhanhNguyen_LAB6/actions/runs/51363206596), passed typecheck/lint, all 66 regressions, build, real MCP scans and the mock approval fixture, but the existing browser UI test failed: after End then Home the Stories scrollLeft remained 222 instead of 0. The rollback/retry browser fixture passed. The previous scroll-padding adjustment was insufficient on the Linux runner; Windows Chrome 159 and Playwright Chromium/Headless Shell 160 did not reproduce this result in the isolated diagnostic.
+
+Removed the optional CSS scroll-snap behavior from Stories so direct scrollBy/scrollTo keyboard/button navigation owns the final position. This does not remove carousel content, controls, keyboard support or any test/assertion. [CSS scroll-snap reference](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/scroll-snap-type) documents browser-managed snap enforcement and resnapping; the exact platform trigger was not proven locally. The unchanged hosted browser gate must pass before acceptance. No live auth/upload was repeated for this CSS-only fix.

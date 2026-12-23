@@ -42,9 +42,9 @@ h1 em { color: var(--green); font-style: normal; }
 .stories-controls { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
 .stories-controls p { color: var(--muted); font-size: .7rem; }
 .stories-controls .button { padding: 7px 12px; flex-shrink: 0; }
-.stories-strip { display: flex; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: 5px; gap: 14px; list-style: none; padding: 5px 5px 12px; margin: -5px; }
+.stories-strip { display: flex; overflow-x: auto; gap: 14px; list-style: none; padding: 5px 5px 12px; margin: -5px; }
 .stories-strip:focus-visible { outline: 3px solid #bc591c; outline-offset: 4px; }
-.stories-strip li { flex: 0 0 clamp(245px, 29%, 330px); scroll-snap-align: start; display: flex; gap: 12px; align-items: flex-start; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 18px 14px; }
+.stories-strip li { flex: 0 0 clamp(245px, 29%, 330px); display: flex; gap: 12px; align-items: flex-start; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 18px 14px; }
 .story-number { display: grid; place-items: center; flex-shrink: 0; width: 33px; height: 38px; border-radius: 17px 17px 4px 4px; color: var(--green); font-weight: 700; font-size: .8rem; background: #e7eddf; }
 .stories-strip h3 { font-size: .77rem; margin: 0 0 5px; }
 .stories-strip p { color: var(--muted); font-size: .7rem; line-height: 1.55; }
