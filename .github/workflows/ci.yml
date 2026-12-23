@@ -57,5 +57,7 @@ jobs:
         run: npm run qa:acceptance
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
+      - name: HW2 typed MCP and Chromium with mock approval fixtures
+        run: npm run hw2:acceptance -- --ci
       - name: Playwright UI regression (API fixture, no live services)
         run: npm run test:browser:ci

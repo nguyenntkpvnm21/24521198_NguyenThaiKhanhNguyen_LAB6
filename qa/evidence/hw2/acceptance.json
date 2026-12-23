@@ -1,0 +1,236 @@
+{
+  "date": "2026-12-23T16:03:38.761Z",
+  "model": "AI SDK 7.1.5 MockLanguageModelV4; scripted test double, no real inference",
+  "transport": "Official MCP 2.5.0 stdio, pinned 2026-07-28 input_required approval; real Playwright Chromium",
+  "sourceBaseline": "08d97985b10e3412f0aef2e3778a3631550863fe",
+  "tools": [
+    {
+      "name": "scan_env_secrets",
+      "readOnlyHint": true,
+      "schemas": true
+    },
+    {
+      "name": "audit_wcag_route",
+      "readOnlyHint": true,
+      "schemas": true
+    },
+    {
+      "name": "propose_a11y_patch",
+      "readOnlyHint": false,
+      "schemas": true
+    }
+  ],
+  "scanner": {
+    "syntheticDetected": true,
+    "astDetected": true,
+    "valuesRedacted": true
+  },
+  "browser": {
+    "invalidFixture": {
+      "ok": true,
+      "route": "http://127.0.0.1:58888/bad",
+      "violationCount": 3,
+      "violations": [
+        {
+          "code": "BUTTON_WITHOUT_NAME",
+          "locator": "html:nth-of-type(1) > body:nth-of-type(1) > main:nth-of-type(1) > button:nth-of-type(1)",
+          "message": "Visible button has no computed accessible name."
+        },
+        {
+          "code": "INPUT_WITHOUT_LABEL",
+          "locator": "html:nth-of-type(1) > body:nth-of-type(1) > main:nth-of-type(1) > input:nth-of-type(1)",
+          "message": "Visible form control has no computed accessible name."
+        },
+        {
+          "code": "HEADING_ORDER",
+          "locator": "html:nth-of-type(1) > body:nth-of-type(1) > main:nth-of-type(1) > h3:nth-of-type(1)",
+          "message": "Heading level skips a level."
+        }
+      ],
+      "snapshot": {
+        "captured": true,
+        "bytes": 112,
+        "sha256": "e5c1d70652bfb6bc7da72aa99d96a714c10d2433676970ba19067f9a06a3019a"
+      },
+      "cleanup": {
+        "pageClosed": true,
+        "browserClosed": true
+      },
+      "limitations": [
+        "Partial visible button names, form labels and heading structure only; not full WCAG certification.",
+        "Isolated signed-out Chromium, no clicks/form submission; external navigation and cross-origin requests blocked.",
+        "Accessibility snapshot is collected in memory; no input values or page text are returned."
+      ],
+      "error": null
+    },
+    "validFixture": {
+      "ok": true,
+      "route": "http://127.0.0.1:58888/good",
+      "violationCount": 0,
+      "violations": [],
+      "snapshot": {
+        "captured": true,
+        "bytes": 147,
+        "sha256": "1e6c0c4ea5f5725bf7c0a10c48ef3e379bc509ec9250330a3f473c774437c15a"
+      },
+      "cleanup": {
+        "pageClosed": true,
+        "browserClosed": true
+      },
+      "limitations": [
+        "Partial visible button names, form labels and heading structure only; not full WCAG certification.",
+        "Isolated signed-out Chromium, no clicks/form submission; external navigation and cross-origin requests blocked.",
+        "Accessibility snapshot is collected in memory; no input values or page text are returned."
+      ],
+      "error": null
+    },
+    "externalRedirectBlocked": true,
+    "timeoutCleaned": true,
+    "recovered": true
+  },
+  "mcpApproval": [
+    {
+      "decision": "pending",
+      "ok": true,
+      "status": "pending",
+      "targetWrites": 0,
+      "path": "qa/fixtures/runtime-0d455506-ca78-4960-95b1-7ebe103904d1/Button.tsx",
+      "reviewedDigest": "78e5af40f9c7781809d16fd80c8b0a14c2c21950b5ccf0e20a269241c82c22ba",
+      "error": null,
+      "exactExpectedBytes": true,
+      "reviewedBeforeWrite": true
+    },
+    {
+      "decision": "reject",
+      "ok": true,
+      "status": "rejected",
+      "targetWrites": 0,
+      "path": "qa/fixtures/runtime-0d455506-ca78-4960-95b1-7ebe103904d1/Button.tsx",
+      "reviewedDigest": "78e5af40f9c7781809d16fd80c8b0a14c2c21950b5ccf0e20a269241c82c22ba",
+      "error": null,
+      "exactExpectedBytes": true,
+      "reviewedBeforeWrite": true
+    },
+    {
+      "decision": "cancel",
+      "ok": true,
+      "status": "cancelled",
+      "targetWrites": 0,
+      "path": "qa/fixtures/runtime-0d455506-ca78-4960-95b1-7ebe103904d1/Button.tsx",
+      "reviewedDigest": "78e5af40f9c7781809d16fd80c8b0a14c2c21950b5ccf0e20a269241c82c22ba",
+      "error": null,
+      "exactExpectedBytes": true,
+      "reviewedBeforeWrite": true
+    },
+    {
+      "decision": "approve",
+      "ok": true,
+      "status": "applied",
+      "targetWrites": 1,
+      "path": "qa/fixtures/runtime-0d455506-ca78-4960-95b1-7ebe103904d1/Button.tsx",
+      "reviewedDigest": "78e5af40f9c7781809d16fd80c8b0a14c2c21950b5ccf0e20a269241c82c22ba",
+      "error": null,
+      "exactExpectedBytes": true,
+      "reviewedBeforeWrite": true
+    }
+  ],
+  "agentApproval": [
+    {
+      "decision": "pending",
+      "status": "pending",
+      "steps": 3,
+      "targetWrites": 0,
+      "toolsCalled": [
+        "scan_env_secrets",
+        "audit_wcag_route"
+      ],
+      "exactExpectedBytes": true,
+      "cleanup": {
+        "attempted": true,
+        "closed": true,
+        "error": null
+      }
+    },
+    {
+      "decision": "reject",
+      "status": "completed",
+      "steps": 4,
+      "targetWrites": 0,
+      "toolsCalled": [
+        "scan_env_secrets",
+        "audit_wcag_route"
+      ],
+      "exactExpectedBytes": true,
+      "cleanup": {
+        "attempted": true,
+        "closed": true,
+        "error": null
+      }
+    },
+    {
+      "decision": "cancel",
+      "status": "cancelled",
+      "steps": 3,
+      "targetWrites": 0,
+      "toolsCalled": [
+        "scan_env_secrets",
+        "audit_wcag_route"
+      ],
+      "exactExpectedBytes": true,
+      "cleanup": {
+        "attempted": true,
+        "closed": true,
+        "error": null
+      }
+    },
+    {
+      "decision": "approve",
+      "status": "completed",
+      "steps": 4,
+      "targetWrites": 1,
+      "toolsCalled": [
+        "scan_env_secrets",
+        "audit_wcag_route",
+        "propose_a11y_patch"
+      ],
+      "exactExpectedBytes": true,
+      "cleanup": {
+        "attempted": true,
+        "closed": true,
+        "error": null
+      }
+    }
+  ],
+  "agentLimit": {
+    "status": "step-limit",
+    "steps": 15,
+    "targetWrites": 0,
+    "cleanup": {
+      "attempted": true,
+      "closed": true,
+      "error": null
+    }
+  },
+  "runningLab6": {
+    "ok": true,
+    "route": "http://127.0.0.1:5176/",
+    "violationCount": 0,
+    "violations": [],
+    "snapshot": {
+      "captured": true,
+      "bytes": 5113,
+      "sha256": "0e867cae25939aa1b7b47cd13500a9c048dd91a2143ae84c7736bd041f5cf50d"
+    },
+    "cleanup": {
+      "pageClosed": true,
+      "browserClosed": true
+    },
+    "limitations": [
+      "Partial visible button names, form labels and heading structure only; not full WCAG certification.",
+      "Isolated signed-out Chromium, no clicks/form submission; external navigation and cross-origin requests blocked.",
+      "Accessibility snapshot is collected in memory; no input values or page text are returned."
+    ],
+    "error": null
+  },
+  "fixtureCleanup": true
+}

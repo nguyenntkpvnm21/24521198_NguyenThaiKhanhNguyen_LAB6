@@ -1,3 +1,4 @@
+import { astSecrets } from './secret-ast.js'
 import { readdir, lstat, open, realpath } from 'node:fs/promises'
 import { relative, resolve, extname, basename, sep } from 'node:path'
 import { spawnSync } from 'node:child_process'
@@ -6,7 +7,7 @@ import * as t from '@babel/types'
 import { z } from 'zod'
 
 export const findingSchema = z.object({ path: z.string(), line: z.number().int().positive(), column: z.number().int().positive(), code: z.string(), message: z.string() })
-export const outputSchema = z.object({ ok: z.boolean(), complete: z.boolean(), scannedFiles: z.number().int().nonnegative(), skippedFiles: z.number().int().nonnegative(), findings: z.array(findingSchema), limitations: z.array(z.string()), error: z.string().nullable() })
+export const outputSchema = z.object({ ok: z.boolean(), complete: z.boolean(), scannedFiles: z.number().int().nonnegative(), skippedFiles: z.number().int().nonnegative(), findings: z.array(findingSchema), limitations: z.array(z.string()), error: z.string().nullable(), analysis: z.object({ astFiles: z.number().int().nonnegative(), regexFiles: z.number().int().nonnegative() }) })
 export type AuditResult = z.infer<typeof outputSchema>
 type Finding = z.infer<typeof findingSchema>
 const excluded = new Set(['.git', 'node_modules', 'dist', 'dist-server', '.cache', '.runtime', '.agents', '.codex'])
@@ -52,7 +53,7 @@ const credentialPatterns = [
   { pattern: /https?:\/\/[a-zA-Z0-9.-]+\.herokuapp\.com\b/g, code: 'LEGACY_HEROKU_URL' },
 ]
 export async function scan(root: string, tool: 'check_env_leaks' | 'audit_wcag_buttons', maxFindings = 50): Promise<AuditResult> {
-  const result: AuditResult = { ok: true, complete: true, scannedFiles: 0, skippedFiles: 0, findings: [], limitations: ['Static, bounded audit only; no guarantee of all secrets or full WCAG compliance. No source snippets or credential values are returned.'], error: null }
+  const result: AuditResult = { ok: true, complete: true, scannedFiles: 0, skippedFiles: 0, findings: [], limitations: ['Static, bounded audit only; no guarantee of all secrets or full WCAG compliance. No source snippets or credential values are returned.'], error: null, analysis: { astFiles: 0, regexFiles: 0 } }
   try {
     if (tool === 'audit_wcag_buttons') result.limitations.push('Dynamic labels/expressions require browser review; CSS visibility, aria-labelledby references, focus order and full WCAG conformance are not established by this scan.')
     const collected = await collect(root)
@@ -98,6 +99,11 @@ export async function scan(root: string, tool: 'check_env_leaks' | 'audit_wcag_b
       const name = normalize(relative(collected.root, file))
       result.scannedFiles++
       if (tool === 'check_env_leaks') {
+        if (/\.[cm]?[jt]sx?$/.test(file)) {
+          for (const finding of astSecrets(name, text)) push({ path: name, ...finding })
+          result.analysis.astFiles++
+        }
+        result.analysis.regexFiles++
         for (const { pattern, code } of credentialPatterns) {
           pattern.lastIndex = 0
           for (const match of text.matchAll(pattern)) {

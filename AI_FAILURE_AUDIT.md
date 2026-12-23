@@ -71,3 +71,15 @@ The first real hosted run for ed3bc97, [51363206596](https://github.com/nguyennt
 The existing dialog onClose unconditionally focused its opener. The [HTML dialog closing algorithm](https://html.spec.whatwg.org/multipage/interactive-elements.html#close-the-dialog) restores native focus and then queues the close event, allowing a late handler to reclaim focus after the user moves to Stories. A deterministic delayed-close fixture added to the existing UI test reproduced RED locally: Stories became inactive immediately after the close notification. Fix: ignore stale close notifications while the dialog is reopened, and only apply fallback focus restoration while focus is still inside the closed dialog/on body; preserve a user's already selected outside control. The browser test retains all End/Home/button assertions and additionally verifies Stories keeps focus after the delayed notification. No gate/test is removed or converted to continue-on-error. Hosted verification is required before acceptance; live provider writes are not repeated for this UI-only correction.
 
 Corrected application source `afbaa97e5775cef428f62c82d9ef2ace708568ac` passed [actual hosted run 51365997069](https://github.com/nguyenntkpvnm21/24521198_NguyenThaiKhanhNguyen_LAB6/actions/runs/51365997069): all original gates, 66 regressions and both browser fixture tests, including the stronger delayed-close focus assertion. Local RED→GREEN and hosted success are distinct from the preserved real-service upload evidence.
+
+
+## Homework 2 observed corrections (2026-12-23)
+
+| Context | Observed AI-authored issue | Correction / verification |
+| --- | --- | --- |
+| Native MCP input_required form | The initial strict Zod confirmation object converted to additionalProperties, which the restricted elicitation schema rejects; the tool correctly returned an error and wrote zero files | Checked the installed builder directly; use a supported flat confirmation schema, retain strict tool input/base/digest guards, and add a builder/round-trip regression |
+| Final ESLint pass | The added safe-label character class escaped a trailing hyphen unnecessarily; no-useless-escape rejected it | Remove only the unnecessary escape, preserving the allowed label set and all lint gates |
+| Repository scanner regression | A new route-rejection test embedded a literal fake userinfo URL; the scanner correctly reported CREDENTIAL_URL in the test source | Construct the same harmless URL at runtime from explicitly labelled fixture values; retain userinfo rejection and credential detection rules unchanged |
+| Reusing the diff dependency | Initial new MCP install selected 8.0.2; npm audit identified the known low-severity parse/apply advisory | Pin compatible 8.0.4 before acceptance/commit; keep the existing QA parser at that patched version and preserve the unrelated two critical runtime entries |
+
+HW2 corrections above passed 73 regressions, strict typecheck/lint/build, existing browser regressions and real modern MCP/Chromium + mock SDK acceptance. Scripted approval is distinguished from genuine transport/browser calls; no real model or provider failure is invented.

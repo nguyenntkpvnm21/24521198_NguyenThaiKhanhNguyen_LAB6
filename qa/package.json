@@ -10,13 +10,15 @@
     "test": "npm run build && vitest run",
     "start": "node --env-file-if-exists=../.env.qa.local dist/cli.js",
     "browser": "node dist/browser.js",
-    "acceptance": "node dist/acceptance.js"
+    "acceptance": "node dist/acceptance.js",
+    "pretypecheck": "npm --prefix ../mcp run build",
+    "prebuild": "npm --prefix ../mcp run build"
   },
   "dependencies": {
     "@ai-sdk/openai": "4.0.134",
     "@modelcontextprotocol/client": "2.5.0",
     "ai": "7.1.5",
-    "diff": "^8.0.2",
+    "diff": "8.0.4",
     "zod": "^4.6.7"
   },
   "devDependencies": {

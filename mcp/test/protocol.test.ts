@@ -7,7 +7,7 @@ import { expect, it } from 'vitest'
 import { outputSchema } from '../src/scanner.js'
 
 it('calls both tools through a real stdio subprocess with validated output and recoverable errors', async () => {
-  const transport = new StdioClientTransport({ command: process.execPath, args: [resolve('dist/main.js')], stderr: 'pipe' })
+  const transport = new StdioClientTransport({ command: process.execPath, args: [resolve('dist/main.js'), '--legacy'], stderr: 'pipe' })
   const client = new Client({ name: 'lab6-protocol-check', version: '0.1.0' })
   const protocolErrors: string[] = []
   client.onerror = (error) => protocolErrors.push(error.message)
