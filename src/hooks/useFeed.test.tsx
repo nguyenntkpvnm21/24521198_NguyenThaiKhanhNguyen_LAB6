@@ -17,3 +17,18 @@ it('does not overwrite a live/create delta when the initial feed arrives later',
   expect(result.current.posts.map((item) => item._id)).toEqual(['db-new', 'db-older'])
   expect(request).toHaveBeenCalledTimes(1)
 })
+
+it('preserves a pending create while a delayed initial GET settles', async () => {
+  let complete!: (response: Response) => void
+  vi.spyOn(globalThis, 'fetch').mockImplementation(() => new Promise((resolve) => { complete = resolve }))
+  const { result } = renderHook(useFeed)
+  await waitFor(() => expect(globalThis.fetch).toHaveBeenCalledOnce())
+  const intentId = 'd89a715c-4998-4b87-b234-b27a899529a8'
+  act(() => result.current.beginPost({ intentId, author: 'Demo', caption: 'Pending context', imageUrl: 'blob:fixture' }))
+  await act(async () => complete(new Response(JSON.stringify({ posts: [] }))))
+  await waitFor(() => expect(result.current.loading).toBe(false))
+  expect(result.current.posts).toHaveLength(1)
+  expect(result.current.posts[0]?.pending).toBe(true)
+  act(() => result.current.settlePost(intentId))
+  expect(result.current.posts).toHaveLength(0)
+})

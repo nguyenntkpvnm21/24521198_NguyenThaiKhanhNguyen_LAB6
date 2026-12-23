@@ -1,9 +1,14 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
 import { ApiError, createEvidence, signAndUpload } from '../lib/api'
-import { evidenceSchema, type Post } from '../lib/schemas'
+import { evidenceSchema, type PendingEvidence, type Post } from '../lib/schemas'
 
-interface UploadProps { authenticated?: boolean; getToken?: () => Promise<string>; onCreated?: (post: Post) => void }
-export function EvidenceUploadForm({ authenticated = false, getToken, onCreated }: UploadProps) {
+interface UploadProps {
+  authenticated?: boolean; author?: string; getToken?: () => Promise<string>
+  onCreated?: (post: Post) => void
+  onPending?: (draft: PendingEvidence) => void
+  onSettled?: (intentId: string) => void
+}
+export function EvidenceUploadForm({ authenticated = false, author = 'Bạn', getToken, onCreated, onPending, onSettled }: UploadProps) {
   const id = useId()
   const input = useRef<HTMLInputElement>(null)
   const mounted = useRef(false)
@@ -52,6 +57,7 @@ export function EvidenceUploadForm({ authenticated = false, getToken, onCreated 
     const request = new AbortController()
     controller.current = request
     setPhase('signing'); setProgress(null)
+    let pendingIntent: string | undefined
     try {
       const token = await getToken()
       if (request.signal.aborted) throw new DOMException('Aborted', 'AbortError')
@@ -61,8 +67,11 @@ export function EvidenceUploadForm({ authenticated = false, getToken, onCreated 
           () => { if (mounted.current) setPhase('uploading') }, request.signal)
         uploaded.current = { file: file!, intentId }
       }
-      if (mounted.current) setPhase('saving')
-      const result = await createEvidence(parsed.data.caption, uploaded.current.intentId, token, request.signal)
+      if (request.signal.aborted || !mounted.current) throw new DOMException('Aborted', 'AbortError')
+      setPhase('saving')
+      pendingIntent = uploaded.current.intentId
+      onPending?.({ intentId: pendingIntent, caption: parsed.data.caption, imageUrl: preview, author })
+      const result = await createEvidence(parsed.data.caption, pendingIntent, token, request.signal)
       if (!mounted.current) return
       onCreated?.(result.post)
       form.reset(); chooseFile(undefined)
@@ -72,6 +81,7 @@ export function EvidenceUploadForm({ authenticated = false, getToken, onCreated 
       if (error instanceof ApiError && ['INTENT_EXPIRED', 'MEDIA_INVALID'].includes(error.code)) uploaded.current = null
       setFailure(error instanceof DOMException && error.name === 'AbortError' ? 'Yêu cầu đã dừng. Bạn có thể đăng nhập và thử lại.' : error instanceof ApiError ? error.message : 'Chưa hoàn tất đăng bài. Dữ liệu được giữ lại để thử lại.')
     } finally {
+      if (pendingIntent) onSettled?.(pendingIntent)
       busy.current = false
       if (mounted.current) setPhase('idle')
     }

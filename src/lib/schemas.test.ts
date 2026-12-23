@@ -25,3 +25,11 @@ describe('input boundaries', () => {
     expect(postSchema.safeParse({ ...post, isDemo: undefined }).success).toBe(false)
   })
 })
+
+it('keeps pending UI state out of untrusted post payloads and validates optional intent correlation', () => {
+  const post = { _id: 'server-post', author: 'Demo', caption: 'Context', createdAt: '2026-12-23T00:00:00Z', verification: 'unverified', isDemo: false }
+  const mediaIntentId = 'd89a715c-4998-4b87-b234-b27a899529a8'
+  expect(postSchema.parse({ ...post, mediaIntentId, pending: true })).not.toHaveProperty('pending')
+  expect(postSchema.parse({ ...post, mediaIntentId }).mediaIntentId).toBe(mediaIntentId)
+  expect(postSchema.safeParse({ ...post, mediaIntentId: '../../private' }).success).toBe(false)
+})

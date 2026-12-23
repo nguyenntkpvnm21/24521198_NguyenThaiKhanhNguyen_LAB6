@@ -23,7 +23,7 @@ export class HttpError extends Error {
 }
 export function postDto(post: StoredPost) {
   return {
-    _id: String(post._id), authorUid: post.authorUid, username: post.username,
+    _id: String(post._id), authorUid: post.authorUid, username: post.username, mediaIntentId: post.mediaIntentId,
     author: post.username, caption: post.caption, mediaUrl: post.mediaUrl, imageUrl: post.mediaUrl,
     createdAt: post.createdAt.toISOString(), updatedAt: post.updatedAt.toISOString(),
     verification: 'unverified' as const, isDemo: false,

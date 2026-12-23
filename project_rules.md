@@ -1,6 +1,6 @@
 # Project rules — Lab 6
 
-- Scope: Ex 0.1-3.1, Sprint 1-3, and Ex 3.2/live-defense README preparation only; no Homework, Redis, queues, roles, moderation or new frameworks/features. The latest user request authorizes main pushes, real Actions acceptance, necessary CI fixes and documentation. No force-push or remote-history overwrite.
+- Current scope: reuse completed EX/Sprint work and implement only Homework 1 gaps: accessible Stories navigation and optimistic post creation/reconciliation. No HW2/HW3/Bonus, Redis, offline queues, roles, moderation or new frameworks. The current HW1 batch is commit-only: do not push/deploy. Preserve all existing changes and remote history.
 - Stack: React 19/createRoot, strict TypeScript, Vite, plain CSS; Express 5, Mongoose 8, Firebase Modular/Admin, Zod, Pusher; independent TypeScript MCP stdio package. Independent dev-only QA package: AI SDK 7, local Ollama by default, actual MCP clients.
 - Keep Lab 5 files, data and services untouched. Use lab6 database, lab6_posts/lab6_upload_intents collections, lab6-evidence channel and server-controlled lab6 media prefix.
 - Secrets belong only in ignored server environment files. VITE_* is public. Never log tokens, credentials or raw provider errors. Track only placeholder .env.example.
@@ -26,3 +26,5 @@
 - Ex 3.1: maintain AGENTS.md and a GitHub Actions workflow reusing typecheck, actual ESLint, Vitest and fixture-only Playwright scripts. CI must not require private env, an application API, paid providers or Ollama. Preserve prior real MCP/browser evidence and mark hosted CI as unexecuted until actually run. Local CI browser uses port 5177 and no live service configuration.
 
 - Current authorized deployment scope: existing EX frontend/API only, one Render Free Node service, no new database/framework/Homework or paid resources. Production serves only dist plus the existing API, honors host PORT, and binds 0.0.0.0. Keep credentials private and the known advisory status accurate. Do not substitute local smoke/CI success for actual hosted deployment success.
+
+- HW1: keep transient pending cards separate from validated server posts; correlate with the existing server-owned media intent ID. Response/event order must never duplicate a post. Roll back only the pending card on failure, preserve form data, and retain server-confirmed events. Pending cards are not saved posts; disable their personal/share actions. Use real progress, no fake upload/auth. Existing local Like/Verify need no persistence API. Necessary sanitized HW1 screenshots may be saved in qa/evidence/hw1; no separate survey/report document.

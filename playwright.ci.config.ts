@@ -1,12 +1,12 @@
 import { defineConfig } from '@playwright/test'
 import base from './playwright.config.ts'
 
-// Reuse the existing UI regression with an API fixture; no live auth/upload/Pusher tests.
+// Existing UI regression plus HW1 rollback/retry with explicit auth/upload/API fixtures; no live services.
 export default defineConfig({
   ...base,
   forbidOnly: true,
   testMatch: /feed\.spec\.ts$/,
-  grep: /keyboard dialog, personal actions, native file preview and responsive feed$/,
+  grep: /keyboard dialog, personal actions, native file preview and responsive feed$|HW1 optimistic rollback and retry with explicit auth and API fixtures$/,
   use: {
     ...base.use,
     baseURL: 'http://127.0.0.1:5177',

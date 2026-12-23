@@ -160,3 +160,30 @@ Actual URL: **https://lab6-24521198.onrender.com**. Deployment `dep-dcf9rbo473hc
 [qa/evidence/deployment-summary.json](qa/evidence/deployment-summary.json) records the actual public-origin browser test: Firebase register/logout/login/reload; PNG 18,893 bytes; sign 201, direct Cloudinary 200, post 201; actual progress; DB lab6 owner/media/timestamp comparison and one document; tab A/B each one event/card, zero event-driven GETs, no tab-B reload, CDN decoded; reload GET 200 with persisted post. Retained public Demo post `6b1e9ef00aae96f1b709bcfe`; disposable Firebase account deletion confirmed. This was a newly affected production-origin/credential-delivery acceptance, kept separate from historical local E2E and fixture CI. No raw secrets or user UID/media URL values were logged.
 
 No real model inference, no new MCP-browser claim, INP unmeasured, defense not performed, two audit entries still open. No new feature/Homework or paid resource. Documentation/evidence commits after the implementation SHA trigger regular CI and auto-deploy; the latest published/deployed SHA is checked before final handoff.
+
+
+## Homework 1 - completed gap review and acceptance (2026-12-23)
+
+Start: main / 73e888a, clean. EX acceptance 43e4eb8 is historical; later hosting commits are preserved. This batch implements HW1 only and creates local commits/necessary screenshots; no push/deploy, HW2/HW3/Bonus or Lab 5 edits.
+
+| HW1 requirement | Reused / added | Verification result |
+| --- | --- | --- |
+| React 19/createRoot, strict TS, input Zod, native auth dialog/form | Reused existing implementation | PASS typecheck, input/auth regressions and genuine Firebase login in the affected live flow |
+| Incident Stories carousel | Added named previous/next, focusable horizontal list, ArrowLeft/Right and Home/End; no library | PASS component test and browser keyboard/buttons, responsive viewport checks (1280/390/320 px) |
+| Accessible cards/actions/stable keys/console | Reused Like/Verify aria-pressed, Share, _id keys; pending card has status/aria-busy and disabled actions | PASS existing browser personal actions, pending integration tests, clean successful live-flow console |
+| Native FormData/direct Cloudinary/measured progress | Reused signature -> browser XHR/FormData -> real media verification -> save | PASS real 22,991-byte PNG, 1 measurable progress event, sign 201 / binary 200 / post 201 |
+| Optimistic creation/reconcile/rollback | Added separate client-only pending cards before POST; server-controlled mediaIntentId added to DTO/schema; no queue/new idempotency system | PASS deferred success, rollback/retained input/preview, metadata-only retry, double-submit, both response/event orders, initial-GET race, event-confirmed post retained after response loss; fixtures/doubles clearly labelled |
+| Pusher delta/dedup/cleanup/no refetch | Reused existing subscription/cleanup/_id dedup; pending suppressed as soon as matching real intent arrives | PASS both race orders with doubles; genuine two-tab Pusher: 1 card/event per tab, tab B no reload, 0 event-driven GETs |
+| Express 5/Mongoose 8/timestamps/createdAt index | Reused repository/models/guards; no major upgrade | PASS API regressions and genuine MongoDB author/media/timestamps/createdAt index; 1 document per intent |
+| Every existing mutation protected | Reused Bearer guards on POST /api/v2/media/sign and POST /api/v2/posts | PASS missing/invalid/Basic/malformed token matrix before provider/repository/publish side effects; real missing/invalid tokens return 401 with no new post |
+| No GridFS/dead Heroku/server secret exposure | Retained existing provider and private-env boundaries | No GridFS/Heroku source matches; private env ignored; real MCP scans complete with 0 findings; in-memory configured-secret check before commit (values never printed) |
+
+Final local gates: typecheck PASS; ESLint/Oxlint PASS; **66 Vitest tests PASS** (22 web + 12 API + 6 MCP + 26 QA); build PASS; **2 browser fixture regressions PASS** via test:browser:ci, including new rollback/retry UI. MCP qa:scan uses real official SDK stdio: both tools complete, 0 findings. These are local results, not new hosted Actions acceptance. Build has the existing >500 kB warning (current chunk 511.45 kB); no chunk work or dependency upgrade.
+
+### New genuine browser/service acceptance
+
+One affected opt-in HW1 flow passed at http://127.0.0.1:5176/. Retained Demo post **6b2bde5ae36a74223ed0d8e9** in lab6.lab6_posts; real Firebase login, direct Cloudinary upload and media magic verification, MongoDB owner/media/timestamps/index comparison, Pusher two-tab delivery, CDN decoding and reload GET 200 all PASS. Tab A/B each have 1 event/card, 0 event-driven feed GETs; tab B never reloads. Application page/console errors during the successful flow: 0. Disposable account deleted; successful Demo post/asset retained. New real-service responses are not mocked.
+
+To capture the transient card, the browser test holds only the real metadata request before forwarding it unchanged. Cloudinary binary upload stays direct browser XHR; the saved response/DB/event are genuine. The reversed race and failure/rollback cases use explicit doubles and are not presented as live service failure experiments. The temporary browser fixture overrides auth/config/API only in Playwright routes, never app source; no Firebase/Pusher configuration leaks into its CI session. This is ordinary Playwright API, not a new Playwright MCP/DevTools MCP claim.
+
+Evidence under qa/evidence/hw1: live-summary.json, cleanup.json, 01-stories-carousel-real.png, 02-optimistic-before-real-post.png, 03-confirmed-tab-a-real.png, 04-realtime-tab-b-real.png, 05-persisted-after-reload-real.png; 06-rollback-explicit-fixture.png is labelled mock auth/upload/API on the image. Screenshots are ready for the later HW1 report; no separate survey/report was created. The existing two critical runtime dependency entries remain OPEN (historical review in README); functional PASS is not a clean-audit claim. No functional/service blocker remains for HW1; no push/deploy in this batch.

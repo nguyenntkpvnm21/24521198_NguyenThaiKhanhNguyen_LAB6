@@ -52,3 +52,13 @@ The changed acceptance plan is a user-approved scope decision, not a new AI fail
 | Blueprint schema check | Guessed SchemaStore endpoint returned no schema; the existing AJV 6 rejected Render's draft2020 schema | Read the official schema URL from Render docs/catalog and used the already installed Python Draft202012Validator. Blueprint PASS; no project dependency change or validation suppression |
 
 Render HTTP 401 is recorded as an authentication blocker, not an AI error. A transient native Windows worker exit is not assigned to AI without evidence; the unchanged affected/full suites passed on rerun.
+
+
+## Homework 1 observed correction (2026-12-23)
+
+| Context | Observed AI-authored issue | Correction / evidence |
+| --- | --- | --- |
+| New Stories keyboard/browser regression | Home requested scrollLeft 0 but Chrome CSS snapping settled at 5 px, failing the real browser assertion | Match scroll-padding-inline to the list padding so the first snap position is the start; retain exact Home/previous assertions and rerun the browser regression |
+| Adding the HW1 browser fixture to CI selection | A start-anchored title alternative selected only the original UI test because Playwright matches the full title/path | Remove the start anchor; verify that the browser command discovers and runs both tests (no pass-with-no-tests or skipped gate) |
+
+Both corrections above passed the final 2-test real-Chrome browser fixture run; all 66 regressions, typecheck/lint/build and real MCP scans passed. Fixtures are explicit doubles; real upload acceptance is separate under qa/evidence/hw1.

@@ -39,8 +39,12 @@ h1 em { color: var(--green); font-style: normal; }
 .demo-label { display: inline-block; flex-shrink: 0; font-size: .6rem; line-height: 1.6; letter-spacing: .04em; font-weight: 700; border: 1px solid #d8d4b9; color: #716436; border-radius: 4px; padding: 3px 7px; background: #faf8ed; }
 .section-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }
 .stories-section { margin: 34px 0; }
-.stories-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; list-style: none; padding: 0; margin: 0; }
-.stories-strip li { display: flex; gap: 12px; align-items: flex-start; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 18px 14px; }
+.stories-controls { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+.stories-controls p { color: var(--muted); font-size: .7rem; }
+.stories-controls .button { padding: 7px 12px; flex-shrink: 0; }
+.stories-strip { display: flex; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: 5px; gap: 14px; list-style: none; padding: 5px 5px 12px; margin: -5px; }
+.stories-strip:focus-visible { outline: 3px solid #bc591c; outline-offset: 4px; }
+.stories-strip li { flex: 0 0 clamp(245px, 29%, 330px); scroll-snap-align: start; display: flex; gap: 12px; align-items: flex-start; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 18px 14px; }
 .story-number { display: grid; place-items: center; flex-shrink: 0; width: 33px; height: 38px; border-radius: 17px 17px 4px 4px; color: var(--green); font-weight: 700; font-size: .8rem; background: #e7eddf; }
 .stories-strip h3 { font-size: .77rem; margin: 0 0 5px; }
 .stories-strip p { color: var(--muted); font-size: .7rem; line-height: 1.55; }
@@ -107,7 +111,6 @@ dialog::backdrop { background: #122d2675; }
   .hero-stamp { right: 18px; width: 175px; height: 175px; }
   .hero-stamp strong { font-size: 2rem; }
   .hero-description { max-width: 430px; }
-  .stories-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .feed-layout { grid-template-columns: minmax(0, 1fr) 290px; gap: 20px; }
   .upload-panel { padding: 20px; }
 }
@@ -121,8 +124,8 @@ dialog::backdrop { background: #122d2675; }
   h1 { font-size: 3rem; }
   .hero-description { max-width: 500px; }
   .demo-banner { align-items: flex-start; gap: 10px; flex-direction: column; }
-  .stories-strip { display: flex; overflow-x: auto; padding-bottom: 8px; scroll-snap-type: x proximity; }
-  .stories-strip li { min-width: 245px; scroll-snap-align: start; }
+  .stories-controls { flex-wrap: wrap; }
+  .stories-controls p { order: 3; flex-basis: 100%; }
   .feed-layout { display: flex; flex-direction: column; gap: 32px; }
   .post-stream, .feed-sidebar { width: 100%; }
   .post-card { padding: 19px; }
@@ -134,3 +137,6 @@ dialog::backdrop { background: #122d2675; }
 fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 .upload-progress { margin: 16px 0; font-size: .75rem; }
 .upload-progress progress { width: 100%; accent-color: var(--green); }
+
+.pending-post { border-style: dashed; border-color: #7d956f; }
+.pending-notice { background: #f3efdf; color: #66542f; padding: 9px 11px; margin-top: 15px; border-radius: 4px; font-size: .8rem; }

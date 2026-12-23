@@ -9,7 +9,7 @@ import { useFeed } from './hooks/useFeed'
 
 function App() {
   const session = useAuth()
-  const { posts, setPosts, addPost, loading, error, reload } = useFeed()
+  const { posts, setPosts, addPost, beginPost, settlePost, loading, error, reload } = useFeed()
   const realtime = usePusherDelta(setPosts)
   return (
     <>
@@ -31,7 +31,7 @@ function App() {
         <div className="feed-layout">
           <PostStream posts={posts} status={realtime} error={error} loading={loading} onReload={reload} />
           <aside className="feed-sidebar">
-            <EvidenceUploadForm authenticated={Boolean(session.user)} getToken={session.getToken} onCreated={addPost} />
+            <EvidenceUploadForm authenticated={Boolean(session.user)} author={session.user?.displayName || 'Bạn'} getToken={session.getToken} onCreated={addPost} onPending={beginPost} onSettled={settlePost} />
             <div className="reading-note"><span aria-hidden="true">“</span><p>Chia sẻ điều bạn có thể đối chiếu.<br />Giữ chỗ cho điều bạn chưa biết.</p><small>MỘT LỜI NHẮC TRƯỚC KHI CHIA SẺ</small></div>
           </aside>
         </div>

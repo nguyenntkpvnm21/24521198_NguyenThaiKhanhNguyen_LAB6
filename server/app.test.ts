@@ -24,11 +24,18 @@ beforeEach(() => {
 describe('authenticated media boundary', () => {
   it('returns 401 for missing and invalid Bearer tokens before signing/writing', async () => {
     for (const path of ['/api/v2/media/sign', '/api/v2/posts']) {
-      expect((await request(app).post(path).send({})).status).toBe(401)
-      expect((await request(app).post(path).set('Authorization', 'Bearer invalid').send({})).status).toBe(401)
+      for (const authorization of [undefined, 'Bearer invalid', 'Basic invalid', 'Bearer', 'Bearer two tokens']) {
+        const call = request(app).post(path)
+        if (authorization) call.set('Authorization', authorization)
+        expect((await call.send({ intentId: intent.id, caption: 'Do not save', mimeType: 'image/png', size: 20 })).status).toBe(401)
+      }
     }
     expect(media.sign).not.toHaveBeenCalled()
+    expect(media.verify).not.toHaveBeenCalled()
+    expect(repository.saveIntent).not.toHaveBeenCalled()
+    expect(repository.getIntent).not.toHaveBeenCalled()
     expect(repository.savePost).not.toHaveBeenCalled()
+    expect(publish).not.toHaveBeenCalled()
   })
   it('rejects wrong MIME, zero/oversized size and forged identity at sign boundary', async () => {
     for (const data of [{ mimeType: 'image/svg+xml', size: 10 }, { mimeType: 'image/png', size: 0 }, { mimeType: 'image/png', size: 5 * 1024 * 1024 + 1 }, { mimeType: 'image/png', size: 10, authorUid: 'attacker' }]) {
@@ -53,6 +60,8 @@ describe('authenticated media boundary', () => {
   it('persists before publishing once; response retry is idempotent', async () => {
     const response = await request(app).post('/api/v2/posts').set('Authorization', 'Bearer fixture-token').send({ intentId: intent.id, caption: 'Context' })
     expect(response.status).toBe(201)
+    expect(response.body.post.mediaIntentId).toBe(intent.id)
+    expect(publish).toHaveBeenCalledWith(expect.objectContaining({ mediaIntentId: intent.id }))
     expect(repository.savePost).toHaveBeenCalledWith(expect.objectContaining({ authorUid: 'verified-user', username: 'Verified name', mediaUrl: stored.mediaUrl }))
     expect(vi.mocked(repository.savePost).mock.invocationCallOrder[0]).toBeLessThan(publish.mock.invocationCallOrder[0]!)
     vi.mocked(repository.findPost).mockResolvedValue(stored)

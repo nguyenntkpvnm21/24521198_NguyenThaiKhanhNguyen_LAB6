@@ -1,3 +1,4 @@
+import { mkdir, writeFile } from 'node:fs/promises'
 import { test, expect, type Page } from '@playwright/test'
 import { randomUUID } from 'node:crypto'
 import { setServers } from 'node:dns'
@@ -54,6 +55,12 @@ async function direct(page: Page, signed: Signed, base64: string) {
 test('live direct upload, MongoDB verification, two-tab Pusher and safe rejections', async ({ page, context }) => {
   test.skip(process.env.LAB6_LIVE_UPLOAD !== '1', 'Requires explicit real upload acceptance and server env configuration.')
   test.setTimeout(180_000)
+  const hw1 = process.env.LAB6_HW1_EVIDENCE === '1'
+  const evidenceDirectory = 'qa/evidence/hw1'
+  const consoleErrors: string[] = []
+  page.on('pageerror', () => consoleErrors.push('application pageerror'))
+  page.on('console', (message) => { if (message.type() === 'error') consoleErrors.push('browser console error') })
+  if (hw1) { await mkdir(evidenceDirectory, { recursive: true }); await page.setViewportSize({ width: 1280, height: 1000 }) }
   const required = ['MONGODB_URI', 'CLOUDINARY_CLOUD_NAME', 'CLOUDINARY_API_KEY', 'CLOUDINARY_API_SECRET']
   expect(required.every((name) => Boolean(process.env[name]?.trim()))).toBe(true)
   const email = `lab6-upload-${randomUUID()}@example.com`
@@ -83,6 +90,7 @@ test('live direct upload, MongoDB verification, two-tab Pusher and safe rejectio
       catch { return 'initializing' }
     }, { timeout: 30_000, message: 'API must finish startup and report ready.' }).toBe('ready')
     report('api_ready_required_variables_present')
+    if (hw1) await page.locator('.stories-section').screenshot({ path: `${evidenceDirectory}/01-stories-carousel-real.png` })
     stage = 'firebase_registration_and_login'
     await page.getByRole('button', { name: 'Đăng ký', exact: true }).click()
     const dialog = page.getByRole('dialog')
@@ -132,6 +140,14 @@ test('live direct upload, MongoDB verification, two-tab Pusher and safe rejectio
     await expect.poll(() => preview.evaluate((element: HTMLImageElement) => element.naturalWidth)).toBe(640)
     report('safe_png_selected_preview', { bytes: image.length })
     stage = 'signed_direct_upload_and_verified_post'
+    // Delay only the real metadata request to make the transient UI observable.
+    // Cloudinary upload remains direct browser XHR; no response or service is mocked.
+    let releaseCreate: () => void = () => {}
+    const createGate = new Promise<void>((resolve) => { releaseCreate = resolve })
+    if (hw1) await page.route('**/api/v2/posts', async (route) => {
+      if (route.request().method() === 'POST') await createGate
+      await route.continue()
+    })
     const signing = page.waitForResponse((response) => new URL(response.url()).pathname === '/api/v2/media/sign' && response.request().method() === 'POST')
     const uploading = page.waitForResponse((response) => new URL(response.url()).hostname === 'api.cloudinary.com' && response.request().method() === 'POST')
     const creating = page.waitForResponse((response) => new URL(response.url()).pathname === '/api/v2/posts' && response.request().method() === 'POST', { timeout: 60_000 }).catch(() => null)
@@ -157,12 +173,23 @@ test('live direct upload, MongoDB verification, two-tab Pusher and safe rejectio
     const progress = await page.evaluate(() => (window as Window & { lab6Progress?: { loaded: number; total: number; measurable: boolean }[] }).lab6Progress ?? [])
     expect(progress.some((event) => event.measurable && event.loaded > 0 && event.total > 0)).toBe(true)
     report('xhr_progress_measured', { measuredEvents: progress.length })
+    if (hw1) {
+      try {
+        await expect(page.locator('[data-pending="true"]')).toHaveCount(1)
+        await expect(page.getByText('Đang gửi bài… Chưa được lưu trên server.')).toBeVisible()
+        await expect(page.getByRole('button', { name: /Đang xử lý/ })).toBeDisabled()
+        await page.locator('[data-pending="true"]').scrollIntoViewIfNeeded()
+        await page.screenshot({ path: `${evidenceDirectory}/02-optimistic-before-real-post.png` })
+        report('hw1_optimistic_before_real_metadata_request', { pendingCards: 1, realServiceResponsesMocked: false, metadataRequestHeldForScreenshot: true })
+      } finally { releaseCreate() }
+    }
     stage = 'verified_metadata_create'
     const created = await creating
     if (!created) throw new Error('No metadata create response.')
     expect(created.status()).toBe(201)
     const saved = await created.json() as { post: LivePost; realtimePublished: boolean }
     expect(saved.realtimePublished).toBe(true)
+    if (hw1) expect(saved.post.mediaIntentId).toBe(signed.intentId)
     const postId = saved.post._id; retainedPostId = postId
     report('verified_metadata_post_201', { postId })
     stage = 'mongodb_owner_url_and_actual_media'
@@ -190,6 +217,16 @@ test('live direct upload, MongoDB verification, two-tab Pusher and safe rejectio
     expect(a.feedGets === getsA && b.feedGets === getsB).toBe(true)
     expect(b.documents === documentsB).toBe(true)
     report('two_tab_pusher_no_refetch_no_duplicate', { postId, tabACards: 1, tabBCards: 1, tabAEvents: a.events.get(postId), tabBEvents: b.events.get(postId), eventDrivenFeedGets: 0, cdnImageVisible: true })
+    if (hw1) {
+      await expect(page.locator('[data-pending="true"]')).toHaveCount(0)
+      expect(await page.locator('article').filter({ hasText: caption }).count()).toBe(1)
+      expect(consoleErrors).toEqual([])
+      await cardA.screenshot({ path: `${evidenceDirectory}/03-confirmed-tab-a-real.png` })
+      await cardB.screenshot({ path: `${evidenceDirectory}/04-realtime-tab-b-real.png` })
+      const indexes = await db.collection('lab6_posts').indexes()
+      expect(indexes.some((index) => index.key.createdAt === -1)).toBe(true)
+      report('hw1_optimistic_replaced_index_and_console', { pendingCards: 0, confirmedCards: 1, consoleErrors: 0, createdAtIndex: true })
+    }
     stage = 'metadata_retry_idempotency'
     const retried = await api(page, '/api/v2/posts', { intentId: signed.intentId, caption })
     expect(retried.status).toBe(200)
@@ -205,11 +242,33 @@ test('live direct upload, MongoDB verification, two-tab Pusher and safe rejectio
     await expect(page.locator(`[id="post-${postId}"]`)).toHaveCount(1)
     await expect.poll(() => page.locator(`[id="post-${postId}"] img`).evaluate((element: HTMLImageElement) => element.complete && element.naturalWidth > 0)).toBe(true)
     report('reload_restores_post_from_real_get', { postId })
+    if (hw1) {
+      await expect(page.locator('[data-pending="true"]')).toHaveCount(0)
+      await page.locator(`[id="post-${postId}"]`).screenshot({ path: `${evidenceDirectory}/05-persisted-after-reload-real.png` })
+      expect(consoleErrors).toEqual([])
+    }
     stage = 'reject_missing_wrong_token_and_invalid_metadata'
     const countBeforeRejection = await db.collection('lab6_posts').countDocuments({ authorUid: uid })
     for (const path of ['/api/v2/media/sign', '/api/v2/posts']) {
       expect((await api(page, path, {}, 'missing')).status).toBe(401)
       expect((await api(page, path, {}, 'invalid')).status).toBe(401)
+    }
+    if (hw1) {
+      expect(await db.collection('lab6_posts').countDocuments({ authorUid: uid })).toBe(countBeforeRejection)
+      expect(await db.collection('lab6_posts').countDocuments({ mediaIntentId: signed.intentId })).toBe(1)
+      await writeFile(`${evidenceDirectory}/live-summary.json`, JSON.stringify({
+        date: new Date().toISOString(), kind: 'real browser + Firebase/Cloudinary/MongoDB/Pusher; ordinary Playwright API, not MCP',
+        postId, fileBytes: image.length, signStatus: 201, directUploadStatus: 200, postStatus: 201,
+        measuredProgressEvents: progress.length, metadataRequestHeldForScreenshot: true, mockedServiceResponses: false,
+        optimisticBeforeRealPost: true, pendingAfterCompletion: 0, tabACards: 1, tabBCards: 1,
+        tabAEvents: a.events.get(postId), tabBEvents: b.events.get(postId), eventDrivenFeedGets: 0, tabBReloaded: false,
+        mongoAuthorMediaMatch: true, mongoTimestamps: true, createdAtIndex: true, documentsPerIntent: 1,
+        reloadGetStatus: 200, cdnDecoded: true, consoleErrorsDuringSuccessfulFlow: 0,
+        missingTokenStatus: 401, invalidTokenStatus: 401, unauthorizedPostWrites: 0,
+        limits: ['UI timing is held before the genuine metadata request for screenshot capture.', 'Reversed response/event orders and rollback use explicit test doubles, not this live happy path.']
+      }, null, 2) + '\n')
+      report('hw1_real_acceptance_complete', { postId, unauthorizedPostWrites: 0 })
+      return
     }
     expect((await api(page, '/api/v2/media/sign', { mimeType: 'image/png', size: 5 * 1024 * 1024 + 1 })).status).toBe(400)
     expect((await api(page, '/api/v2/media/sign', { mimeType: 'text/plain', size: 20 })).status).toBe(400)
@@ -268,6 +327,10 @@ test('live direct upload, MongoDB verification, two-tab Pusher and safe rejectio
     }
     await connection?.close()
     expect(cleanupOk, 'Disposable account and temporary negative-case media must be cleaned without logging credentials').toBe(true)
+    if (hw1 && retainedPostId) {
+      // Only sanitized booleans are published; account IDs/tokens remain private.
+      await writeFile(`${evidenceDirectory}/cleanup.json`, JSON.stringify({ disposableAccountDeleted: cleanupOk, retainedDemoPost: retainedPostId }, null, 2) + '\n')
+    }
     report('cleanup_disposable_account_and_rejected_media', { retainedSuccessfulDemoPost: Boolean(retainedPostId) })
   }
 })

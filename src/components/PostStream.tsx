@@ -1,5 +1,5 @@
 import { PostCard } from './PostCard'
-import type { Post } from '../lib/schemas'
+import type { FeedPost } from '../lib/schemas'
 import type { RealtimeStatus } from '../hooks/usePusherDelta'
 
 const messages: Record<RealtimeStatus, string> = {
@@ -8,7 +8,7 @@ const messages: Record<RealtimeStatus, string> = {
   live: 'Đã kết nối · Nhận bài mới trực tiếp',
   error: 'Mất kết nối realtime · Các bài hiện có vẫn được giữ lại',
 }
-export function PostStream({ posts, status, error, loading = false, onReload }: { posts: Post[]; status: RealtimeStatus; error: string | null; loading?: boolean; onReload?: () => void }) {
+export function PostStream({ posts, status, error, loading = false, onReload }: { posts: FeedPost[]; status: RealtimeStatus; error: string | null; loading?: boolean; onReload?: () => void }) {
   return (
     <section className="post-stream" aria-labelledby="feed-title">
       <div className="section-heading"><h2 id="feed-title">Dòng bằng chứng</h2><span className="post-count">{posts.length} bài</span></div>

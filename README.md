@@ -1,6 +1,6 @@
 # Lab 6 · Justice Journal
 
-React 19/createRoot + strict TypeScript + Vite/CSS, Firebase Modular/Admin, Express 5, Mongoose 8, Cloudinary signed direct upload, Pusher Channels. Current scope: Ex 0.1-3.1 and Sprint 1-3, plus Ex 3.2/live-defense README preparation; no Homework or new application features. Implementation commits are published to origin/main; hosted CI acceptance is recorded below.
+React 19/createRoot + strict TypeScript + Vite/CSS, Firebase Modular/Admin, Express 5, Mongoose 8, Cloudinary signed direct upload, Pusher Channels. Current scope: completed Ex 0.1-3.1/Sprint 1-3, Ex 3.2 defense preparation, and Homework 1 only. EX commits/hosted CI are historical published evidence; the current HW1 batch is local, not pushed/deployed. No HW2/HW3/Bonus or unrelated features.
 
 ## Setup và chạy
 
@@ -272,3 +272,36 @@ References: [Render Express deployment](https://render.com/docs/deploy-node-expr
 - Retained clearly labelled deployment Demo post: `6b1e9ef00aae96f1b709bcfe`. The disposable Firebase account was deleted; only this demo post/asset was retained. No token/password/signature/cloud-name value is included in evidence. Read-only cloud smoke also confirmed health ready/missing [], frontend/assets/feed success and private env/source paths 404.
 - This is a real isolated Chrome session via Playwright API and real Firebase/Cloudinary/MongoDB/Pusher, not a fixture or a claim of an additional Playwright MCP/model-inference run. Existing MCP evidence and mock-agent boundaries remain unchanged. INP remains unmeasured; live defense has not occurred; the two known audit entries remain open.
 - Authentication is configured; no further user hosting setup is currently required. Do not rotate the working key just because the historical 401 is recorded. Publishing these evidence/docs updates triggers normal CI and a later auto-deploy; implementation behavior is unchanged.
+
+
+## Homework 1 (2026-12-23)
+
+HW1 reuses the EX Firebase auth/native forms, React 19/strict TypeScript/Zod, FormData/XHR progress, signed direct Cloudinary upload/media verification, Express 5/Mongoose 8 and Pusher delta/cleanup. Added only accessible Stories previous/next + keyboard scrolling, and a pending post before the metadata POST completes. Existing local Like/Verify/Share behavior is retained; no new mutation API, queue, framework or provider.
+
+Pending cards live separately from validated server posts. The existing server-owned upload intent is exposed as mediaIntentId in post DTOs/events; a confirmed post with that intent suppresses its temporary card immediately. POST response and Pusher event deduplicate by _id in either order. Failure removes only the temporary card, retains caption/file/preview and permits metadata-only retry; it cannot remove a post already confirmed by realtime. Pending cards say they are unsaved, disable personal/share actions, and never enter API payloads. Double-submit is blocked synchronously by the existing busy guard.
+
+Local verification: **typecheck/lint/66 Vitest tests/build PASS**, plus **2 Playwright browser fixture tests PASS** and real stdio MCP scans with 0 findings. CI selects both browser tests with test:browser:ci; the new failure test explicitly mocks auth/config/sign/upload/posts and requires no private provider/model setup. Unit doubles cover both response/event orders and initial-GET races. These local HW1 results are not a new hosted GitHub Actions PASS; this batch is not pushed/deployed.
+
+One new **real** Firebase -> Cloudinary -> MongoDB -> Pusher/reload flow passed, post **6b2bde5ae36a74223ed0d8e9**: PNG 22,991 bytes, measured progress, sign 201/binary 200/post 201, author/media/timestamps/index verified, one document per intent, one event/card per tab, no event-driven GET/no tab-B reload, CDN decoded and reload GET 200. No successful-flow console errors; missing/invalid token calls returned 401. The disposable account was deleted, Demo post/asset retained. For the pending screenshot only, forwarding the genuine metadata request is briefly held; upload and responses are real. Failure/race doubles remain separate. This uses ordinary Playwright, not an additional MCP browser run.
+
+Repeat the targeted live flow only intentionally (creates one retained Demo post):
+
+```powershell
+$env:LAB6_LIVE_UPLOAD = '1'
+$env:LAB6_HW1_EVIDENCE = '1'
+node --env-file=.env.server.local node_modules/@playwright/test/cli.js test e2e/upload-live.spec.ts
+Remove-Item Env:LAB6_LIVE_UPLOAD, Env:LAB6_HW1_EVIDENCE
+```
+
+Use `npm run test:browser:ci` for isolated fixture UI checks; on Windows set LAB6_BROWSER_PATH to installed Chrome as documented above. LAB6_HW1_EVIDENCE=1 additionally captures the explicitly labelled rollback screenshot. Default runs create no submission screenshots.
+
+| HW1 report image / log | Meaning |
+| --- | --- |
+| [01 Stories](qa/evidence/hw1/01-stories-carousel-real.png) | Actual running carousel with named controls and demo labels |
+| [02 pending](qa/evidence/hw1/02-optimistic-before-real-post.png) | Actual optimistic card before forwarding real metadata POST; unsaved state and disabled submit |
+| [03 tab A](qa/evidence/hw1/03-confirmed-tab-a-real.png), [04 tab B](qa/evidence/hw1/04-realtime-tab-b-real.png) | Real persisted card and second-tab realtime delivery; quantities come from JSON assertions |
+| [05 reload](qa/evidence/hw1/05-persisted-after-reload-real.png) | Same real card restored by GET after reload |
+| [06 rollback fixture](qa/evidence/hw1/06-rollback-explicit-fixture.png) | Mocked failure: no pending card, form retained; explicitly labelled on screenshot |
+| [live assertions](qa/evidence/hw1/live-summary.json), [cleanup](qa/evidence/hw1/cleanup.json) | Sanitized real-service status/count/DB comparisons and disposable-account deletion |
+
+HW1 is ready locally at **http://127.0.0.1:5176/#post-6b2bde5ae36a74223ed0d8e9** (API port 3006). The hosted EX app has not received these HW1 changes. The two previously documented critical runtime dependency entries remain open; no forced/major upgrade or clean-audit claim. Build warning: current web chunk 511.45 kB. Agent mock-model boundaries, unmeasured INP and pending live defense remain unchanged; no HW2/HW3/Bonus work.

@@ -1,3 +1,4 @@
+import { mkdir } from 'node:fs/promises'
 import { expect, test } from '@playwright/test'
 import { randomUUID } from 'node:crypto'
 
@@ -32,6 +33,17 @@ test('keyboard dialog, personal actions, native file preview and responsive feed
   await expect(dialog.getByLabel('Email', { exact: true })).toBeFocused()
   await dialog.getByRole('button', { name: 'Đóng hộp thoại' }).click()
   await expect(page.getByRole('button', { name: 'Đăng nhập', exact: true })).toBeFocused()
+
+  const stories = page.getByRole('list', { name: 'Incident Stories minh họa' })
+  await stories.focus()
+  await page.keyboard.press('End')
+  await expect.poll(() => stories.evaluate((element) => element.scrollLeft)).toBeGreaterThan(0)
+  await page.keyboard.press('Home')
+  await expect.poll(() => stories.evaluate((element) => element.scrollLeft)).toBe(0)
+  await page.getByRole('button', { name: 'Stories tiếp' }).click()
+  await expect.poll(() => stories.evaluate((element) => element.scrollLeft)).toBeGreaterThan(0)
+  await page.getByRole('button', { name: 'Stories trước' }).click()
+  await expect.poll(() => stories.evaluate((element) => element.scrollLeft)).toBe(0)
 
   const first = page.getByRole('article', { name: 'Bài viết của Nhóm nhật ký · Demo', exact: true })
   const like = first.getByRole('button', { name: 'Like', exact: true })
@@ -137,4 +149,68 @@ test('real Pusher public channel subscription', async ({ page }) => {
   await page.goto('/')
   test.skip(await page.getByText('Realtime chưa được kết nối · Đang hiển thị demo').count() > 0, 'Pusher client configuration is unavailable.')
   await expect(page.getByText('Đã kết nối · Nhận bài mới trực tiếp')).toBeVisible({ timeout: 20_000 })
+})
+
+
+// Explicit browser doubles for a deterministic error/retry UI, not service evidence.
+test('HW1 optimistic rollback and retry with explicit auth and API fixtures', async ({ page }) => {
+  const intentId = 'd89a715c-4998-4b87-b234-b27a899529a8'
+  let uploads = 0; let creates = 0
+  let release!: () => void
+  const gate = new Promise<void>((resolve) => { release = resolve })
+  // Keep this fixture isolated even when run with the regular, configured dev server.
+  await page.route('**/src/lib/config.ts*', (route) => route.fulfill({ contentType: 'application/javascript', body: 'export const firebaseSettings = { success: false }; export const pusherSettings = null;' }))
+  await page.route('**/src/hooks/useAuth.ts*', (route) => route.fulfill({
+    contentType: 'application/javascript',
+    body: `export function useAuth() { return { user: {uid:'fixture-user',displayName:'HW1 Fixture · mocked',email:null}, initializing:false,error:null,available:true,getToken:async()=>'fixture-token',login:async()=>{},register:async()=>null,logout:async()=>{} } }`,
+  }))
+  await page.route('**/api/v2/media/sign', (route) => route.fulfill({ status: 201, json: {
+    intentId, intentExpiresAt: new Date(Date.now() + 600_000).toISOString(),
+    uploadUrl: 'https://api.cloudinary.com/v1_1/hw1-fixture/image/upload', fields: { public_id: 'lab6/hw1-fixture' },
+  } }))
+  await page.route('https://api.cloudinary.com/v1_1/hw1-fixture/image/upload', (route) => {
+    uploads++; return route.fulfill({ json: { public_id: 'lab6/hw1-fixture' } })
+  })
+  await page.route('**/api/v2/posts*', async (route) => {
+    if (route.request().method() === 'GET') { await route.fulfill({ json: { posts: [] } }); return }
+    creates++
+    if (creates === 1) {
+      await gate
+      await route.fulfill({ status: 503, json: { code: 'FIXTURE_UNAVAILABLE', error: 'HW1 fixture: create failed; form retained for retry.' } })
+    } else await route.fulfill({ status: 201, json: {
+      realtimePublished: true,
+      post: { _id: 'hw1-fixture-saved', mediaIntentId: intentId, author: 'HW1 Fixture · mocked', caption: 'HW1 FIXTURE — rollback and retry; not real service evidence.', imageUrl: '/demo-timeline.svg', createdAt: new Date().toISOString(), verification: 'unverified', isDemo: true },
+    } })
+  })
+  await page.goto('/')
+  await page.setViewportSize({ width: 1280, height: 1000 })
+  await page.getByLabel('Mô tả / ngữ cảnh').fill('HW1 FIXTURE — rollback and retry; not real service evidence.')
+  await page.getByLabel('Ảnh đính kèm').setInputFiles({ name: 'hw1-fixture.png', mimeType: 'image/png', buffer: png })
+  await page.getByRole('button', { name: 'Đăng bằng chứng', exact: true }).click()
+  await expect(page.locator('[data-pending="true"]')).toHaveCount(1)
+  await expect(page.getByText('Đang gửi bài… Chưa được lưu trên server.')).toBeVisible()
+  await page.locator('.upload-panel form').evaluate((form: HTMLFormElement) => form.requestSubmit())
+  expect(creates).toBe(1)
+  release()
+  await expect(page.getByRole('alert')).toHaveText('HW1 fixture: create failed; form retained for retry.')
+  await expect(page.locator('article')).toHaveCount(0)
+  await expect(page.getByLabel('Mô tả / ngữ cảnh')).toHaveValue('HW1 FIXTURE — rollback and retry; not real service evidence.')
+  await expect(page.getByRole('img', { name: 'Xem trước ảnh hw1-fixture.png' })).toBeVisible()
+  if (process.env.LAB6_HW1_EVIDENCE === '1') {
+    await mkdir('qa/evidence/hw1', { recursive: true })
+    await page.evaluate(() => {
+      const badge = document.createElement('p'); badge.id = 'hw1-fixture-badge'
+      badge.textContent = 'HW1 BROWSER FIXTURE — mocked auth/upload/API; no live services'
+      badge.style.cssText = 'position:fixed;top:0;left:0;right:0;padding:12px;background:#fff1c9;border-bottom:2px solid #8a5d13;color:#503908;text-align:center;z-index:100;font:bold 15px sans-serif'
+      document.body.append(badge)
+    })
+    await page.locator('.upload-panel').scrollIntoViewIfNeeded()
+    await page.screenshot({ path: 'qa/evidence/hw1/06-rollback-explicit-fixture.png' })
+    await page.locator('#hw1-fixture-badge').evaluate((element) => element.remove())
+  }
+  await page.getByRole('button', { name: 'Đăng bằng chứng', exact: true }).click()
+  await expect(page.locator('#post-hw1-fixture-saved')).toHaveCount(1)
+  await expect(page.locator('[data-pending="true"]')).toHaveCount(0)
+  await expect(page.getByText('Bài đã được xác minh media và lưu trên server.')).toBeVisible()
+  expect(creates).toBe(2); expect(uploads).toBe(1)
 })
