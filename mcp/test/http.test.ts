@@ -120,6 +120,63 @@ it('serves real stateless HTTP MCP with Origin/auth/version guards, read-only to
     ).toBe(409)
     sourceValid = true
     expect((await client.listTools()).tools).toHaveLength(2)
+    const initialize = {
+      jsonrpc: '2.0',
+      id: 71,
+      method: 'initialize',
+      params: {
+        protocolVersion: '2025-11-25',
+        clientInfo: { name: 'legacy-json-fixture', version: '1' },
+        capabilities: {},
+      },
+    }
+    const requestHeaders = {
+      ...headers,
+      'Content-Type': 'application/json',
+      Accept: 'application/json, text/event-stream',
+    }
+    // A 2026 declaration without the required method header still fails.
+    expect(
+      (
+        await fetch(url, {
+          method: 'POST',
+          headers: requestHeaders,
+          body: JSON.stringify({
+            ...initialize,
+            params: { ...initialize.params, protocolVersion: '2026-07-28' },
+          }),
+        })
+      ).status,
+    ).toBe(400)
+    const legacyHeaders = {
+      ...requestHeaders,
+      'MCP-Protocol-Version': '2025-11-25',
+    }
+    const init = await fetch(url, {
+      method: 'POST',
+      headers: legacyHeaders,
+      body: JSON.stringify(initialize),
+    })
+    expect(init.status).toBe(200)
+    expect(init.headers.get('content-type')).toContain('application/json')
+    expect((await init.json()).result.protocolVersion).toBe('2025-11-25')
+    const legacyList = await fetch(url, {
+      method: 'POST',
+      headers: legacyHeaders,
+      body: JSON.stringify({
+        jsonrpc: '2.0',
+        id: 72,
+        method: 'tools/list',
+        params: {},
+      }),
+    })
+    expect(legacyList.status).toBe(200)
+    expect(legacyList.headers.get('content-type')).toContain('application/json')
+    expect(
+      (await legacyList.json()).result.tools
+        .map((x: { name: string }) => x.name)
+        .sort(),
+    ).toEqual(['audit_wcag_route', 'scan_env_secrets'])
   } finally {
     await client.close()
     await transport.close()

@@ -26,6 +26,7 @@ async function main() {
   )
   const result = await reviewWithGemini({
     changedPaths: context.changedPaths,
+    mcpProtocolVersion: process.env.BONUS_MCP_PROTOCOL_VERSION,
     apiKey: process.env.GEMINI_API_KEY!,
     model: process.env.BONUS_GEMINI_MODEL!,
     mcpUrl: process.env.BONUS_MCP_PUBLIC_URL!,
@@ -41,6 +42,7 @@ async function main() {
     headSha: process.env.BONUS_REVIEW_HEAD_SHA,
     interactionId: result.interactionId,
     storage: result.storage,
+    mcpProtocolVersion: result.mcpProtocolVersion,
     realInference: true,
     tools: result.toolEvidence,
     recordedAt: new Date().toISOString(),

@@ -131,3 +131,10 @@ The initial receipt shape assumed the Interactions SDK id was always present. A 
 ## Offline UID handoff regression from hosted PR CI
 
 PR run51577941702 failed the original offline browser assertion (expected one saved card, got zero), although the push run's browser cases passed. The hook returned immediately when a flush was busy, losing a new UID/online request while the prior aborted drain still awaited storage. A deterministic React hook double reproduced RED: the current UID never received a drain after the previous one settled. Keep one coalesced flush request, resume it using the latest session after release, and suppress resume after unmount. Both lifecycle tests now GREEN; the full original six browser assertions and ten repetitions of the failing case PASS locally. No timeout/assertion or CI gate was relaxed; hosted rerun still required.
+
+
+## Gemini protocol interoperability and fixture isolation
+
+The initial Gemini binding forced MCP-Protocol-Version2026-07-28 in static remote headers although the actual Google client sent no Mcp-Method. Safe inbound metadata showed the initialize POST rejected400. Keep strict modern header validation; bind this client explicitly to supported2025-11-25 and serve that compatibility leg with the SDK's stateless enableJsonResponse transport. The built-in legacy fallback used SSE regardless of the modern JSON option, so it could not be relied on for a temporary JSON-only HTTPS path. Real local tests now retain modern missing-header400 and verify legacy initialize/list responses are JSON200, with the same Origin/auth/body/source/cleanup guards.
+
+A push runner also returned scanner ok:false in the AST unit while the same-SHA PR passed. That unit scanned the entire mutable project while other tests create/remove fixture files. Isolate its positive source/Leak.ts in an owned temporary Git root, preserving all AST/redaction assertions; production scanner fail-closed and full-project stdio gates are unchanged. The precise transient scan exception was not captured, so no production scanner failure cause is invented.

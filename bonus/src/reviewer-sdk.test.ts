@@ -97,6 +97,9 @@ it('SDK request construction is checked with doubles; requires both real-tool-sh
       tools: [
         expect.objectContaining({
           type: 'mcp_server',
+          headers: expect.objectContaining({
+            'MCP-Protocol-Version': '2025-11-25',
+          }),
           allowed_tools: [{ tools: ['scan_env_secrets', 'audit_wcag_route'] }],
         }),
       ],

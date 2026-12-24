@@ -1,0 +1,17 @@
+{
+  "observedRealGeminiRequest": {
+    "declaredProtocol": "2026-07-28",
+    "mcpMethodHeader": "missing",
+    "httpStatus": 400,
+    "rawHeadersOrBodiesRecorded": false
+  },
+  "correctedLocalTransportChecks": {
+    "modernMissingMcpMethod": 400,
+    "legacyProtocol": "2025-11-25",
+    "legacyInitializeJsonStatus": 200,
+    "legacyListJsonStatus": 200,
+    "readonlyTools": 2,
+    "originAuthSourceLimitsAndCleanupRetained": true
+  },
+  "realGeminiCorrectedAttempt": "PENDING retry; no fabricated pass"
+}
