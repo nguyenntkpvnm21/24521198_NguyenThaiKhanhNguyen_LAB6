@@ -9,14 +9,15 @@ const sha = 'a'.repeat(40)
 function setup(steps: object[]) {
   vi.stubGlobal(
     'fetch',
-    vi.fn().mockResolvedValue(
-      new Response(
-        JSON.stringify({
-          readOnly: true,
-          sourceVerified: true,
-          sourceSha: sha,
-        }),
-      ),
+    vi.fn().mockImplementation(
+      async () =>
+        new Response(
+          JSON.stringify({
+            readOnly: true,
+            sourceVerified: true,
+            sourceSha: sha,
+          }),
+        ),
     ),
   )
   const create = vi.fn().mockResolvedValue({
@@ -80,6 +81,12 @@ it('SDK request construction is checked with doubles; requires both real-tool-sh
   )
   const t = setup(steps),
     result = await reviewWithGemini(t.options)
+  expect(result.toolEvidence).toEqual(
+    expect.arrayContaining([
+      expect.objectContaining({ name: 'scan_env_secrets', complete: true }),
+      expect.objectContaining({ name: 'audit_wcag_route', violationCount: 0 }),
+    ]),
+  )
   expect(result.markdown).toContain('src/changed.tsx:2')
   expect(result.markdown).not.toContain('src/old.tsx')
   expect(result.markdown.split('\n').length).toBeGreaterThan(4)
@@ -95,6 +102,29 @@ it('SDK request construction is checked with doubles; requires both real-tool-sh
       ],
     }),
     expect.objectContaining({ timeout: 60000, maxRetries: 0 }),
+  )
+  const completed = await t.create.mock.results[0].value
+  t.create.mockResolvedValue({
+    ...completed,
+    steps: steps.map((step) =>
+      step.type === 'mcp_server_tool_result'
+        ? { type: step.type, call_id: step.call_id, result: step.result }
+        : step,
+    ),
+  })
+  await expect(reviewWithGemini(t.options)).resolves.toMatchObject({
+    interactionId: 'fixture-interaction',
+  })
+  t.create.mockResolvedValue({
+    ...completed,
+    steps: steps.map((step) =>
+      step.type === 'mcp_server_tool_result'
+        ? { ...step, name: 'unexpected_tool' }
+        : step,
+    ),
+  })
+  await expect(reviewWithGemini(t.options)).rejects.toThrow(
+    'REMOTE_TOOL_EVIDENCE_REQUIRED',
   )
 })
 it('never marks inference without MCP results or a mismatched remote source SHA successful', async () => {

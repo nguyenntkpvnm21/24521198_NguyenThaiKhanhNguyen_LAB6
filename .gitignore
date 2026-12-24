@@ -24,3 +24,5 @@ qa/fixtures/runtime-*/
 
 # Generated advisory, reviewed/published only through the explicit Bonus gate
 bonus/review.md
+
+bonus/review-receipt.json

@@ -4,6 +4,18 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+    inputs:
+      bonus_pr_number:
+        description: Optional same-repository PR number for an explicit real A3 review
+        type: number
+        default: 0
+      bonus_head_sha:
+        description: Exact current Bonus SHA; must match the dispatched workflow SHA
+        type: string
+      bonus_publish_review:
+        description: Publish the advisory only after the protected human environment gate
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -37,6 +49,14 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
+      - name: Validate explicit Bonus review dispatch scope
+        if: github.event_name == 'workflow_dispatch' && inputs.bonus_pr_number > 0
+        env:
+          EXPECTED_HEAD: ${{ inputs.bonus_head_sha }}
+        run: |
+          test "$GITHUB_REPOSITORY" = "nguyenntkpvnm21/24521198_NguyenThaiKhanhNguyen_LAB6"
+          test "$GITHUB_REF" = "refs/heads/bonus/advanced-a1-a4"
+          test "$EXPECTED_HEAD" = "$GITHUB_SHA"
       - name: Set up Node
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
@@ -103,3 +123,23 @@ jobs:
           path: ${{ runner.temp }}/lab6-bonus-preview/preview.json
           if-no-files-found: error
           retention-days: 3
+
+  bonus_review:
+    needs: checks
+    if: >-
+      github.event_name == 'workflow_dispatch' && inputs.bonus_pr_number > 0 &&
+      github.repository == 'nguyenntkpvnm21/24521198_NguyenThaiKhanhNguyen_LAB6' &&
+      github.ref == 'refs/heads/bonus/advanced-a1-a4'
+    permissions:
+      contents: read
+      pull-requests: write
+      actions: read
+    uses: ./.github/workflows/bonus-review.yml
+    with:
+      pr_number: ${{ inputs.bonus_pr_number }}
+      head_sha: ${{ inputs.bonus_head_sha }}
+      trusted_review_sha: ${{ github.sha }}
+      publish_review: ${{ inputs.bonus_publish_review }}
+    secrets:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      BONUS_MCP_TOKEN: ${{ secrets.BONUS_MCP_TOKEN }}

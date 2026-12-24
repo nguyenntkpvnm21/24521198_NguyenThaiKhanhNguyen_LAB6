@@ -3,7 +3,7 @@
 
 ## Current: Bonus A1–A4
 
-A3 follow-up: HTTP audit defaults now match configured preview and source provenance is revalidated per request (dirty/mismatched checkout fails closed). Added persistent read-only credential-free review preview (3097/3096). MCP14 regressions and lint PASS. Explicit branch-push confirmation and Gemini Free Tier key are pending after an automatic push rejection; do not mark hosted/model acceptance PASS.
+A3 follow-up: HTTP audit defaults now match configured preview and source provenance is revalidated per request (dirty/mismatched checkout fails closed). Added persistent read-only credential-free review preview (3097/3096), optional exact-SHA manual CI dispatch calling the reusable reviewer after all checks, and a sanitized real-inference receipt (not yet generated). MCP14 regressions and lint PASS. Explicit branch-push confirmation and Gemini Free Tier key are pending after an automatic push rejection; do not mark hosted/model acceptance PASS.
 
 Implementation commit: `d57c8bd497b8a585517f7ad57f3772f25eab3f29`; evidence and this status are recorded separately. No Bonus push/deploy.
 

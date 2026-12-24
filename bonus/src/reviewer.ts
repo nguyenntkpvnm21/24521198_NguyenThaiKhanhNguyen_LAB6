@@ -64,12 +64,20 @@ export function requireSuccessfulToolResult(raw: unknown, name: string) {
   }
   const data = decode(raw)
   if (name === 'scan_env_secrets') {
-    z.object({
-      ok: z.literal(true),
-      complete: z.literal(true),
-      findings: z.array(z.unknown()).max(100),
-      error: z.null(),
-    }).parse(data)
+    const parsed = z
+      .object({
+        ok: z.literal(true),
+        complete: z.literal(true),
+        findings: z.array(z.unknown()).max(100),
+        error: z.null(),
+      })
+      .parse(data)
+    return {
+      name,
+      ok: true,
+      complete: true,
+      findingCount: parsed.findings.length,
+    }
   } else {
     const result = z
       .object({
@@ -90,6 +98,13 @@ export function requireSuccessfulToolResult(raw: unknown, name: string) {
       .parse(data)
     if (result.violationCount !== result.violations.length)
       throw Error('REMOTE_TOOL_RESULT_INVALID')
+    return {
+      name,
+      ok: true,
+      violationCount: result.violationCount,
+      snapshotSha256: result.snapshot.sha256,
+      cleanup: result.cleanup,
+    }
   }
 }
 export async function reviewWithGemini(options: {
@@ -159,6 +174,7 @@ export async function reviewWithGemini(options: {
   const results = interaction.steps.filter(
     (step) => step.type === 'mcp_server_tool_result',
   )
+  const toolEvidence = []
   for (const name of ['scan_env_secrets', 'audit_wcag_route']) {
     const call = calls.find(
       (step) => step.name === name && step.server_name === 'lab6_qa',
@@ -168,11 +184,11 @@ export async function reviewWithGemini(options: {
       results.find(
         (step) =>
           step.call_id === call.id &&
-          step.name === name &&
-          step.server_name === 'lab6_qa',
+          (step.name === undefined || step.name === name) &&
+          (step.server_name === undefined || step.server_name === 'lab6_qa'),
       )
     if (!result) throw Error('REMOTE_TOOL_EVIDENCE_REQUIRED')
-    requireSuccessfulToolResult(result.result, name)
+    toolEvidence.push(requireSuccessfulToolResult(result.result, name))
   }
   const text = interaction.output_text
   if (typeof text !== 'string' || text.length > 20000)
@@ -187,6 +203,7 @@ export async function reviewWithGemini(options: {
   return {
     markdown: markdownReview(parsed, options.headSha),
     interactionId: interaction.id,
+    toolEvidence,
     mode: 'real Gemini inference + remote MCP; not fixture',
   }
 }

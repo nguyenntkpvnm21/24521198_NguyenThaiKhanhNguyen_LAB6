@@ -17,7 +17,8 @@ async function main() {
     process.exitCode = 1
     return
   }
-  if (process.env.BONUS_ALLOW_GEMINI !== '1') throw Error('EXPLICIT_INFERENCE_OPT_IN_REQUIRED')
+  if (process.env.BONUS_ALLOW_GEMINI !== '1')
+    throw Error('EXPLICIT_INFERENCE_OPT_IN_REQUIRED')
   const context = await loadPrContext(
     Number(process.env.BONUS_PR_NUMBER),
     process.env.BONUS_REVIEW_HEAD_SHA!,
@@ -34,9 +35,60 @@ async function main() {
     signal: AbortSignal.timeout(65000),
   })
   await writeFile('review.md', result.markdown, { flag: 'wx' })
-  console.log(JSON.stringify({ mode: result.mode, reviewWritten: true, published: false }))
+  const receipt = {
+    provider: 'Gemini Interactions / @google/genai 3.12.0',
+    model: process.env.BONUS_GEMINI_MODEL,
+    headSha: process.env.BONUS_REVIEW_HEAD_SHA,
+    interactionId: result.interactionId,
+    realInference: true,
+    tools: result.toolEvidence,
+    recordedAt: new Date().toISOString(),
+    published: false,
+  }
+  await writeFile(
+    'review-receipt.json',
+    JSON.stringify(receipt, null, 2) + '\n',
+    { flag: 'wx' },
+  )
+  console.log(
+    JSON.stringify({
+      mode: result.mode,
+      reviewWritten: true,
+      receiptWritten: true,
+      published: false,
+    }),
+  )
 }
-void main().catch(() => {
-  console.error('BONUS_REVIEW_BLOCKED; no raw SDK/provider details logged.')
+void main().catch((error: unknown) => {
+  const value = error && typeof error === 'object' ? error : {}
+  const httpStatus =
+    'status' in value &&
+    typeof value.status === 'number' &&
+    value.status >= 100 &&
+    value.status <= 599
+      ? value.status
+      : null
+  const allowed = [
+    'EXPLICIT_INFERENCE_OPT_IN_REQUIRED',
+    'PUBLIC_HTTPS_MCP_REQUIRED',
+    'REMOTE_PREVIEW_UNAVAILABLE',
+    'INFERENCE_NOT_COMPLETED',
+    'REMOTE_TOOL_EVIDENCE_REQUIRED',
+    'REVIEW_OUTPUT_REQUIRED',
+    'REMOTE_TOOL_FAILED',
+    'REMOTE_TOOL_RESULT_INVALID',
+  ]
+  const reason =
+    error instanceof Error && allowed.includes(error.message)
+      ? error.message
+      : 'PROVIDER_OR_CONFIGURATION_UNAVAILABLE'
+  console.error(
+    JSON.stringify({
+      status: 'BONUS_REVIEW_BLOCKED',
+      reason,
+      httpStatus,
+      detailsWithheld: true,
+    }),
+  )
   process.exitCode = 1
 })
