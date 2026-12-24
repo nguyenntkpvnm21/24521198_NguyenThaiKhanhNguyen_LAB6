@@ -1,0 +1,28 @@
+{
+  "kind": "actual React hook with delayed drain/store doubles; browser IndexedDB test still uses explicit provider/API doubles",
+  "observedPrRun": "https://github.com/nguyenntkpvnm21/24521198_NguyenThaiKhanhNguyen_LAB6/actions/runs/51577941702",
+  "redBeforeFix": {
+    "currentUidDrainCalls": 0,
+    "expected": 1
+  },
+  "greenAfterFix": {
+    "currentUidDrainCalls": 1,
+    "currentUidCreatedCallbacks": 1,
+    "resumeAfterUnmount": false
+  },
+  "localChecks": {
+    "regressionTotal": 122,
+    "web": 37,
+    "api": 37,
+    "mcp": 14,
+    "qa": 27,
+    "bonus": 7,
+    "browserBaselineCases": 6,
+    "offlineCaseRepetitionsPassed": 10,
+    "typecheck": "PASS",
+    "lint": "PASS",
+    "build": "PASS"
+  },
+  "noAssertionsRemoved": true,
+  "noTimeoutIncrease": true
+}

@@ -1,4 +1,4 @@
-> User explicitly authorized normal pushes of bonus/advanced-a1-a4 and configured the Gemini Free Tier key on 2026-12-24. Preserve main and existing deployments; no force-push/paid resources. GitHub push/CI and draft acceptance PR are authorized. A separate automatic approval rejection now blocks sending the temporary MCP QA bearer token/audit results to Google until the user confirms that exact transfer; do not bypass it. Fixed-prompt Gemini checks without MCP credentials/data are separate and are not A3 acceptance.
+> User explicitly authorized normal Bonus branch pushes, configured the Gemini Free Tier key, and then explicitly consented to Google/Gemini receiving the temporary QA-only MCP token and redacted audit results. That transfer is now authorized for A3; never send production credentials. Revoke the temporary token/endpoint after acceptance. Preserve main/deployments, no force-push/paid resources or fabricated inference success.
 
 # Lab 6 agent instructions
 
@@ -10,7 +10,7 @@ Setup Node24.15: npm ci; npm --prefix mcp ci; npm --prefix qa ci; npm --prefix t
 
 Development: existing npm run api (3006) / dev (5176) remain available. Bonus uses npm run bonus:postgres (portable native loopback PG5546, ignored owner/env metadata) and npm run bonus:dev (API3010/web5180 after real health). Reuse ignored service configuration; preserve any different pre-existing DB URL. Ctrl+C cleans owned services. No private values in diagnostics.
 
-Required gates: npm run typecheck; npm run lint; npm test; npm run build; npm run test:browser:ci; npm run qa:scan; npm run qa:acceptance; npm run hw2:acceptance -- --ci. Current local suite: 120 regressions (35 web/37 API/14 MCP/27 QA/7 Bonus), 6 browser fixtures. Actionlint checks both workflows. CI adds actual ephemeral PostgreSQL and an isolated credential-free preview container to the existing pipeline; no production credentials, live E2E, paid model or Ollama prerequisite. Hosted Bonus CI/container execution is unverified until an authorized push/run.
+Required gates: npm run typecheck; npm run lint; npm test; npm run build; npm run test:browser:ci; npm run qa:scan; npm run qa:acceptance; npm run hw2:acceptance -- --ci. Current local suite: 122 regressions (37 web/37 API/14 MCP/27 QA/7 Bonus), 6 browser fixtures. Actionlint checks both workflows. CI adds actual ephemeral PostgreSQL and an isolated credential-free preview container to the existing pipeline; no production credentials, live E2E, paid model or Ollama prerequisite. Hosted Bonus CI/container execution is unverified until an authorized push/run.
 
 Identity/persistence:
 - Every mutation needs verified Firebase Bearer identity; never trust UID/role from request. Optional required governance fails closed. Member role is default; moderator grant/revoke is operator CLI only. Review append is parameterized and rechecks SQL role, never changes the post verification badge.

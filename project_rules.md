@@ -1,4 +1,4 @@
-> User explicitly authorized normal pushes of bonus/advanced-a1-a4 and configured the Gemini Free Tier key on 2026-12-24. Preserve main and existing deployments; no force-push/paid resources. GitHub push/CI and draft acceptance PR are authorized. A separate automatic approval rejection now blocks sending the temporary MCP QA bearer token/audit results to Google until the user confirms that exact transfer; do not bypass it. Fixed-prompt Gemini checks without MCP credentials/data are separate and are not A3 acceptance.
+> User explicitly authorized normal Bonus branch pushes, configured the Gemini Free Tier key, and then explicitly consented to Google/Gemini receiving the temporary QA-only MCP token and redacted audit results. That transfer is now authorized for A3; never send production credentials. Revoke the temporary token/endpoint after acceptance. Preserve main/deployments, no force-push/paid resources or fabricated inference success.
 
 # Project rules — Lab 6
 

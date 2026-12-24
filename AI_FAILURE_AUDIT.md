@@ -126,3 +126,8 @@ Actual Actions run51575383010 on d82df8a failed the existing TypeScript gate: up
 ## Stateless Gemini receipt correction
 
 The initial receipt shape assumed the Interactions SDK id was always present. A real fixed-prompt store:false call completed without an id. Keep store:false and represent a missing server id as null, rather than inventing an ID or enabling storage. Add a scripted SDK-result regression for that real response shape. This smoke call contained no MCP credential or repository/audit data and is not counted as A3 remote-tool acceptance.
+
+
+## Offline UID handoff regression from hosted PR CI
+
+PR run51577941702 failed the original offline browser assertion (expected one saved card, got zero), although the push run's browser cases passed. The hook returned immediately when a flush was busy, losing a new UID/online request while the prior aborted drain still awaited storage. A deterministic React hook double reproduced RED: the current UID never received a drain after the previous one settled. Keep one coalesced flush request, resume it using the latest session after release, and suppress resume after unmount. Both lifecycle tests now GREEN; the full original six browser assertions and ten repetitions of the failing case PASS locally. No timeout/assertion or CI gate was relaxed; hosted rerun still required.

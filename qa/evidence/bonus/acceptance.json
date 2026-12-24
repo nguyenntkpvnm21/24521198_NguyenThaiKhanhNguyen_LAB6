@@ -19,18 +19,19 @@
     "build": "PASS",
     "regression": {
       "result": "PASS",
-      "web": 35,
+      "web": 37,
       "api": 37,
       "mcp": 14,
       "qa": 27,
       "bonus": 7,
-      "total": 120
+      "total": 122
     },
     "browserFixtures": {
       "result": "PASS",
       "cases": 6,
       "providers": "explicit doubles; Chromium/IndexedDB/WebCrypto/RAF real",
-      "affectedBonusCasesRerun": 2
+      "affectedBonusCasesRerun": 2,
+      "offlineRepetitionsAfterHandoffFix": 10
     },
     "mcpStdioScan": {
       "result": "PASS",
@@ -49,7 +50,8 @@
       "cleanup": true
     },
     "hw2TypedMcpAcceptance": "PASS; actual stdio/Chromium, mock orchestration and fixture approval",
-    "actionlint": "PASS; ci.yml and bonus-review.yml"
+    "actionlint": "PASS; ci.yml and bonus-review.yml",
+    "queueHandoffProof": "a1-queue-handoff.json"
   },
   "realServices": {
     "postId": "6b2ccd8097ba6afcc7984b53",
@@ -98,14 +100,17 @@
       "inference": "Key/model discovery200 and fixed-prompt Interactions smoke completed; first remote-MCP attempt returned400 (cause unproven); no completed remote-tool inference/review accepted",
       "publicEndpoint": "NOT_STARTED",
       "push": "User explicitly authorized; Bonus branch published, no force-push, main unchanged",
-      "pendingUserActions": [
-        "Explicit consent for Google to receive QA-only temporary MCP bearer token and redacted audit data, requested after automatic approval rejection"
-      ]
+      "pendingUserActions": []
     },
-    "pendingUserAction": "Explicit consent for Google to receive QA-only temporary MCP bearer token and redacted audit data, requested after automatic approval rejection",
+    "pendingUserAction": null,
     "hostedCiEvidence": "a3-hosted-ci.json",
     "actualContainerEvidence": "a3-ci-preview.json",
-    "tokenDisposition": "First temporary QA token rotated locally and owned endpoint stopped; no production token involved"
+    "tokenDisposition": "First temporary QA token rotated locally and owned endpoint stopped; no production token involved",
+    "userConsent": {
+      "googleTemporaryQaTokenAndRedactedResults": true,
+      "productionCredentialsExcluded": true
+    },
+    "latestHostedQueueFix": "PENDING next exact-SHA CI; prior PR exposed race, keep reference run evidence separate"
   },
   "a4": {
     "status": "PASS_SCOPED_LOCAL_CHECKS",
