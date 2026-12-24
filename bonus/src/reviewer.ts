@@ -168,12 +168,9 @@ export async function reviewWithGemini(options: {
     { signal: options.signal, timeout: 60000, maxRetries: 0 },
   )
   if (interaction.status !== 'completed') throw Error('INFERENCE_NOT_COMPLETED')
-  const calls = interaction.steps.filter(
-    (step) => step.type === 'mcp_server_tool_call',
-  )
-  const results = interaction.steps.filter(
-    (step) => step.type === 'mcp_server_tool_result',
-  )
+  const steps = interaction.steps ?? []
+  const calls = steps.filter((step) => step.type === 'mcp_server_tool_call')
+  const results = steps.filter((step) => step.type === 'mcp_server_tool_result')
   const toolEvidence = []
   for (const name of ['scan_env_secrets', 'audit_wcag_route']) {
     const call = calls.find(
@@ -202,7 +199,8 @@ export async function reviewWithGemini(options: {
     )
   return {
     markdown: markdownReview(parsed, options.headSha),
-    interactionId: interaction.id,
+    interactionId: typeof interaction.id === 'string' ? interaction.id : null,
+    storage: 'store:false; no retrievable interaction ID is promised',
     toolEvidence,
     mode: 'real Gemini inference + remote MCP; not fixture',
   }

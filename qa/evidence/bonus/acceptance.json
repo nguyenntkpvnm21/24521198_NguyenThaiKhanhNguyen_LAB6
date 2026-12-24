@@ -4,10 +4,14 @@
   "implementationCommit": "d57c8bd497b8a585517f7ad57f3772f25eab3f29",
   "baseline": "a90a7e96ad71dd9361073ecc0d1ce0ac9b39d1ec",
   "publication": {
-    "bonusPushed": false,
+    "bonusPushed": true,
     "bonusDeployed": false,
-    "hostedBonusCI": "NOT_RUN",
-    "containerExecution": "NOT_RUN; Dockerfile/workflow prepared and actionlint checked"
+    "hostedBonusCI": {
+      "result": "PASS",
+      "sha": "5a1f133dc3ac36beaa7d13ea4be360e65be4d731",
+      "url": "https://github.com/nguyenntkpvnm21/24521198_NguyenThaiKhanhNguyen_LAB6/actions/runs/51576633226"
+    },
+    "containerExecution": "PASS actual GitHub Actions Docker; a3-ci-preview.json"
   },
   "checks": {
     "typecheck": "PASS",
@@ -75,18 +79,10 @@
     "status": "PARTIAL",
     "realHTTPMcp": "PASS; official SDK over actual TCP HTTP, only two read-only tools, real Chromium audit and cleanup",
     "localPreview": "PASS; fixture API plus actual MCP HTTP/Chromium/ariaSnapshot/CDP",
-    "gemini": "NOT_RUN; SDK request/result/publisher tests use doubles, no actual inference or PR publication",
-    "publicMcpPreview": "NOT_CONFIGURED",
+    "gemini": "Key/model discovery200 and fixed-prompt Interactions smoke completed; first remote-MCP attempt returned400 (cause unproven); no completed remote-tool inference/review accepted",
+    "publicMcpPreview": "Actual temporary HTTPS health/source SHA/listTools verified on d82df8a; dedicated preview/tunnel now stopped while transfer confirmation is pending",
     "humanEnvironmentReview": "NOT_RUN",
-    "missingEnvironmentNames": [
-      "GEMINI_API_KEY",
-      "BONUS_GEMINI_MODEL",
-      "BONUS_MCP_PUBLIC_URL",
-      "BONUS_MCP_ORIGIN",
-      "BONUS_MCP_TOKEN",
-      "BONUS_REVIEW_HEAD_SHA",
-      "BONUS_PR_NUMBER"
-    ],
+    "missingEnvironmentNames": [],
     "requiresExplicitInferenceOptIn": "BONUS_ALLOW_GEMINI",
     "followup": {
       "implementationCommit": "0232ad6231416f018763a2506aa4a5bed7b9d4ee",
@@ -99,14 +95,17 @@
         "actionlint": "PASS"
       },
       "realLocalMcpAndBrowser": "PASS; default route3097, scanner0 findings, snapshot0 violations, actual Git dirty-source503/409 and recovery; cleanup verified",
-      "inference": "NOT_RUN; no key configured",
+      "inference": "Key/model discovery200 and fixed-prompt Interactions smoke completed; first remote-MCP attempt returned400 (cause unproven); no completed remote-tool inference/review accepted",
       "publicEndpoint": "NOT_STARTED",
-      "push": "BLOCKED by automatic approval review; explicit confirmation requested, not received",
+      "push": "User explicitly authorized; Bonus branch published, no force-push, main unchanged",
       "pendingUserActions": [
-        "Confirm public Bonus branch push",
-        "Configure GEMINI_API_KEY in ignored .env.bonus.local with a Free Tier project; no key in chat"
+        "Explicit consent for Google to receive QA-only temporary MCP bearer token and redacted audit data, requested after automatic approval rejection"
       ]
-    }
+    },
+    "pendingUserAction": "Explicit consent for Google to receive QA-only temporary MCP bearer token and redacted audit data, requested after automatic approval rejection",
+    "hostedCiEvidence": "a3-hosted-ci.json",
+    "actualContainerEvidence": "a3-ci-preview.json",
+    "tokenDisposition": "First temporary QA token rotated locally and owned endpoint stopped; no production token involved"
   },
   "a4": {
     "status": "PASS_SCOPED_LOCAL_CHECKS",

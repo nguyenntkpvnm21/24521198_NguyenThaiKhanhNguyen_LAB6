@@ -2,6 +2,11 @@
 
 ## Bonus A1–A4 — local implementation (2026-12-24)
 
+Latest hosted evidence: [Actions51576633226](https://github.com/nguyenntkpvnm21/24521198_NguyenThaiKhanhNguyen_LAB6/actions/runs/51576633226) PASS on `5a1f133dc3ac36beaa7d13ea4be360e65be4d731`: all120 regressions, six browser fixtures, real ephemeral SQL, stdio/approval and Docker preview. [CI gate evidence](qa/evidence/bonus/a3-hosted-ci.json) / [actual container snapshot/trace](qa/evidence/bonus/a3-ci-preview.json): LCP28ms, INP16ms, CLS0, Lighthouse100. These are isolated Actions-container fixture measurements, not the hosted social app or model inference.
+
+Gemini key/model discovery and fixed-prompt smoke succeeded. A first remote-MCP attempt returned400 without a completed review; cause remains undetermined. Further MCP-token/audit transfer to Google was explicitly blocked by automatic approval review and awaits the user's separate consent. The previously exposed QA-only temporary token was rotated and the owned preview/tunnel stopped; no production credential was involved. Keep A3 PARTIAL and do not infer model success from green CI. Under store:false, a server interaction ID may be absent; receipt now uses null rather than enabling storage/inventing an ID.
+
+
 Implementation commit: `d57c8bd497b8a585517f7ad57f3772f25eab3f29`; evidence and this status are recorded separately. No Bonus push/deploy.
 
 Work is isolated on `bonus/advanced-a1-a4`, based on accepted HW3 `a90a7e9`. No Bonus push/deployment or paid inference has been performed; the submitted EX/HW deployment is unchanged.

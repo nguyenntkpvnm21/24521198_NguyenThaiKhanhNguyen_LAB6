@@ -115,6 +115,11 @@ it('SDK request construction is checked with doubles; requires both real-tool-sh
   await expect(reviewWithGemini(t.options)).resolves.toMatchObject({
     interactionId: 'fixture-interaction',
   })
+  t.create.mockResolvedValue({ ...completed, id: undefined })
+  await expect(reviewWithGemini(t.options)).resolves.toMatchObject({
+    interactionId: null,
+    storage: 'store:false; no retrievable interaction ID is promised',
+  })
   t.create.mockResolvedValue({
     ...completed,
     steps: steps.map((step) =>

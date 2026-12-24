@@ -40,6 +40,7 @@ async function main() {
     model: process.env.BONUS_GEMINI_MODEL,
     headSha: process.env.BONUS_REVIEW_HEAD_SHA,
     interactionId: result.interactionId,
+    storage: result.storage,
     realInference: true,
     tools: result.toolEvidence,
     recordedAt: new Date().toISOString(),

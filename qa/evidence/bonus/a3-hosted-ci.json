@@ -1,0 +1,133 @@
+{
+  "runUrl": "https://github.com/nguyenntkpvnm21/24521198_NguyenThaiKhanhNguyen_LAB6/actions/runs/51576633226",
+  "sha": "5a1f133dc3ac36beaa7d13ea4be360e65be4d731",
+  "conclusion": "success",
+  "regressionCounts": [
+    35,
+    37,
+    14,
+    27,
+    7
+  ],
+  "regressionTotal": 120,
+  "browserSixPassed": true,
+  "gates": [
+    {
+      "name": "Set up job",
+      "conclusion": "success"
+    },
+    {
+      "name": "Initialize containers",
+      "conclusion": "success"
+    },
+    {
+      "name": "Checkout",
+      "conclusion": "success"
+    },
+    {
+      "name": "Validate explicit Bonus review dispatch scope",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "Set up Node",
+      "conclusion": "success"
+    },
+    {
+      "name": "Install application dependencies",
+      "conclusion": "success"
+    },
+    {
+      "name": "Install MCP dependencies",
+      "conclusion": "success"
+    },
+    {
+      "name": "Install isolated Bonus SDKs",
+      "conclusion": "success"
+    },
+    {
+      "name": "Install QA dependencies",
+      "conclusion": "success"
+    },
+    {
+      "name": "Install isolated ESLint toolchain",
+      "conclusion": "success"
+    },
+    {
+      "name": "Typecheck",
+      "conclusion": "success"
+    },
+    {
+      "name": "ESLint and existing Oxlint checks",
+      "conclusion": "success"
+    },
+    {
+      "name": "Install Playwright Chromium",
+      "conclusion": "success"
+    },
+    {
+      "name": "Vitest regressions (provider and model doubles are labelled)",
+      "conclusion": "success"
+    },
+    {
+      "name": "Build",
+      "conclusion": "success"
+    },
+    {
+      "name": "PostgreSQL Bonus RBAC and immutable ledger (ephemeral real SQL)",
+      "conclusion": "success"
+    },
+    {
+      "name": "Real MCP stdio scans",
+      "conclusion": "success"
+    },
+    {
+      "name": "SDK approval fixture with mock model and real MCP stdio",
+      "conclusion": "success"
+    },
+    {
+      "name": "HW2 typed MCP and Chromium with mock approval fixtures",
+      "conclusion": "success"
+    },
+    {
+      "name": "Playwright UI and HW3 tracker regression (API/WebSocket fixtures, no live services)",
+      "conclusion": "success"
+    },
+    {
+      "name": "Checkout exact preview head without credentials",
+      "conclusion": "success"
+    },
+    {
+      "name": "Build isolated credential-free PR preview container",
+      "conclusion": "success"
+    },
+    {
+      "name": "Browser, MCP HTTP and DevTools trace in ephemeral preview",
+      "conclusion": "success"
+    },
+    {
+      "name": "Preview evidence (no raw trace or service credentials)",
+      "conclusion": "success"
+    },
+    {
+      "name": "Post Checkout exact preview head without credentials",
+      "conclusion": "success"
+    },
+    {
+      "name": "Post Set up Node",
+      "conclusion": "success"
+    },
+    {
+      "name": "Post Checkout",
+      "conclusion": "success"
+    },
+    {
+      "name": "Stop containers",
+      "conclusion": "success"
+    },
+    {
+      "name": "Complete job",
+      "conclusion": "success"
+    }
+  ],
+  "modelReview": "NOT_RUN; optional job skipped"
+}
