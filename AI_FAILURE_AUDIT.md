@@ -143,3 +143,8 @@ A push runner also returned scanner ok:false in the AST unit while the same-SHA 
 ## Actual Gemini response shape correction
 
 A completed real Gemini call returned namespace-qualified names (lab6_qa:scan_env_secrets and lab6_qa:audit_wcag_route) and call_tool_result_json/structured_content wrappers. The original decoder accepted only bare names/camelCase and correctly failed closed, so completed inference was not counted as accepted review. Accept only the exact configured namespace, preserve full-envelope error checks, and add observed-shape and hostile-namespace/error regressions. Use canonical SDK timeout_ms/retries:none options. No raw model thoughts, output or secrets are retained.
+
+
+## PR scope pagination correction
+
+The real Bonus PR contained104 files; the original single-page100-file bound correctly blocked review but could not review the intended branch. Add bounded pagination (maximum3 pages/300 paths), verify the exact metadata count and uniqueness, ignore untrusted pagination destinations, and reject oversized/incomplete/foreign-head input. No files are silently omitted or review guards removed. Two regressions cover full pagination and rejection cases.
