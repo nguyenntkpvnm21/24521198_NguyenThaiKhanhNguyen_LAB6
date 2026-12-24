@@ -1,0 +1,48 @@
+{
+  "scope": "credential-free local/container preview; Express/Chromium/MCP HTTP real; provider API adapters are fixtures; no model",
+  "result": "PASS",
+  "metrics": {
+    "LCP": 92,
+    "INP": 24,
+    "CLS": 0
+  },
+  "units": {
+    "LCP": "ms",
+    "INP": "ms",
+    "CLS": "unitless"
+  },
+  "accessibility": {
+    "ok": true,
+    "route": "http://127.0.0.1:3096/",
+    "violationCount": 0,
+    "violations": [],
+    "snapshot": {
+      "captured": true,
+      "bytes": 3463,
+      "sha256": "cfdaf446a3de2f279b347a9f425381fc7d5b40c637dc961e38349b817447ed99"
+    },
+    "cleanup": {
+      "pageClosed": true,
+      "browserClosed": true
+    },
+    "limitations": [
+      "Partial visible button names, form labels and heading structure only; not full WCAG certification.",
+      "Isolated signed-out Chromium, no clicks/form submission; external navigation and cross-origin requests blocked.",
+      "Accessibility snapshot is collected in memory; no input values or page text are returned."
+    ],
+    "error": null
+  },
+  "trace": {
+    "actualCDP": true,
+    "bytes": 349698,
+    "sha256": "51fbea84e1487f663f4d988f1ffb53fdcafb3859beed254ba671734f0951b8a8",
+    "raw": "qa/.runtime/bonus-preview-trace.json (ignored)"
+  },
+  "cspErrors": 0,
+  "lighthouse": {
+    "accessibility": 100,
+    "scope": "controlled local/container preview; not hosted production or full WCAG"
+  },
+  "sourceSha": null,
+  "metricScope": "one interacted local/container fixture session, not production RUM; unavailable INP remains null; no performance-improvement certification"
+}

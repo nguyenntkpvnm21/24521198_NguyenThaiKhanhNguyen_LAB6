@@ -1,0 +1,12 @@
+{
+  "namespace": "lab6_bonus_posts",
+  "channel": "lab6-bonus-evidence",
+  "requestIdPersisted": true,
+  "uniqueIndex": true,
+  "replayStatus": 200,
+  "conflictStatus": 409,
+  "postgresMemberDenied": true,
+  "postgresModeratorAuditCreated": true,
+  "publisher": "MongoDB Change Streams only; route publication disabled",
+  "postId": "6b2ccd8097ba6afcc7984b53"
+}

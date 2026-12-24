@@ -1,6 +1,33 @@
 # Lab 6 — Task decomposition
 
-Current scope: HW3 closeout with authorized normal origin/main pushes, exact-SHA GitHub Actions, real production-preview Sentry verification and review of the existing Lab 6 Free Render deployment. Preserve EX/HW1/HW2/history/gates; no force-push, paid resources, report, Bonus/S3T Pulse or Lab 5 changes. Earlier no-push/local-only statements are historical. Canonical filename: **TASK_DECOMPOSITION.md**.
+
+## Current: Bonus A1–A4
+
+Implementation commit: `d57c8bd497b8a585517f7ad57f3772f25eab3f29`; evidence and this status are recorded separately. No Bonus push/deploy.
+
+Authorization: local implementation/verification and coherent commits on `bonus/advanced-a1-a4`; no new push/deploy or paid inference. Historical EX/HW closeout sections below remain evidence for those milestones, not a claim that Bonus ran on their hosted SHA.
+
+| Requirement | Status | Implementation → verification / limitation |
+| --- | --- | --- |
+| A1 useOptimistic/replay | PASS local + services | `useFeed`, uploader, API unique UID/request index → 120-test suite, optimistic race/rollback doubles, genuine upload replay 200/conflict 409 |
+| A1 offline queue | PASS browser fixture | IndexedDB Blob/caption, explicit consent, UID split, fresh auth, retry/expiry bounds → actual storage/reload/online event; auth/provider/API are doubles. No token persistence or service-worker claim |
+| A2 SQL governance | PASS local real PostgreSQL | Prisma relations/FKs/index/immutable ledger and Firebase guard → real SQL triggers/role/revoke/replay; actual Firebase member403/moderator201 API. Development DB owner is not a production least-privilege role |
+| A2 Mongo Change Streams | PASS real services | Bonus collections/channel/media only; tracker transactional outbox + native cursor, route publication disabled → genuine upload and two-tab tracker/replay/reload with 0 event-driven GETs |
+| A3 transport/preview/review code | PASS local checks, PARTIAL acceptance | Real SDK HTTP guards/list/call/Chromium/cleanup, real local snapshot/CDP trace; Gemini and human-gated COMMENT adapter tested with doubles. CI Docker prepared and actionlint PASS; no hosted Bonus run/container result |
+| A3 Gemini/remote PR review | PENDING configuration/authorization | No real inference, no public exact-SHA MCP preview or actual protected-environment review. Need private settings and explicit inference opt-in, no purchases/installations. Existing agreed QA remains mock-model/real-MCP |
+| A4 hardening/RAF/a11y | PASS scoped local checks | CSP/HSTS/nosniff/CORS/magic bytes, synthetic token batching/cancel, keyboard/mobile regressions; local Lighthouse100/CSP0. No full WCAG/EAA, real-model stream performance or HSTS preload-registration claim |
+
+Verification: typecheck/lint/build PASS; **120 regressions** (35 web, 37 API, 14 MCP, 27 QA, 7 Bonus), **6 browser fixture tests** PASS; real stdio scans and SDK mock approval PASS. Real-service upload post **6b2ccd8097ba6afcc7984b53**: Firebase → signed direct PNG → actual metadata/magic bytes → Mongo owner/media match → CDN/reload → one card/event each tab, event GETs0; exact replay200/conflict409; PostgreSQL moderator authorization also exercised. Tracker is demo content persisted/published through actual Mongo transaction/Change Streams/Pusher; replay two events each tab and still one match, GETs0, reload persists.
+
+Evidence index: [acceptance](qa/evidence/bonus/acceptance.json), [offline](qa/evidence/bonus/a1-browser-fixture.json), [SQL](qa/evidence/bonus/a2-postgres.json), [tracker](qa/evidence/bonus/a2-tracker-live.json), [real upload](qa/evidence/bonus/live/live-summary.json), [protocol/roles](qa/evidence/bonus/live/bonus-protocol.json), [local preview](qa/evidence/bonus/a3-preview.json), [audit](qa/evidence/bonus/dependencies.json). Screenshots are in the same directory and `live/`; no new report created.
+
+Preview metrics are one local fixture session: **LCP92ms, INP24ms, CLS0**, Lighthouse Accessibility100, captured ariaSnapshot/CDP trace; no hosted/RUM result. Raw trace stays ignored. Runtime audit remains 2 critical application entries; Bonus also has 4 high inherited CLI/optional-peer entries (Effect/mysql2), exact upstream pins prevent an ordinary compatible update. See README/advisory evidence; no audit-clean claim.
+
+Run locally: web **http://127.0.0.1:5180/**, API **http://127.0.0.1:3010/api/v2/health**, native PostgreSQL **5546**. `npm run bonus:postgres` then `npm run bonus:dev`; stop only these owned processes. `.env.bonus.local` and local PG owner metadata are ignored. No Lab 5/capstone source/Git/deployment changed.
+
+---
+
+Historical accepted scope: HW3 closeout with authorized normal origin/main pushes, exact-SHA GitHub Actions, real production-preview Sentry verification and review of the existing Lab 6 Free Render deployment. Preserve EX/HW1/HW2/history/gates; no force-push, paid resources, report, Bonus/S3T Pulse or Lab 5 changes. Earlier no-push/local-only statements are historical. Canonical filename: **TASK_DECOMPOSITION.md**.
 
 **Nghiệm thu chức năng Ex 1.1, Ex 1.2 và Sprint 2: PASS bằng browser/dịch vụ thật.** API đã restart qua `npm run api`, mọi biến bắt buộc có mặt; health `ready`, `missing: []`. Không còn blocker cấu hình/upload. Rủi ro dependency Mongoose 8 còn mở, không đánh dấu npm audit sạch.
 

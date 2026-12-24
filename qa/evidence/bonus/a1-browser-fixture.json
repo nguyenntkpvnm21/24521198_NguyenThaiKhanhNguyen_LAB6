@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-24T10:47:27.861Z",
+  "kind": "real browser IndexedDB/WebCrypto/online event; Firebase/Cloudinary/API are explicit doubles",
+  "queuedWithoutNetworkMutations": true,
+  "survivesReload": true,
+  "otherUidCannotSeeQueuedJobs": true,
+  "originalUidAutoSync": true,
+  "uploadRequests": 1,
+  "postRequests": 1,
+  "sameClientRequestId": true,
+  "queuedRowsAfterSuccess": 0
+}

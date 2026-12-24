@@ -97,3 +97,17 @@ HW2 corrections above passed 73 regressions, strict typecheck/lint/build, existi
 ## HW3 production-preview evidence interpretation correction
 
 The first trace-readback helper recursively treated Sentry's aggregate `browser_web_vital` default-zero fields as individual measurements, overwriting a real LCP value. This was caught during review before committing the new evidence. The final readback accepts only explicitly present `span.data` metric keys with their actual span IDs: LCP 388 ms, INP 128 ms and CLS 0.0006384965578715007. No aggregate placeholder zero is presented as a measured metric. Application tracing/sampling was not changed to manufacture data.
+
+
+## Bonus A1–A4 observed corrections (2026-12-24)
+
+| Observed AI-authored error | Correction / evidence |
+| --- | --- |
+| Initially assumed the MCP Node adapter shared server version2.5.0 and logger exposed info/error. Registry/types rejected both assumptions | Verified official published adapter2.1.2 peer compatibility with server/client2.5.0; use supported debug/warn. Strict typecheck/real HTTP SDK regression PASS; no forced peer install |
+| New Vite8 browser auth fixture initially used incompatible CJS/named React exports | Corrected the explicit test double module export shape; retained all existing browser assertions. Six real-Chromium fixture cases PASS |
+| Mongoose Connection.watch was treated as a native cursor exposing tryNext although its runtime wrapper did not | Switch Bonus publisher to native connection.db.watch; regression proves first tryNext event is delivered (not discarded), transient publish retries and cursor cleanup. Genuine upload and tracker stream acceptance PASS |
+| New Bonus live assertions were originally below the reused HW1 evidence early return, so that run did not execute those assertions | Move Bonus assertions before that return. Fresh complete real-service run verifies request-ID unique/replay/conflict and Firebase member403/moderator201 audit path. Earlier upload success alone is not used to claim those checks |
+| Reconnect handler captured the tracker object while listing only its method as hook dependency | Destructure stable reload callback and list it directly; full lint/typecheck/regression PASS |
+| First optional reviewer validation checked only MCP call/result presence, allowing incomplete/error tool payloads to look reviewed | Decode bounded SDK result wrappers and require successful complete scan plus captured snapshot/browser cleanup. Add regression for errors/incomplete/malformed payloads; no real Gemini inference claimed |
+
+An earlier genuine-service readback attempt failed without a proven cause. A fresh full run passed all original checks; this is not attributed to AI, network or provider behavior without evidence. The package advisories are dependency findings, not invented AI incidents. No raw tokens/provider errors were added to this audit.

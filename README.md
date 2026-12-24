@@ -1,5 +1,53 @@
 # Lab 6 · Justice Journal
 
+## Bonus A1–A4 — local implementation (2026-12-24)
+
+Implementation commit: `d57c8bd497b8a585517f7ad57f3772f25eab3f29`; evidence and this status are recorded separately. No Bonus push/deploy.
+
+Work is isolated on `bonus/advanced-a1-a4`, based on accepted HW3 `a90a7e9`. No Bonus push/deployment or paid inference has been performed; the submitted EX/HW deployment is unchanged.
+
+| Item | Implemented and checked | Evidence / remaining limits |
+| --- | --- | --- |
+| A1 — optimistic / offline | React 19 `useOptimistic` action, stable UUID/content fingerprint, unique `(authorUid, clientRequestId)` and replay 200/conflict 409. Consented IndexedDB file/caption outbox, UID isolation, online flush and bounded retries | [Browser fixture](qa/evidence/bonus/a1-browser-fixture.json), [offline screenshot](qa/evidence/bonus/01-offline-queue-fixture.png); actual browser storage/WebCrypto, provider/auth/API doubles. [Real upload](qa/evidence/bonus/live/live-summary.json) and [protocol checks](qa/evidence/bonus/live/bonus-protocol.json) use genuine services. Reordered/error branches remain doubles |
+| A2 — dual persistence / realtime | Prisma/PostgreSQL users, roles, joins and append-only moderation ledger; Firebase-derived identity and DB moderator guard. Separate Mongo Bonus posts/intents/tracker; tracker CAS + delta outbox in one transaction; native Change Streams is the only Bonus Pusher publisher | [Real SQL](qa/evidence/bonus/a2-postgres.json), [real authenticated review/upload](qa/evidence/bonus/live/bonus-protocol.json), [two-tab tracker](qa/evidence/bonus/a2-tracker-live.json), [tracker image](qa/evidence/bonus/06-tracker-streams-real.png). No Redis. Local SQL runs as development DB owner; production needs a separate least-privilege application role. Audit triggers do not prevent DB-admin DDL |
+| A3 — remote MCP / advisory PR | Real stateless SDK Streamable HTTP; strict Origin/Host/Bearer/protocol guards, two read-only tools only. Isolated preview workflow, actual browser snapshots/CDP trace locally. Gemini Interactions adapter, exact-PR-SHA checks, bounded output and human-gated COMMENT publisher | [Preview](qa/evidence/bonus/a3-preview.json). HTTP/browser tests are real; Gemini request/publisher tests are doubles. **Partial:** no real inference, public exact-SHA MCP preview, protected-environment review or hosted Bonus CI/container run. No PR comment/approval/merge was sent |
+| A4 — hardening / rendering | Magic-byte checks retained; exact CORS, production CSP, nosniff and TLS-only HSTS preload directive. Bounded RAF/startTransition text batching/cancellation, real-browser synthetic-token test; existing keyboard/mobile and accessible controls retained | Security regressions + [local preview](qa/evidence/bonus/a3-preview.json): Accessibility 100, CSP errors 0; LCP 92 ms / INP 24 ms / CLS 0 in one interacted local fixture session. Synthetic tokens are not live model streaming; no before/after speedup, full WCAG/EAA or domain-preload-registration claim |
+
+Local verification: **120 regression tests** (35 web + 37 API + 14 MCP + 27 QA + 7 Bonus), **6 browser fixture cases**, typecheck/lint/build, actionlint, real stdio scans and SDK/mock approval acceptance PASS. Separate genuine-service checks: upload/Firebase/PostgreSQL role/Mongo/CDN/Pusher/reload PASS; tracker Mongo transaction/Change Streams/Pusher two tabs PASS. No new hosted-CI result is claimed.
+
+### Run the Bonus locally
+
+Node 24.15; retain the existing ignored `.env.local` / `.env.server.local` service configuration. Install from root: `npm ci`, `npm --prefix mcp ci`, `npm --prefix qa ci`, `npm --prefix tooling/eslint ci`, `npm --prefix bonus ci`, then `npm run build`. No real private env is included in Git.
+
+1. Terminal A: `npm run bonus:postgres` starts the portable native PostgreSQL 17.12 engine on **127.0.0.1:5546**, applies migrations and stores its generated local credential only in ignored `.env.bonus.local` / `qa/.runtime`. It preserves an existing different DB configuration instead of overwriting it.
+2. Terminal B: `npm run bonus:dev` starts **API http://127.0.0.1:3010** and **web http://127.0.0.1:5180/** after health is ready. `GET /api/v2/health` includes PostgreSQL/stream readiness. Use Ctrl+C for cleanup. Other labs' ports/services are preserved.
+3. Demo tracker: `npm run bonus:tracker -- seed`, `npm run bonus:tracker -- update loss 9`, `npm run bonus:tracker -- replay`. These write only the Bonus state/outbox; the CLI never publishes directly. Moderator role operations are server/operator-only: `npm run bonus:roles -- grant <verified-test-uid>` / `revoke <verified-test-uid>`; never publish UIDs/credentials in evidence.
+4. Checks: `npm run typecheck`, `npm run lint`, `npm test`, `npm run build`, `npm run test:browser:ci`, `npm run qa:scan`, `npm run qa:acceptance`, `npm run hw2:acceptance -- --ci`. `npm run bonus:preview` runs isolated fixture Express + real HTTP MCP/Chromium/CDP/Lighthouse; it does not deploy or call a model.
+
+Bonus namespaces: MongoDB `lab6` collections `lab6_bonus_posts`, `lab6_bonus_upload_intents`, `lab6_bonus_tracker`, `lab6_bonus_events`; channel `lab6-bonus-evidence`; Cloudinary `lab6/bonus/…`; PostgreSQL database **lab6_bonus**. Default EX/HW namespaces and route publication remain available when Bonus flags are off. Stream retry is at-least-once; UI dedup handles replay. On publisher reconnect only, an explicit resync refreshes the baseline; individual data events never refetch the whole feed/tracker. Tracker outbox entries expire after seven days, so long outages require baseline resync.
+
+Offline storage is opt-in, max 5 entries / 25 MiB total / 5 MiB each, per-UID visibility, up to 5 automatic attempts, manual retry/delete. Expiry is enforced on the owner's next queue access after seven days; closing the browser does not schedule automatic erasure. No tokens/signatures are persisted. The SHA-256 is a client retry fingerprint, not a server assertion of full-file integrity; media owner/metadata/magic-byte checks remain authoritative. Encrypted device storage and offline service-worker app caching are not implemented.
+
+### Optional A3 configuration — not required for existing QA/CI
+
+SDKs: MCP server/client **2.5.0**, Node adapter **2.1.2**; `@google/genai` **3.12.0**, Prisma/client/pg adapter **7.10.1**. [Gemini Interactions](https://aistudio.google.com/docs/interactions-overview) is configured server-side with `store:false`, snake_case MCP tool fields and no hardcoded model. Existing QA continues to use the agreed mock model and real stdio/browser calls, max 15 steps, native SDK approval; pending/reject/cancel produce zero writes and approve applies one exact fixture patch.
+
+For a separately authorized real A3 run, configure only private server/GitHub settings: `GEMINI_API_KEY`, `BONUS_GEMINI_MODEL`, `BONUS_MCP_PUBLIC_URL`, `BONUS_MCP_ORIGIN`, `BONUS_MCP_TOKEN`, `BONUS_REVIEW_HEAD_SHA`, `BONUS_PR_NUMBER`; set `BONUS_ALLOW_GEMINI=1` only to opt in. The public HTTPS endpoint must expose `/mcp` from a clean checkout matching the exact SHA, audit its own loopback preview (`LAB6_AUDIT_ORIGIN`), and allow only the two read-only tools. Start with `npm run bonus:mcp`, run review with `npm run bonus:review`. No key, hosting/tunnel or inference was purchased/configured in this round. `GITHUB_TOKEN` is the workflow-generated token, not a frontend value.
+
+The prepared `bonus-review.yml` is disabled for automatic runs unless repository variable `BONUS_REVIEW_ENABLED=true`. It validates same-repository open PR/current head, runs trusted-main code in the credential-bearing job, and publishes only an advisory COMMENT after the `bonus-pr-review` environment has actual required reviewers. Fork PRs never enter the credential-bearing review job; provider credentials are absent from container/browser fixture CI. No auto-merge. The isolated preview Dockerfile is CI-only, not the Render deployment; Docker execution remains unverified locally/hosted in this round. Existing CI gates/assertions are preserved.
+
+### Dependency disposition for the Bonus
+
+[Fresh audit evidence](qa/evidence/bonus/dependencies.json): application still has **2 critical runtime entries**: `mongoose@8.24.13 -> mongodb@6.20.0`; the detailed advisory table below remains applicable. npm now proposes Mongoose 9.13.6, outside the approved major. No compatible declared-range fix, override or force-fix was applied.
+
+The isolated Bonus audit also reports **4 high package entries**: `prisma@7.10.1 -> @prisma/config@7.10.1 -> effect@3.20.0`, and `prisma@7.10.1 -> mysql2@3.24.4` (parent severities inherit). The CLI packages are `devOptional` in the lockfile and are still present in `npm audit --omit=dev` through the client's optional Prisma peer. They are used for generate/migrate, not the HTTP runtime path (`@prisma/client` + pg adapter); do not call the installed production tree clean.
+
+- [Effect GHSA-7589-6fvf-x4pw](https://github.com/advisories/GHSA-7589-6fvf-x4pw): ReDoS when an affected multi-string TemplateLiteral schema decodes adversarial input; fixed in 3.22.1. Prisma 7.10.1 pins effect 3.20.0; no application TemplateLiteral decoding is used.
+- [mysql2 GHSA-f763-mv98-7rv9](https://github.com/advisories/GHSA-f763-mv98-7rv9): client escaping under MySQL NO_BACKSLASH_ESCAPES; fixed in 3.25.0. Prisma pins 3.24.4. This application uses PostgreSQL, not a MySQL connection.
+
+Latest published Prisma 7 was checked as 7.10.1; audit proposes Prisma 8.0.1. No forced major upgrade, exact-pin override or advisory suppression. These exposure limits are not package remediation. Full audit evidence retains all entries.
+
+
 React 19/createRoot + strict TypeScript + Vite/CSS, Firebase Modular/Admin, Express 5, Mongoose 8, Cloudinary signed direct upload, Pusher Channels. Current scope: completed Ex 0.1-3.1/Sprint 1-3, Ex 3.2 defense preparation, and Homework 1; Homework 2 publication/hosted acceptance is recorded below. EX/HW1 commits and hosted CI acceptance are published evidence below; HW2 hosted verification is recorded in its acceptance section. No HW3/Bonus or unrelated features; HW2 is published with hosted CI; no new hosted application/browser acceptance is implied.
 
 ## Setup và chạy
