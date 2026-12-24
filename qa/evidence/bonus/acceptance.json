@@ -1,0 +1,148 @@
+{
+  "recordedAt": "2026-12-24T12:25:20.217922+00:00",
+  "branch": "bonus/advanced-a1-a4",
+  "implementationCommit": "d57c8bd497b8a585517f7ad57f3772f25eab3f29",
+  "baseline": "a90a7e96ad71dd9361073ecc0d1ce0ac9b39d1ec",
+  "publication": {
+    "bonusPushed": true,
+    "bonusDeployed": false,
+    "hostedBonusCI": {
+      "result": "PASS",
+      "sha": "1198d480b729f04f53600256281c277f6187dfe2",
+      "url": "https://github.com/nguyenntkpvnm21/24521198_NguyenThaiKhanhNguyen_LAB6/actions/runs/51583204333",
+      "event": "pull_request",
+      "tests": 124,
+      "limitation": "That SHA push run failed a concurrent-root stdio test; isolated in4ac3805, final exact-SHA CI is checked separately."
+    },
+    "containerExecution": "PASS actual GitHub Actions Docker; a3-ci-preview.json"
+  },
+  "checks": {
+    "typecheck": "PASS",
+    "lint": "PASS",
+    "build": "PASS",
+    "regression": {
+      "result": "PASS",
+      "web": 37,
+      "api": 37,
+      "mcp": 14,
+      "qa": 27,
+      "bonus": 9,
+      "total": 124
+    },
+    "browserFixtures": {
+      "result": "PASS",
+      "cases": 6,
+      "providers": "explicit doubles; Chromium/IndexedDB/WebCrypto/RAF real",
+      "affectedBonusCasesRerun": 2,
+      "offlineRepetitionsAfterHandoffFix": 10
+    },
+    "mcpStdioScan": {
+      "result": "PASS",
+      "secretFindings": 0,
+      "staticButtonFindings": 0,
+      "complete": true
+    },
+    "sdkMockApproval": {
+      "result": "PASS",
+      "pendingWrites": 0,
+      "rejectWrites": 0,
+      "cancelWrites": 0,
+      "approveWrites": 1,
+      "exactReviewedBytes": true,
+      "maxSteps": 15,
+      "cleanup": true
+    },
+    "hw2TypedMcpAcceptance": "PASS; actual stdio/Chromium, mock orchestration and fixture approval",
+    "actionlint": "PASS; ci.yml and bonus-review.yml",
+    "queueHandoffProof": "a1-queue-handoff.json",
+    "mcpFixtureIsolation": "PASS; real stdio in owned Git fixture; full-project qa:scan unchanged"
+  },
+  "realServices": {
+    "postId": "6b2ccd8097ba6afcc7984b53",
+    "upload": "PASS; actual Firebase, Cloudinary direct PNG, media verification, MongoDB and Pusher",
+    "progressEvents": 1,
+    "cardsPerTab": [
+      1,
+      1
+    ],
+    "eventsPerTab": [
+      1,
+      1
+    ],
+    "eventDrivenFeedGets": 0,
+    "authorAndMediaMatch": true,
+    "reloadAndCDN": true,
+    "idempotency": {
+      "replayStatus": 200,
+      "conflictStatus": 409
+    },
+    "sqlRoles": "PASS; genuine Firebase member403/moderator201 audit and replay200, role revoked in test cleanup",
+    "sqlIntegrity": "PASS; native PostgreSQL17.12 + Prisma, fixture identities; FK/replay/revoke/UPDATE/DELETE/TRUNCATE tested in separate ephemeral cluster",
+    "tracker": "PASS; genuine Mongo transaction/state+outbox/Change Streams/Pusher; two tabs, replay dedup and reload; no per-event GET",
+    "disposableFirebaseAccountDeleted": true
+  },
+  "a3": {
+    "status": "REAL_CLI_ACCEPTED_GITHUB_MODEL_PUBLICATION_NOT_RUN",
+    "realHTTPMcp": "PASS; real SDK TCP/HTTPS, two read-only tools, actual Chromium and cleanup",
+    "localPreview": "PASS; fixture data; actual snapshot/CDP/Lighthouse",
+    "gemini": "PASS actual CLI review on1198d480b729f04f53600256281c277f6187dfe2; gemini-3.6-flash; both successful paired MCP calls; scan complete0 findings, audit0 violations; store:false/no interaction ID",
+    "receipt": "a3-gemini-cli.json",
+    "mcpProtocolVersion": "2025-11-25 for observed Gemini compatibility; strict2026-07-28 separately tested",
+    "publicMcpPreview": "Temporary exact-SHA HTTPS endpoint verified and used by Google, now closed; not production hosting",
+    "humanEnvironmentReview": "Environment configured with owner required reviewer/admin bypass disabled; NOT_EXECUTED",
+    "githubModelWorkflow": "NOT_RUN; user explicitly declined uploading credentials to GitHub",
+    "commentPublication": "NOT_RUN; no automatic or assumed approval, no merge",
+    "missingEnvironmentNames": [],
+    "requiresExplicitInferenceOptIn": "BONUS_ALLOW_GEMINI=1; reset to0 after acceptance",
+    "tokenDisposition": "QA-only token replaced after receipt, owned preview/tunnel stopped; no production credential involved",
+    "userConsent": {
+      "googleTemporaryQaTokenAndRedactedResults": true,
+      "githubSecretExport": false,
+      "productionCredentialsExcluded": true
+    },
+    "hostedCiEvidence": "a3-hosted-ci.json",
+    "actualContainerEvidence": "a3-ci-preview.json"
+  },
+  "a4": {
+    "status": "PASS_SCOPED_LOCAL_CHECKS",
+    "productionHeaders": "PASS regression; actual local Express CSP has zero browser CSP errors",
+    "hsts": "TLS-only directive includes preload, domain registration not performed",
+    "batching": "1000 synthetic tokens, one actual RAF callback; startTransition wrapper, cancel prevents late writes; not live-model performance evidence",
+    "localMetrics": {
+      "LCP": 92,
+      "INP": 24,
+      "CLS": 0
+    },
+    "units": {
+      "LCP": "ms",
+      "INP": "ms",
+      "CLS": "unitless"
+    },
+    "lighthouseAccessibility": 100,
+    "scope": "one interacted isolated local fixture session; not hosted RUM or before/after speedup/full WCAG/EAA certification"
+  },
+  "audit": {
+    "applicationRuntimeCritical": 2,
+    "bonusHighEntries": 4,
+    "mcpRuntimeFindings": 0,
+    "qaRuntimeFindings": 0,
+    "status": "OPEN; no forced major, exact-pin override or advisory suppression",
+    "details": "dependencies.json"
+  },
+  "limits": [
+    "Real Gemini CLI/HTTPS MCP accepted; credential-free GitHub CI accepted separately. Gemini Actions job and human-gated COMMENT were not executed because user declined credential export to GitHub. No Bonus application deployment.",
+    "Local SQL uses development owner; production requires least-privilege role. Audit triggers do not protect against DB-admin DDL.",
+    "Outbox expiry runs on owner access, not while browser is closed; no service-worker offline application cache.",
+    "Content hash is a client retry fingerprint, not a server full-file integrity assertion.",
+    "Provider/network readback failure cause from one earlier attempt is unproven; latest complete genuine run passes.",
+    "Lab5/capstone Git/source/deploy not changed; pre-existing Lab5 report changes preserved."
+  ],
+  "screenshots": [
+    "01-offline-queue-fixture.png",
+    "live/02-optimistic-before-real-post.png",
+    "live/03-confirmed-tab-a-real.png",
+    "live/04-realtime-tab-b-real.png",
+    "live/05-persisted-after-reload-real.png",
+    "06-tracker-streams-real.png"
+  ]
+}

@@ -1,6 +1,38 @@
 # Lab 6 — Task decomposition
 
-Current scope: HW3 closeout with authorized normal origin/main pushes, exact-SHA GitHub Actions, real production-preview Sentry verification and review of the existing Lab 6 Free Render deployment. Preserve EX/HW1/HW2/history/gates; no force-push, paid resources, report, Bonus/S3T Pulse or Lab 5 changes. Earlier no-push/local-only statements are historical. Canonical filename: **TASK_DECOMPOSITION.md**.
+## Bonus A1–A4 — acceptance (2026-12-24)
+
+Published only on **bonus/advanced-a1-a4**, draft [PR1](https://github.com/nguyenntkpvnm21/24521198_NguyenThaiKhanhNguyen_LAB6/pull/1); main and its deployment remain unchanged. Real Gemini CLI acceptance is complete; automated model review/COMMENT on GitHub was not run by the user's choice. No Bonus app deployment is claimed.
+
+| Requirement | Result / evidence | Limit |
+| --- | --- | --- |
+| A1 optimistic/replay/offline | PASS: useOptimistic, UUID/fingerprint replay200/conflict409; consented IndexedDB/UID isolation/reload; [real upload](qa/evidence/bonus/live/live-summary.json), [queue lifecycle correction](qa/evidence/bonus/a1-queue-handoff.json) | Response/event races, rollback and offline provider/auth cases use labelled doubles; no offline app-shell cache |
+| A2 SQL governance | PASS actual PostgreSQL17.12/Prisma7.10.1 FK, relations, append-only triggers, replay and real Firebase member403/moderator201; [SQL](qa/evidence/bonus/a2-postgres.json), [roles](qa/evidence/bonus/live/bonus-protocol.json) | Development DB owner; least-privilege production role not provisioned |
+| A2 native Change Streams | PASS actual Mongo transaction/outbox/db.watch/Pusher; two tabs, replay/reload and0 event-driven GETs; [tracker](qa/evidence/bonus/a2-tracker-live.json) | Demo football data; at-least-once delivery with UI dedup/reconnect resync |
+| A3 MCP/preview/CI | PASS real stdio/HTTP/Chromium/snapshot/CDP, schema/error/source/cleanup guards and actual Actions Docker/PostgreSQL; [CI](qa/evidence/bonus/a3-hosted-ci.json), [container](qa/evidence/bonus/a3-ci-preview.json) | CI data/providers and ToolLoopAgent model are fixtures/mock; separate from genuine services |
+| A3 Gemini review | PASS real CLI inference + HTTPS MCP; [receipt](qa/evidence/bonus/a3-gemini-cli.json) | GitHub Gemini job/human-gated COMMENT NOT_RUN; user declined credential export; no automatic approval/merge |
+| A4 hardening/rendering/a11y | PASS scoped CSP/nosniff/TLS-HSTS/CORS/magic bytes and RAF/startTransition; synthetic1000 tokens/one frame/cancel; Lighthouse100 | Not HSTS registry enrollment, full WCAG/EAA certification, production RUM or a real-model before/after speedup |
+
+Checks: **124 regressions** (37 web +37 API +14 MCP +27 QA +9 Bonus), **6 browser fixtures**, typecheck/lint/build, stdio/SDK approval/actionlint. [Real PR CI51583204333](https://github.com/nguyenntkpvnm21/24521198_NguyenThaiKhanhNguyen_LAB6/actions/runs/51583204333) PASS on1198d48; that SHA's push exposed shared-root test interference. The same compiled stdio server and its oversized negative fixture now run in an owned temporary Git root (4ac3805), preserving every assertion and the separate full-project scan gate. The final correction/docs SHA gets its own CI before handoff; earlier run evidence is not claimed to cover later edits.
+
+Actual service post **6b2ccd8097ba6afcc7984b53**: Firebase → signed direct Cloudinary PNG → verified media → MongoDB → Pusher two tabs/CDN/reload; author/media match, one card/event each tab,0 event-driven feed GETs. Local preview: LCP92ms/INP24ms/CLS0; separate isolated Actions-container fixture measurements are in a3-ci-preview.json. Neither represents production-user percentiles.
+
+Evidence and important existing screenshots: [qa/evidence/bonus/](qa/evidence/bonus/), [acceptance](qa/evidence/bonus/acceptance.json), offline01, live02 optimistic, live04 realtime, tracker06. Root **2 critical** Mongoose/driver entries and Bonus **4 high** Prisma CLI/optional-peer entries remain OPEN; no forced major/override/advisory suppression or audit-clean claim.
+
+
+### A3 real CLI acceptance and publication boundary (2026-12-24)
+
+Actual `npm run bonus:review` CLI review completed on **1198d480b729f04f53600256281c277f6187dfe2**, same-repo draft [PR1](https://github.com/nguyenntkpvnm21/24521198_NguyenThaiKhanhNguyen_LAB6/pull/1). **@google/genai3.12.0 / gemini-3.6-flash** performed real inference and called both read-only tools through temporary public HTTPS MCP. Scanner complete/0 findings; route audit0 violations with captured snapshot and page/browser cleanup. [Sanitized receipt](qa/evidence/bonus/a3-gemini-cli.json). `store:false` returned no interaction ID: null is intentional, not a fabricated receipt. This is separate from the existing mock-model ToolLoopAgent/approval fixtures.
+
+Modern MCP SDK clients retain2026-07-28 and required Mcp-Method. The observed Google client uses explicitly supported2025-11-25, stateless official SDK JSON transport, exact `lab6_qa:tool_name` binding and validated JSON/structured result envelopes. Same Origin/Host/Bearer/source/body/read-only guards and cleanup; no native2026 Gemini claim. The exact clean SHA is checked per HTTP request; changed source fails closed.
+
+**User chose CLI evidence and declined credential export to GitHub.** No Gemini/QA secrets were uploaded to GitHub, no model workflow was dispatched, and no COMMENT/approval/merge was performed. The `bonus-pr-review` environment is configured with the owner as required human reviewer and admin bypass disabled, but its actual review/publication path is **not accepted as executed**. Ordinary hosted CI uses fixtures/mock models and real MCP/browser/PostgreSQL/container execution without provider credentials. This publication limit remains visible; green CI is not Gemini evidence. [Temporary endpoint cleanup](qa/evidence/bonus/a3-review-cleanup.json): owned preview/tunnel stopped, QA-only token replaced, inference opt-in disabled. No production keys were revoked.
+
+For an explicitly opted-in future local review, configure private GEMINI_API_KEY, BONUS_GEMINI_MODEL, BONUS_MCP_PUBLIC_URL, BONUS_MCP_ORIGIN, BONUS_MCP_TOKEN, BONUS_REVIEW_HEAD_SHA, BONUS_PR_NUMBER and BONUS_ALLOW_GEMINI=1; `npm run bonus:review:preview` serves the signed-out fixture on3097/MCP3096 for an operator-provided HTTPS endpoint. Run `npm run bonus:review`. No key enters Vite/browser code. Do not put credentials in GitHub without new permission, automatically publish this advisory, or merge the draft PR. No paid resources/Ollama/model downloads were used.
+
+---
+
+Historical accepted scope: HW3 closeout with authorized normal origin/main pushes, exact-SHA GitHub Actions, real production-preview Sentry verification and review of the existing Lab 6 Free Render deployment. Preserve EX/HW1/HW2/history/gates; no force-push, paid resources, report, Bonus/S3T Pulse or Lab 5 changes. Earlier no-push/local-only statements are historical. Canonical filename: **TASK_DECOMPOSITION.md**.
 
 **Nghiệm thu chức năng Ex 1.1, Ex 1.2 và Sprint 2: PASS bằng browser/dịch vụ thật.** API đã restart qua `npm run api`, mọi biến bắt buộc có mặt; health `ready`, `missing: []`. Không còn blocker cấu hình/upload. Rủi ro dependency Mongoose 8 còn mở, không đánh dấu npm audit sạch.
 
@@ -264,6 +296,21 @@ Boundaries: auth/Cloudinary uploads were unaffected and not repeated; prior real
 | Tracing / Web Vitals receiver | Naturally sampled production trace 3191e75f7ab64aaf8f921d76a15ef77a read back from Sentry, unchanged sampling 0.1. Explicit metric-span attributes confirm **LCP 388 ms, INP 128 ms, CLS 0.0006384965578715007**. Local preview session only, not hosted-user RUM; placeholder/aggregate zeros not counted |
 | Existing hosting | Render Free lab6-24521198 auto-deployed code SHA 8806136 after checksPass; API health 200/ready/missing [], tracker 200/version 3. Correct repo/build/start/PORT/private env/secret-file names reviewed read-only; no paid resource, Lab 5 or hosting-env mutation. [deployment-review.json](qa/evidence/hw3/deployment-review.json) |
 | Accessibility | **Hosted URL Lighthouse 100/100**, [accessibility-hosted.json](qa/evidence/hw3/accessibility-hosted.json); separate from local accessibility.json and browser-session Web Vitals. Automated partial audit, not certification |
-| Still open | Render build environment lacks **VITE_SENTRY_DSN**; user must add it privately from .env.local and choose Save, rebuild, and deploy, then verify a new hosted event. Firebase authorized domain/custom-domain checks and source-map/release/readable-stack work remain explicit; no hosted Sentry acceptance claim |
+| Subsequent hosted closure | DSN/configuration and real hosted receipt are now verified in the HW3-hosted milestone below. Two critical runtime entries remain open; source-map/release/readable-stack additions are outside this checkpoint |
 
 UI: https://lab6-24521198.onrender.com/#man-dan-fc ; same-origin API /api/v2. Source/docs follow-up triggers separate CI; final-SHA verification is returned in the handoff. Existing fixture/mock vs real-service boundaries and earlier one real tracker E2E are preserved; auth/upload not repeated. **Two critical runtime entries remain OPEN**, no audit-clean claim. No new report/feature/Bonus or forced push.
+
+
+### HW3-hosted Sentry final milestone (2026-12-24)
+
+| Check | Actual hosted result |
+| --- | --- |
+| Deployment / health | Existing Free Lab 6 service; same code SHA `37b8861511fcca38b26071e578b77cd47b8e956e`, deploy `dep-dcm0t7uq1p3s73cmco90`. Reconciled only the missing DSN and rebuilt. Health 200/ready/missing [], tracker 200/version 3 |
+| Source | https://lab6-24521198.onrender.com/#man-dan-fc ; actual hosted browser/SDK, no local app server or local receipt substitution |
+| Real receipt | Event **e6c9ff1c5dde4008914e878f524cbb20**, Sentry received **2026-12-23T18:12:24.989875Z** = **2026-12-24 01:12:24 UTC+07:00**. [Exact receipt API](https://sentry.io/api/0/projects/nguyen-thai-khanh-nguyen/lab6-frontend/events/e6c9ff1c5dde4008914e878f524cbb20/), [LAB6-FRONTEND-2](https://nguyen-thai-khanh-nguyen.sentry.io/issues/170450499/) |
+| HW3-hosted label | Remote frame filename contains the unique HW3-hosted trigger marker. Existing safe message/qa_scope remain HW3 as enforced by the unchanged data filter. Exact new event/project/time/marker verified via authenticated CLI, not merely an ID or HTTP 200. Source URL is browser-observed; request URL stays redacted |
+| Hosted tracing / Web Vitals | Remote trace **7cb14e63be2f4f139d4313387e56bc09**; actual explicit metric-span values **LCP 668 ms, INP 32 ms, CLS 0.0005107972462972006**, equal to the hosted browser-session view. Normal 10% sampling preserved; one hosted session, not local values or production percentiles |
+| Cleanup / privacy | Only the temporary owned trigger script was supplied to the isolated test context; app/API/deployed SDK/Pusher/Sentry traffic real. Trigger removed/browser closed; no user/request/extra/breadcrumb/DSN/token content recorded |
+| Evidence / scope | [sentry-hosted-verification.json](qa/evidence/hw3/sentry-hosted-verification.json), screenshots 06-tracker-hosted.png / 07-web-vitals-hosted.png. No source/dependency/workflow changes, source-map pipeline, full test rerun, new feature or report |
+
+**Conclusion: HW3 functional acceptance, including hosted Sentry reception and hosted LCP/INP/CLS, PASS. Two known critical runtime dependency entries remain OPEN.** Previous 98-regression/4-fixture CI on the unchanged deployed code remains applicable; this checkpoint verifies hosted services separately. Historical local-only/missing-DSN records retain their capture-time meaning. Source maps/readable stack source context remain unconfigured and outside the requested scope.

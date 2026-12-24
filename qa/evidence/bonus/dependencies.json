@@ -1,0 +1,208 @@
+{
+  "checkedAt": "2026-12-24T07:57:54.908Z",
+  "scope": "npm audit --omit=dev per package; no audit fix/major upgrade/override/suppression",
+  "projects": [
+    {
+      "folder": ".",
+      "status": "CHECKED",
+      "counts": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 2,
+        "total": 2
+      },
+      "vulnerabilities": [
+        {
+          "name": "mongodb",
+          "severity": "critical",
+          "isDirect": false,
+          "installed": [
+            {
+              "path": "node_modules/mongoose/node_modules/mongodb",
+              "version": "6.20.0"
+            }
+          ],
+          "via": [
+            {
+              "name": "mongodb",
+              "title": "MongoDB Node.js driver SRV validation can redirect database traffic outside the expected domain",
+              "url": "https://github.com/advisories/GHSA-qmhq-mh7j-xr7c",
+              "range": ">=3.3.3 <7.8.0",
+              "severity": "critical"
+            },
+            {
+              "name": "mongodb",
+              "title": "MongoDB Node.js driver timeout can expose other users’ database replies",
+              "url": "https://github.com/advisories/GHSA-77w5-j825-v4qm",
+              "range": ">=6.11.0 <6.22.0",
+              "severity": "high"
+            },
+            {
+              "name": "mongodb",
+              "title": "MongoDB Node.js Driver: OIDC ENVIRONMENT confusion bypasses ALLOWED_HOSTS and leaks human-callback bearer tokens",
+              "url": "https://github.com/advisories/GHSA-c5cf-gf4q-92vj",
+              "range": ">=6.7.0 <7.9.0",
+              "severity": "moderate"
+            }
+          ],
+          "fixAvailable": {
+            "name": "mongoose",
+            "version": "9.13.6",
+            "isSemVerMajor": true
+          }
+        },
+        {
+          "name": "mongoose",
+          "severity": "critical",
+          "isDirect": true,
+          "installed": [
+            {
+              "path": "node_modules/mongoose",
+              "version": "8.24.13"
+            }
+          ],
+          "via": [
+            "mongodb"
+          ],
+          "fixAvailable": {
+            "name": "mongoose",
+            "version": "9.13.6",
+            "isSemVerMajor": true
+          }
+        }
+      ]
+    },
+    {
+      "folder": "mcp",
+      "status": "CHECKED",
+      "counts": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "vulnerabilities": []
+    },
+    {
+      "folder": "qa",
+      "status": "CHECKED",
+      "counts": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "vulnerabilities": []
+    },
+    {
+      "folder": "bonus",
+      "status": "CHECKED",
+      "counts": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 4,
+        "critical": 0,
+        "total": 4
+      },
+      "vulnerabilities": [
+        {
+          "name": "@prisma/config",
+          "severity": "high",
+          "isDirect": false,
+          "installed": [
+            {
+              "path": "node_modules/@prisma/config",
+              "version": "7.10.1"
+            }
+          ],
+          "via": [
+            "effect"
+          ],
+          "fixAvailable": {
+            "name": "prisma",
+            "version": "8.0.1",
+            "isSemVerMajor": true
+          }
+        },
+        {
+          "name": "effect",
+          "severity": "high",
+          "isDirect": false,
+          "installed": [
+            {
+              "path": "node_modules/effect",
+              "version": "3.20.0"
+            }
+          ],
+          "via": [
+            {
+              "name": "effect",
+              "title": "Effect: ReDoS in Schema.TemplateLiteral compiled regex",
+              "url": "https://github.com/advisories/GHSA-7589-6fvf-x4pw",
+              "range": "<=3.22.0",
+              "severity": "high"
+            }
+          ],
+          "fixAvailable": {
+            "name": "prisma",
+            "version": "8.0.1",
+            "isSemVerMajor": true
+          }
+        },
+        {
+          "name": "mysql2",
+          "severity": "high",
+          "isDirect": false,
+          "installed": [
+            {
+              "path": "node_modules/mysql2",
+              "version": "3.24.4"
+            }
+          ],
+          "via": [
+            {
+              "name": "mysql2",
+              "title": "mysql2: SQL injection under the server's NO_BACKSLASH_ESCAPES SQL mode",
+              "url": "https://github.com/advisories/GHSA-f763-mv98-7rv9",
+              "range": "<=3.24.6",
+              "severity": "high"
+            }
+          ],
+          "fixAvailable": {
+            "name": "prisma",
+            "version": "8.0.1",
+            "isSemVerMajor": true
+          }
+        },
+        {
+          "name": "prisma",
+          "severity": "high",
+          "isDirect": true,
+          "installed": [
+            {
+              "path": "node_modules/prisma",
+              "version": "7.10.1"
+            }
+          ],
+          "via": [
+            "@prisma/config",
+            "mysql2"
+          ],
+          "fixAvailable": {
+            "name": "prisma",
+            "version": "8.0.1",
+            "isSemVerMajor": true
+          }
+        }
+      ]
+    }
+  ],
+  "bonusRecheckedAt": "2026-12-24T08:11:51.172Z"
+}

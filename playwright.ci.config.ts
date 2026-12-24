@@ -5,8 +5,8 @@ import base from './playwright.config.ts'
 export default defineConfig({
   ...base,
   forbidOnly: true,
-  testMatch: /(feed|tracker)\.spec\.ts$/,
-  grep: /keyboard dialog, personal actions, native file preview and responsive feed$|HW1 optimistic rollback and retry with explicit auth and API fixtures$|HW3 tracker fixture:/,
+  testMatch: /(feed|tracker|bonus)\.spec\.ts$/,
+  grep: /keyboard dialog, personal actions, native file preview and responsive feed$|HW1 optimistic rollback and retry with explicit auth and API fixtures$|HW3 tracker fixture:|Bonus A[14]:/,
   use: {
     ...base.use,
     baseURL: 'http://127.0.0.1:5177',

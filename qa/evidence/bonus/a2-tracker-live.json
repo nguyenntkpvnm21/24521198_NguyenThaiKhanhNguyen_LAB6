@@ -1,0 +1,25 @@
+{
+  "kind": "actual MongoDB transaction/outbox/Change Streams/Pusher and real Chromium; demo football, no model",
+  "result": "PASS",
+  "version": 2,
+  "matchId": "demo-d580df90-d0c5-440c-9dfa-d96fa274304f",
+  "tabs": 2,
+  "cardsPerTab": [
+    1,
+    1
+  ],
+  "eventWindowGets": [
+    0,
+    0
+  ],
+  "replayDeduplicated": true,
+  "reloadPersists": true,
+  "cliPublishesDirectly": false,
+  "writer": "Mongo transaction: state plus insert-only bounded delta outbox",
+  "publisher": "native Mongo Change Streams -> lab6-bonus-evidence",
+  "eventsPerTabIncludingReplay": [
+    2,
+    2
+  ],
+  "eventCountersReliable": true
+}

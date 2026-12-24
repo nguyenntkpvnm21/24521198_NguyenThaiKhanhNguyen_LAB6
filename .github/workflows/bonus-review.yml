@@ -1,0 +1,121 @@
+name: Bonus A3 advisory PR review
+on:
+  workflow_call:
+    inputs:
+      pr_number:
+        required: true
+        type: number
+      head_sha:
+        required: true
+        type: string
+      trusted_review_sha:
+        required: true
+        type: string
+      publish_review:
+        default: false
+        type: boolean
+    secrets:
+      GEMINI_API_KEY:
+        required: true
+      BONUS_MCP_TOKEN:
+        required: true
+  workflow_run:
+    workflows: ['Lab 6 CI']
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: Same-repository open PR number
+        required: true
+        type: number
+      head_sha:
+        description: Exact 40-character PR SHA deployed by the read-only MCP preview
+        required: true
+        type: string
+      publish_review:
+        description: Publish an advisory COMMENT after human environment approval
+        default: false
+        type: boolean
+permissions:
+  contents: read
+jobs:
+  analyze:
+    if: >-
+      github.repository == 'nguyenntkpvnm21/24521198_NguyenThaiKhanhNguyen_LAB6' &&
+      ((github.event_name == 'workflow_dispatch' &&
+      (github.ref == 'refs/heads/main' ||
+      (github.ref == 'refs/heads/bonus/advanced-a1-a4' && inputs.trusted_review_sha == github.sha))) ||
+      (vars.BONUS_REVIEW_ENABLED == 'true' && github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      github.ref == 'refs/heads/main'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      # Trusted main, or an explicit same-repo manual dispatch of this reviewed Bonus SHA.
+      # Never execute fork/pull_request code in a credential-bearing job.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ inputs.trusted_review_sha || 'main' }}
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24.15.0'
+      - run: npm --prefix bonus ci
+      - run: npm --prefix bonus run build
+      - name: Real Gemini + preconfigured read-only remote MCP
+        working-directory: bonus
+        env:
+          BONUS_ALLOW_GEMINI: '1'
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          BONUS_GEMINI_MODEL: ${{ vars.BONUS_GEMINI_MODEL }}
+          BONUS_MCP_PUBLIC_URL: ${{ vars.BONUS_MCP_PUBLIC_URL }}
+          BONUS_MCP_ORIGIN: ${{ vars.BONUS_MCP_ORIGIN }}
+          BONUS_MCP_TOKEN: ${{ secrets.BONUS_MCP_TOKEN }}
+          BONUS_REVIEW_HEAD_SHA: ${{ inputs.head_sha || github.event.workflow_run.head_sha }}
+          BONUS_PR_NUMBER: ${{ inputs.pr_number || github.event.workflow_run.pull_requests[0].number }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node dist/review-cli.js
+      - name: Advisory artifact; no merge/approval command
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: bonus-a3-advisory
+          path: |
+            bonus/review.md
+            bonus/review-receipt.json
+          if-no-files-found: error
+          retention-days: 3
+  publish:
+    needs: analyze
+    if: inputs.publish_review || github.event_name == 'workflow_run'
+    environment: bonus-pr-review
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      pull-requests: write
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ inputs.trusted_review_sha || 'main' }}
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24.15.0'
+      - run: npm --prefix bonus ci
+      - run: npm --prefix bonus run build
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: bonus-a3-advisory
+          path: bonus
+      - name: Publish COMMENT on unchanged same-repo head only
+        working-directory: bonus
+        env:
+          BONUS_PUBLISH_APPROVED: '1'
+          BONUS_PR_NUMBER: ${{ inputs.pr_number || github.event.workflow_run.pull_requests[0].number }}
+          BONUS_REVIEW_HEAD_SHA: ${{ inputs.head_sha || github.event.workflow_run.head_sha }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node dist/publish-cli.js

@@ -1,0 +1,15 @@
+{
+  "recordedAt": "2026-12-24T12:25:20.217922+00:00",
+  "temporaryReviewPreview": {
+    "webPort": 3097,
+    "mcpPort": 3096,
+    "ownedProcessStopped": true
+  },
+  "temporaryCloudflareTunnelStopped": true,
+  "qaOnlyTokenReplaced": true,
+  "geminiOptInDisabled": true,
+  "githubModelSecretsUploaded": false,
+  "githubCommentPublished": false,
+  "productionCredentialsRotated": false,
+  "otherProjectsChanged": false
+}

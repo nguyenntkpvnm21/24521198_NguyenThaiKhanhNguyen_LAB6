@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { startTransition, useCallback, useEffect, useOptimistic, useState } from 'react'
 import { initialFeed } from '../data/demo'
 import { apiJson, feedResponseSchema, prependUnique } from '../lib/api'
 import type { FeedPost, PendingEvidence, Post } from '../lib/schemas'
@@ -8,6 +8,13 @@ const seedIds = new Set(seeds.map((post) => post._id))
 export function useFeed() {
   const [posts, setPosts] = useState<Post[]>(seeds)
   const [pendingPosts, setPendingPosts] = useState<FeedPost[]>([])
+  const [optimisticDrafts, addOptimistic] = useOptimistic(pendingPosts, (current: FeedPost[], post: FeedPost) => [post, ...current.filter(item => item._id !== post._id)])
+  const publishOptimistically = useCallback((draft: PendingEvidence, operation: () => Promise<{ post: Post; realtimePublished: boolean | null }>) => new Promise<{ post: Post; realtimePublished: boolean | null }>((resolve,reject) => {
+    startTransition(async () => {
+      addOptimistic({ _id: `pending:${draft.clientRequestId ?? draft.intentId}`, mediaIntentId: draft.intentId, clientRequestId: draft.clientRequestId, author: draft.author, caption: draft.caption, imageUrl: draft.imageUrl, createdAt: new Date().toISOString(), verification: 'unverified', isDemo: false, pending: true })
+      try { const result=await operation();setPosts(current=>prependUnique(current,result.post));resolve(result) } catch(error) { reject(error) }
+    })
+  }), [addOptimistic])
   const beginPost = useCallback((draft: PendingEvidence) => {
     const post: FeedPost = { _id: `pending:${draft.intentId}`, mediaIntentId: draft.intentId,
       author: draft.author, caption: draft.caption, imageUrl: draft.imageUrl,
@@ -44,7 +51,8 @@ export function useFeed() {
   }, [generation])
   // A real event may beat the POST response. Hide its matching draft immediately;
   // a later failure removes only the draft, never a server-confirmed post.
+  const confirmedRequests = new Set(posts.map(post => post.clientRequestId).filter(Boolean))
   const confirmedIntents = new Set(posts.map((post) => post.mediaIntentId).filter(Boolean))
-  const visible: FeedPost[] = [...pendingPosts.filter((post) => !confirmedIntents.has(post.mediaIntentId)), ...posts]
-  return { posts: visible, setPosts, addPost, beginPost, settlePost, loading, error, reload }
+  const visible: FeedPost[] = [...optimisticDrafts.filter((post) => !confirmedIntents.has(post.mediaIntentId) && !(post.clientRequestId && confirmedRequests.has(post.clientRequestId))), ...posts]
+  return { posts: visible, setPosts, addPost, beginPost, settlePost, publishOptimistically, loading, error, reload }
 }

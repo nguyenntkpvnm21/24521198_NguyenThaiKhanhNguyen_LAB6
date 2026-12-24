@@ -1,0 +1,113 @@
+{
+  "verifiedAt": "2026-12-23T18:14:22.147Z",
+  "verificationLabel": "HW3-hosted",
+  "sourceUrl": "https://lab6-24521198.onrender.com/#man-dan-fc",
+  "sourceAsset": "/assets/index-Dy5e2ula.js",
+  "sourceUrlEvidence": "Observed from the hosted browser location; remote event request URL stays omitted by the privacy filter",
+  "deployment": {
+    "service": "lab6-24521198",
+    "plan": "free",
+    "deployId": "dep-dcm0t7uq1p3s73cmco90",
+    "codeSha": "37b8861511fcca38b26071e578b77cd47b8e956e",
+    "dsnPresentAndMatchesApprovedProject": true,
+    "initialHostedSdkWasMissing": true,
+    "onlyViteSentryDsnReconciled": true,
+    "otherEnvironmentVariablesPreserved": true
+  },
+  "event": {
+    "id": "e6c9ff1c5dde4008914e878f524cbb20",
+    "sentAt": "2026-12-23T18:12:21.127Z",
+    "receivedAt": "2026-12-23T18:12:24.989875Z",
+    "project": "lab6-frontend",
+    "projectIdMatches": true,
+    "issueId": "170450499",
+    "shortId": "LAB6-FRONTEND-2",
+    "url": "https://nguyen-thai-khanh-nguyen.sentry.io/issues/170450499/",
+    "title": "Error: HW3 Sentry production verification",
+    "message": "HW3 Sentry production verification",
+    "remoteHw3HostedFilenameMarker": "/assets/HW3-hosted-verification-c900e31b-d447-47a6-a85a-3316f9a177c1.js",
+    "remoteMarkerVerified": true,
+    "qaScope": "HW3",
+    "synthetic": "true",
+    "receipt": "PASS: exact event/project/marker independently read via authenticated Sentry CLI",
+    "receiptApiUrl": "https://sentry.io/api/0/projects/nguyen-thai-khanh-nguyen/lab6-frontend/events/e6c9ff1c5dde4008914e878f524cbb20/",
+    "receiptApiHttp": 200
+  },
+  "hostedTraceReadback": [
+    {
+      "traceId": "7cb14e63be2f4f139d4313387e56bc09",
+      "remoteReadback": true,
+      "metricSpans": [
+        {
+          "spanId": "8c6b9776a6bed90a",
+          "metrics": {
+            "LCP": 668
+          }
+        },
+        {
+          "spanId": "b5abbf1aaf5cfb48",
+          "metrics": {
+            "CLS": 0.0005107972462972006
+          }
+        },
+        {
+          "spanId": "90ee8ce0304a5305",
+          "metrics": {
+            "INP": 32
+          }
+        }
+      ]
+    }
+  ],
+  "hostedServerConfirmedVitals": {
+    "LCP": 668,
+    "CLS": 0.0005107972462972006,
+    "INP": 32
+  },
+  "hostedBrowserSessionVitals": {
+    "LCP": 668,
+    "INP": 32,
+    "CLS": 0.0005107972462972006
+  },
+  "units": {
+    "LCP": "ms",
+    "INP": "ms",
+    "CLS": "unitless"
+  },
+  "missingServerMetrics": [],
+  "traceSampling": {
+    "rate": 0.1,
+    "unmodified": true,
+    "actualNavigations": 2
+  },
+  "privacy": {
+    "userSent": false,
+    "requestSent": false,
+    "extraSent": false,
+    "breadcrumbsSent": false,
+    "noDsnOrTokenRecorded": true
+  },
+  "scope": {
+    "realHostedApplication": true,
+    "realSentryBackend": true,
+    "noLocalReceiptSubstituted": true,
+    "onlyOwnedTemporaryTriggerWasLocallySupplied": true,
+    "appAssetsApiSdkAndSentryNotMocked": true,
+    "temporaryTriggerRemovedAndBrowserClosed": true,
+    "applicationSourceChanged": false,
+    "fullTestSuiteRerun": false,
+    "sourceMapPipelineAdded": false,
+    "metricsAreOneHostedBrowserSessionNotProductionPercentiles": true,
+    "sourceMapsRemainUnconfigured": true,
+    "criticalRuntimeEntriesRemainOpen": 2
+  },
+  "health": {
+    "checkedAt": "2026-12-23T18:17:15.569987+00:00",
+    "apiHealthHttp": 200,
+    "status": "ready",
+    "missingNames": [],
+    "apiTrackerHttp": 200,
+    "persistedTrackerVersion": 3
+  },
+  "conclusion": "HW3 functional acceptance including hosted Sentry receipt/tracing/Web Vitals PASS; two known critical runtime dependency entries remain open; source-map pipeline not added"
+}

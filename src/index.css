@@ -171,3 +171,6 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
   .tracker-metrics dd { font-size: 1.3rem; text-align: right; }
   .tracker-results li { gap: 8px; font-size: .72rem; }
 }
+
+.offline-consent { display: flex; gap: 10px; align-items: center; min-height: 44px; margin: 12px 0; font-size: .86rem; }
+.offline-consent input { width: 24px; height: 24px; flex: none; }

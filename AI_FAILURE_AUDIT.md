@@ -97,3 +97,61 @@ HW2 corrections above passed 73 regressions, strict typecheck/lint/build, existi
 ## HW3 production-preview evidence interpretation correction
 
 The first trace-readback helper recursively treated Sentry's aggregate `browser_web_vital` default-zero fields as individual measurements, overwriting a real LCP value. This was caught during review before committing the new evidence. The final readback accepts only explicitly present `span.data` metric keys with their actual span IDs: LCP 388 ms, INP 128 ms and CLS 0.0006384965578715007. No aggregate placeholder zero is presented as a measured metric. Application tracing/sampling was not changed to manufacture data.
+
+
+## Bonus A1–A4 observed corrections (2026-12-24)
+
+| Observed AI-authored error | Correction / evidence |
+| --- | --- |
+| Initially assumed the MCP Node adapter shared server version2.5.0 and logger exposed info/error. Registry/types rejected both assumptions | Verified official published adapter2.1.2 peer compatibility with server/client2.5.0; use supported debug/warn. Strict typecheck/real HTTP SDK regression PASS; no forced peer install |
+| New Vite8 browser auth fixture initially used incompatible CJS/named React exports | Corrected the explicit test double module export shape; retained all existing browser assertions. Six real-Chromium fixture cases PASS |
+| Mongoose Connection.watch was treated as a native cursor exposing tryNext although its runtime wrapper did not | Switch Bonus publisher to native connection.db.watch; regression proves first tryNext event is delivered (not discarded), transient publish retries and cursor cleanup. Genuine upload and tracker stream acceptance PASS |
+| New Bonus live assertions were originally below the reused HW1 evidence early return, so that run did not execute those assertions | Move Bonus assertions before that return. Fresh complete real-service run verifies request-ID unique/replay/conflict and Firebase member403/moderator201 audit path. Earlier upload success alone is not used to claim those checks |
+| Reconnect handler captured the tracker object while listing only its method as hook dependency | Destructure stable reload callback and list it directly; full lint/typecheck/regression PASS |
+| First optional reviewer validation checked only MCP call/result presence, allowing incomplete/error tool payloads to look reviewed | Decode bounded SDK result wrappers and require successful complete scan plus captured snapshot/browser cleanup. Add regression for errors/incomplete/malformed payloads; no real Gemini inference claimed |
+
+An earlier genuine-service readback attempt failed without a proven cause. A fresh full run passed all original checks; this is not attributed to AI, network or provider behavior without evidence. The package advisories are dependency findings, not invented AI incidents. No raw tokens/provider errors were added to this audit.
+
+
+## A3 remote-readiness correction
+
+The initial remote HTTP tool advertised the inherited 5176 URL default even when auditing a differently configured preview. The completed HTTP schema now defaults to that configured allowlisted origin; actual SDK/Chromium regression calls the tool without a URL and gets the intended fixture. Cached startup provenance was also replaced with per-request Git HEAD/clean verification; the existing HTTP regression proves failure/recovery without relaxing Origin/auth/version/cleanup assertions. No model/hosted success is inferred from these tests.
+
+
+## Bonus first hosted-CI correction (2026-12-24)
+
+Actual Actions run51575383010 on d82df8a failed the existing TypeScript gate: upload-live.spec.ts statically resolved ../bonus/dist/governance.js before Bonus build had produced that file. A warm local generated directory hid this dependency. The optional real-service test now loads the same built module through an explicit runtime path with a narrow typed operator contract, like the existing server adapter. No gate/assertion is removed and the runtime module is still required for opted-in live tests. A local cold check physically moved the owned generated directory aside, passed TypeScript with it absent, and restored it. The first cold-check helper used a nonexistent tsc.js filename; corrected to TypeScript's actual bin/tsc before recording PASS. Linux rerun remains required.
+
+
+## Stateless Gemini receipt correction
+
+The initial receipt shape assumed the Interactions SDK id was always present. A real fixed-prompt store:false call completed without an id. Keep store:false and represent a missing server id as null, rather than inventing an ID or enabling storage. Add a scripted SDK-result regression for that real response shape. This smoke call contained no MCP credential or repository/audit data and is not counted as A3 remote-tool acceptance.
+
+
+## Offline UID handoff regression from hosted PR CI
+
+PR run51577941702 failed the original offline browser assertion (expected one saved card, got zero), although the push run's browser cases passed. The hook returned immediately when a flush was busy, losing a new UID/online request while the prior aborted drain still awaited storage. A deterministic React hook double reproduced RED: the current UID never received a drain after the previous one settled. Keep one coalesced flush request, resume it using the latest session after release, and suppress resume after unmount. Both lifecycle tests now GREEN; the full original six browser assertions and ten repetitions of the failing case PASS locally. No timeout/assertion or CI gate was relaxed; hosted rerun still required.
+
+
+## Gemini protocol interoperability and fixture isolation
+
+The initial Gemini binding forced MCP-Protocol-Version2026-07-28 in static remote headers although the actual Google client sent no Mcp-Method. Safe inbound metadata showed the initialize POST rejected400. Keep strict modern header validation; bind this client explicitly to supported2025-11-25 and serve that compatibility leg with the SDK's stateless enableJsonResponse transport. The built-in legacy fallback used SSE regardless of the modern JSON option, so it could not be relied on for a temporary JSON-only HTTPS path. Real local tests now retain modern missing-header400 and verify legacy initialize/list responses are JSON200, with the same Origin/auth/body/source/cleanup guards.
+
+A push runner also returned scanner ok:false in the AST unit while the same-SHA PR passed. That unit scanned the entire mutable project while other tests create/remove fixture files. Isolate its positive source/Leak.ts in an owned temporary Git root, preserving all AST/redaction assertions; production scanner fail-closed and full-project stdio gates are unchanged. The precise transient scan exception was not captured, so no production scanner failure cause is invented.
+
+
+## Actual Gemini response shape correction
+
+A completed real Gemini call returned namespace-qualified names (lab6_qa:scan_env_secrets and lab6_qa:audit_wcag_route) and call_tool_result_json/structured_content wrappers. The original decoder accepted only bare names/camelCase and correctly failed closed, so completed inference was not counted as accepted review. Accept only the exact configured namespace, preserve full-envelope error checks, and add observed-shape and hostile-namespace/error regressions. Use canonical SDK timeout_ms/retries:none options. No raw model thoughts, output or secrets are retained.
+
+
+## PR scope pagination correction
+
+The real Bonus PR contained104 files; the original single-page100-file bound correctly blocked review but could not review the intended branch. Add bounded pagination (maximum3 pages/300 paths), verify the exact metadata count and uniqueness, ignore untrusted pagination destinations, and reject oversized/incomplete/foreign-head input. No files are silently omitted or review guards removed. Two regressions cover full pagination and rejection cases.
+
+
+## Legacy stdio fixture isolation from concurrent root scans
+
+Push run51583196283 failed the unchanged protocol assertion isError:false while its positive phase scanned the shared project. The protocol test also injected an oversized negative fixture into that shared root, and other tests create/remove source fixtures concurrently. Move this protocol subprocess and all its negative files into an owned temporary Git root using the same compiled server/SDK, preserve every schema/guard/error/recovery assertion, and validate cleanup paths. Full-project qa:scan remains a separate unchanged CI gate. The failed response did not preserve the exact scanner exception, so no more specific transient cause is asserted.
+
+The first protocol-isolation cleanup placed an explicit guard throw inside finally; ESLint no-unsafe-finally rejected it. Move canonical-path validation/removal into the shared cleanup function and keep await cleanup in finally; no lint suppression or weaker path guard.

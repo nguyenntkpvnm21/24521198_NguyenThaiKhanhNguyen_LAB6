@@ -1,0 +1,7 @@
+{
+  "check": "web/Node TypeScript with bonus/dist physically absent",
+  "result": "PASS",
+  "generatedArtifactsAbsent": true,
+  "exitCode": 0,
+  "diagnostics": []
+}

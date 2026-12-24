@@ -1,0 +1,43 @@
+generator client {
+  provider = "prisma-client-js"
+  engineType = "client"
+}
+datasource db {
+  provider = "postgresql"
+}
+model User {
+  id String @id @default(uuid()) @db.Uuid
+  firebaseUid String @unique @map("firebase_uid") @db.VarChar(128)
+  displayName String @map("display_name") @db.VarChar(80)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  roles UserRole[]
+  audit ModerationAudit[]
+  @@map("users")
+}
+model Role {
+  id String @id @db.VarChar(32)
+  name String @unique @db.VarChar(32)
+  users UserRole[]
+  @@map("roles")
+}
+model UserRole {
+  userId String @map("user_id") @db.Uuid
+  roleId String @map("role_id") @db.VarChar(32)
+  user User @relation(fields:[userId],references:[id],onDelete:Restrict)
+  role Role @relation(fields:[roleId],references:[id],onDelete:Restrict)
+  @@id([userId,roleId])
+  @@index([roleId])
+  @@map("user_roles")
+}
+model ModerationAudit {
+  id String @id @default(uuid()) @db.Uuid
+  actorId String @map("actor_id") @db.Uuid
+  actor User @relation(fields:[actorId],references:[id],onDelete:Restrict)
+  requestId String @map("request_id") @db.Uuid
+  targetId String @map("target_id") @db.VarChar(120)
+  action String @db.VarChar(32)
+  actionTimestamp DateTime @default(now()) @map("action_timestamp") @db.Timestamptz(6)
+  @@unique([actorId,requestId])
+  @@index([targetId,actionTimestamp])
+  @@map("moderation_audit")
+}

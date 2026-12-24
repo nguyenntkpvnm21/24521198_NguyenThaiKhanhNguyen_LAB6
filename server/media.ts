@@ -31,7 +31,7 @@ const assetSchema = z.object({
   public_id: z.string(), resource_type: z.literal('image'), type: z.literal('upload'),
   bytes: z.number().int().positive().max(MAX_BYTES), format: z.enum(['jpg', 'jpeg', 'png', 'webp']), version: z.number().int().positive(),
 })
-export function createCloudinaryProvider(config: { cloudName: string; apiKey: string; apiSecret: string }): MediaProvider {
+export function createCloudinaryProvider(config: { cloudName: string; apiKey: string; apiSecret: string }, bonus = false): MediaProvider {
   cloudinary.config({ cloud_name: config.cloudName, api_key: config.apiKey, api_secret: config.apiSecret, secure: true })
   return {
     sign(intent) {
@@ -43,7 +43,7 @@ export function createCloudinaryProvider(config: { cloudName: string; apiKey: st
       }
     },
     async verify(intent: Intent) {
-      if (!/^lab6\/[a-f0-9]{24}\/[a-f0-9-]{36}$/.test(intent.publicId)) throw new HttpError(400, 'Media nằm ngoài phạm vi Lab 6.', 'MEDIA_INVALID')
+      if (!(bonus ? /^lab6\/bonus\/[a-f0-9]{24}\/[a-f0-9-]{36}$/ : /^lab6\/[a-f0-9]{24}\/[a-f0-9-]{36}$/).test(intent.publicId)) throw new HttpError(400, 'Media nằm ngoài phạm vi Lab 6.', 'MEDIA_INVALID')
       let raw: unknown
       try { raw = await cloudinary.api.resource(intent.publicId, { resource_type: 'image', type: 'upload' }) }
       catch { throw new HttpError(400, 'Ảnh chưa tồn tại hoặc không xác minh được trên Cloudinary.', 'MEDIA_INVALID') }

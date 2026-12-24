@@ -44,8 +44,8 @@ export function useAuth() {
     }
   }, [])
   const logout = useCallback(async () => { if (auth) await signOut(auth) }, [])
-  const getToken = useCallback(async () => {
-    if (!auth?.currentUser) throw new Error('Not signed in')
+  const getToken = useCallback(async (expectedUid?: string) => {
+    if (!auth?.currentUser || (expectedUid && auth.currentUser.uid !== expectedUid)) throw new Error('Not signed in as expected user')
     return auth.currentUser.getIdToken(true)
   }, [])
   return { user, initializing, error, available: Boolean(auth), login, register, logout, getToken }
