@@ -55,7 +55,14 @@ export function requireSuccessfulToolResult(raw: unknown, name: string) {
     if (!value || typeof value !== 'object')
       throw Error('REMOTE_TOOL_RESULT_INVALID')
     const object = value as Record<string, unknown>
-    if (object.isError === true) throw Error('REMOTE_TOOL_FAILED')
+    if (object.isError === true || object.is_error === true)
+      throw Error('REMOTE_TOOL_FAILED')
+    // Actual Interactions responses preserve the MCP envelope as JSON and
+    // also expose snake_case structured content. Never skip envelope errors.
+    if ('call_tool_result_json' in object)
+      return decode(object.call_tool_result_json, depth + 1)
+    if ('structured_content' in object)
+      return decode(object.structured_content, depth + 1)
     if ('structuredContent' in object)
       return decode(object.structuredContent, depth + 1)
     if ('content' in object) return decode(object.content, depth + 1)
@@ -169,23 +176,36 @@ export async function reviewWithGemini(options: {
         },
       ],
     },
-    { signal: options.signal, timeout: 60000, maxRetries: 0 },
+    {
+      signal: options.signal,
+      timeout_ms: 60000,
+      retries: { strategy: 'none' },
+    },
   )
   if (interaction.status !== 'completed') throw Error('INFERENCE_NOT_COMPLETED')
   const steps = interaction.steps ?? []
   const calls = steps.filter((step) => step.type === 'mcp_server_tool_call')
   const results = steps.filter((step) => step.type === 'mcp_server_tool_result')
   const toolEvidence = []
+  // Google qualifies real remote names with the configured MCP server.
+  // Accept exactly that namespace, never arbitrary suffixes or other servers.
+  const matchesName = (actual: string | undefined, expected: string) =>
+    actual === expected || actual === `lab6_qa:${expected}`
   for (const name of ['scan_env_secrets', 'audit_wcag_route']) {
     const call = calls.find(
-      (step) => step.name === name && step.server_name === 'lab6_qa',
+      (step) =>
+        matchesName(step.name, name) &&
+        step.server_name === 'lab6_qa' &&
+        typeof step.id === 'string' &&
+        step.id.length > 0 &&
+        step.id.length <= 200,
     )
     const result =
       call &&
       results.find(
         (step) =>
           step.call_id === call.id &&
-          (step.name === undefined || step.name === name) &&
+          (step.name === undefined || matchesName(step.name, name)) &&
           (step.server_name === undefined || step.server_name === 'lab6_qa'),
       )
     if (!result) throw Error('REMOTE_TOOL_EVIDENCE_REQUIRED')

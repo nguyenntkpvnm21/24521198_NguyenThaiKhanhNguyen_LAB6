@@ -104,7 +104,11 @@ it('SDK request construction is checked with doubles; requires both real-tool-sh
         }),
       ],
     }),
-    expect.objectContaining({ timeout: 60000, maxRetries: 0 }),
+    expect.objectContaining({
+      signal: t.options.signal,
+      timeout_ms: 60000,
+      retries: { strategy: 'none' },
+    }),
   )
   const completed = await t.create.mock.results[0].value
   t.create.mockResolvedValue({
@@ -123,6 +127,38 @@ it('SDK request construction is checked with doubles; requires both real-tool-sh
     interactionId: null,
     storage: 'store:false; no retrievable interaction ID is promised',
   })
+  t.create.mockResolvedValue({
+    ...completed,
+    steps: steps.map((step) => ({
+      ...step,
+      name: `lab6_qa:${step.name}`,
+      ...(step.type === 'mcp_server_tool_result'
+        ? {
+            result: {
+              call_tool_result_json: JSON.stringify({
+                structuredContent: step.result,
+                isError: false,
+              }),
+              structured_content: step.result,
+            },
+          }
+        : {}),
+    })),
+  })
+  await expect(reviewWithGemini(t.options)).resolves.toMatchObject({
+    toolEvidence: result.toolEvidence,
+  })
+  for (const invalidName of ['another:scan_env_secrets', 'evil:lab6_qa:scan_env_secrets']) {
+    t.create.mockResolvedValue({
+      ...completed,
+      steps: steps.map((step) =>
+        step.name === 'scan_env_secrets' ? { ...step, name: invalidName } : step,
+      ),
+    })
+    await expect(reviewWithGemini(t.options)).rejects.toThrow(
+      'REMOTE_TOOL_EVIDENCE_REQUIRED',
+    )
+  }
   t.create.mockResolvedValue({
     ...completed,
     steps: steps.map((step) =>
@@ -167,6 +203,9 @@ it('rejects tool errors/incomplete reports and accepts SDK text-wrapped structur
   ).not.toThrow()
   for (const value of [
     { isError: true, structuredContent: valid },
+    { is_error: true, structured_content: valid },
+    { call_tool_result_json: JSON.stringify({ isError: true }), structured_content: valid },
+    { call_tool_result_json: 'not-json', structured_content: valid },
     { ...valid, complete: false },
     {},
     'not-json',
