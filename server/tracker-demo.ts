@@ -7,15 +7,15 @@ import { createTrackerStore } from './tracker-repository.js'
 import { demoTracker, TRACKER_EVENT, trackerSchema, type Tracker } from './tracker-contracts.js'
 
 // Server/operator CLI only. No HTTP mutation route or client-side provider secrets.
-export async function runDemo(args: string[]) {
+export async function runDemo(args: string[], bonus = false) {
   const command = z.enum(['seed', 'update', 'replay']).parse(args[0])
-  const required = ['MONGODB_URI', 'PUSHER_APP_ID', 'PUSHER_KEY', 'PUSHER_SECRET', 'PUSHER_CLUSTER']
+  const required = bonus ? ['MONGODB_URI'] : ['MONGODB_URI', 'PUSHER_APP_ID', 'PUSHER_KEY', 'PUSHER_SECRET', 'PUSHER_CLUSTER']
   if (required.some(name => !process.env[name])) throw new Error('Demo configuration missing')
   if (process.env.DNS_SERVERS) setServers(process.env.DNS_SERVERS.split(',').map(s => s.trim()))
   const connection = mongoose.createConnection(process.env.MONGODB_URI!, { dbName: 'lab6', serverSelectionTimeoutMS: 8000, bufferCommands: false })
   try {
     await connection.asPromise()
-    const store = createTrackerStore(connection)
+    const store = createTrackerStore(connection, bonus)
     let state: Tracker
     if (command === 'seed') state = await store.seed(demoTracker())
     else {
@@ -33,6 +33,7 @@ export async function runDemo(args: string[]) {
         if (!await store.replace(current.version, state)) throw new Error('Concurrent demo update; retry explicitly')
       }
     }
+    if (bonus) { if (command === 'replay') await store.replay!(); return { command, clubId:state.clubId, version:state.version, matchCount:state.matches.length, latestMatchId:state.matches.at(-1)?.id, persisted:true, realtimePublished:null, publication:'transactional Mongo outbox -> Change Streams only' } }
     const pusher = new Pusher({ appId: process.env.PUSHER_APP_ID!, key: process.env.PUSHER_KEY!, secret: process.env.PUSHER_SECRET!, cluster: process.env.PUSHER_CLUSTER!, useTLS: true, timeout: 8000 })
     // Always publish AFTER persistence. Replay republishes existing version only.
     await pusher.trigger('lab6-evidence', TRACKER_EVENT, { ...state, matches: command === 'seed' ? state.matches.slice(-10) : state.matches.slice(-1) })

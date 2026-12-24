@@ -1,0 +1,87 @@
+import { afterEach, expect, it } from 'vitest'
+import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client'
+import { createServer } from 'node:http'
+import { randomBytes } from 'node:crypto'
+import { mkdtemp, writeFile, realpath, rm } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { resolve, relative } from 'node:path'
+import { execFileSync } from 'node:child_process'
+import { listenReadonly, httpPort } from '../src/http.js'
+import { routeOutputSchema } from '../src/route-audit.js'
+async function safeCleanup(base: string, root: string) {
+  const target = await realpath(root)
+  if (!/^lab6-http-fixture-[a-zA-Z0-9]+$/.test(relative(base, target)))
+    throw Error('UNSAFE_CLEANUP')
+  await rm(target, { recursive: true })
+}
+afterEach(() => {
+  delete process.env.LAB6_AUDIT_ORIGIN
+})
+it('serves real stateless HTTP MCP with Origin/auth/version guards, read-only tools and browser cleanup', async () => {
+  const base = await realpath(tmpdir()),
+    root = await mkdtemp(resolve(base, 'lab6-http-fixture-'))
+  const preview = createServer((_req, res) => {
+    res.setHeader('content-type', 'text/html')
+    res.end('<main><h1>Fixture</h1><button></button><input><h3>Skipped</h3></main>')
+  })
+  await new Promise<void>((resolve) => preview.listen(0, '127.0.0.1', resolve))
+  const address = preview.address()
+  if (!address || typeof address === 'string') throw Error('FIXTURE_PORT')
+  const origin = 'http://127.0.0.1:' + address.port
+  process.env.LAB6_AUDIT_ORIGIN = origin
+  const token = randomBytes(24).toString('hex')
+  const service = await listenReadonly({ root, origin, token, hostnames: ['127.0.0.1'] }, 0)
+  const url = new URL('http://127.0.0.1:' + httpPort(service.server) + '/mcp'),
+    headers = {
+      Origin: origin,
+      Authorization: 'Bearer ' + token,
+      'MCP-Protocol-Version': '2026-07-28',
+    }
+  const client = new Client(
+      { name: 'bonus-http-fixture', version: '1' },
+      { versionNegotiation: { mode: { pin: '2026-07-28' } } },
+    ),
+    transport = new StreamableHTTPClientTransport(url, { requestInit: { headers } })
+  try {
+    execFileSync('git', ['init', '--quiet'], { cwd: root })
+    await writeFile(resolve(root, 'fixture.ts'), 'export const safe = true')
+    for (const [changed, status] of [
+      [{ Origin: '' }, 403],
+      [{ Authorization: '' }, 401],
+      [{ 'MCP-Protocol-Version': 'invalid' }, 400],
+    ] as const) {
+      const response = await fetch(url, {
+        method: 'POST',
+        headers: { ...headers, ...changed },
+        body: '{}',
+      })
+      expect(response.status).toBe(status)
+    }
+    expect((await fetch(url, { headers })).status).toBe(405)
+    await client.connect(transport, { timeout: 15000 })
+    const listed = await client.listTools()
+    expect(listed.tools.map((t) => t.name).sort()).toEqual(['audit_wcag_route', 'scan_env_secrets'])
+    expect(listed.tools.every((t) => t.annotations?.readOnlyHint)).toBe(true)
+    const scan = await client.callTool(
+      { name: 'scan_env_secrets', arguments: { maxFindings: 50 } },
+      { timeout: 15000 },
+    )
+    expect(scan.isError).not.toBe(true)
+    expect(scan.structuredContent).toMatchObject({ ok: true })
+    const audited = await client.callTool(
+      { name: 'audit_wcag_route', arguments: { url: origin + '/', timeoutMs: 20000 } },
+      { timeout: 25000 },
+    )
+    const data = routeOutputSchema.parse(audited.structuredContent)
+    expect(data.ok).toBe(true)
+    expect(data.violationCount).toBe(3)
+    expect(data.cleanup).toEqual({ pageClosed: true, browserClosed: true })
+  } finally {
+    await client.close()
+    await transport.close()
+    await service.close()
+    await new Promise<void>((resolve) => preview.close(() => resolve()))
+    await safeCleanup(base, root)
+  }
+  expect(service.server.listening).toBe(false)
+}, 45000)

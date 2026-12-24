@@ -16,6 +16,18 @@ jobs:
   checks:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: bonus_fixture
+          POSTGRES_DB: lab6_bonus
+          # Ephemeral credential-free CI only; never production configuration.
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports: ['127.0.0.1:5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U bonus_fixture -d lab6_bonus"
+          --health-interval 5s --health-timeout 5s --health-retries 10
     env:
       CI: 'true'
       LAB6_LIVE_SERVICES: '0'
@@ -34,11 +46,14 @@ jobs:
             package-lock.json
             mcp/package-lock.json
             qa/package-lock.json
+            bonus/package-lock.json
             tooling/eslint/package-lock.json
       - name: Install application dependencies
         run: npm ci
       - name: Install MCP dependencies
         run: npm --prefix mcp ci
+      - name: Install isolated Bonus SDKs
+        run: npm --prefix bonus ci
       - name: Install QA dependencies
         run: npm --prefix qa ci
       - name: Install isolated ESLint toolchain
@@ -47,17 +62,44 @@ jobs:
         run: npm run typecheck
       - name: ESLint and existing Oxlint checks
         run: npm run lint
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
       - name: Vitest regressions (provider and model doubles are labelled)
         run: npm test
       - name: Build
         run: npm run build
+      - name: PostgreSQL Bonus RBAC and immutable ledger (ephemeral real SQL)
+        run: npm run bonus:postgres:ci
       - name: Real MCP stdio scans
         run: npm run qa:scan
       - name: SDK approval fixture with mock model and real MCP stdio
         run: npm run qa:acceptance
-      - name: Install Playwright Chromium
-        run: npx playwright install --with-deps chromium
       - name: HW2 typed MCP and Chromium with mock approval fixtures
         run: npm run hw2:acceptance -- --ci
       - name: Playwright UI and HW3 tracker regression (API/WebSocket fixtures, no live services)
         run: npm run test:browser:ci
+      - name: Checkout exact preview head without credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          path: qa/.runtime/bonus-preview-source
+          persist-credentials: false
+      - name: Build isolated credential-free PR preview container
+        env:
+          PREVIEW_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          test "$(git -C qa/.runtime/bonus-preview-source rev-parse HEAD)" = "$PREVIEW_SHA"
+          docker build -f qa/.runtime/bonus-preview-source/bonus/preview.Dockerfile -t lab6-bonus-preview qa/.runtime/bonus-preview-source
+      - name: Browser, MCP HTTP and DevTools trace in ephemeral preview
+        env:
+          BONUS_REVIEW_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/lab6-bonus-preview"
+          docker run --rm -e BONUS_REVIEW_HEAD_SHA -e BONUS_PREVIEW_EVIDENCE=/evidence/preview.json -v "$RUNNER_TEMP/lab6-bonus-preview:/evidence" lab6-bonus-preview
+      - name: Preview evidence (no raw trace or service credentials)
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: bonus-preview-${{ github.sha }}
+          path: ${{ runner.temp }}/lab6-bonus-preview/preview.json
+          if-no-files-found: error
+          retention-days: 3

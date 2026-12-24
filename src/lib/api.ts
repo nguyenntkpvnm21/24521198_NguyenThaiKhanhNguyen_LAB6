@@ -8,17 +8,18 @@ const signResponse = z.object({
 })
 export class ApiError extends Error {
   code: string
-  constructor(message: string, code = 'REQUEST_FAILED') { super(message); this.code = code }
+  status: number
+  constructor(message: string, code = 'REQUEST_FAILED', status = 0) { super(message); this.code = code; this.status = status }
 }
 export async function apiJson(path: string, options: RequestInit = {}): Promise<unknown> {
   let response: Response
-  try { response = await fetch(path, options) }
-  catch (error) { if (error instanceof DOMException && error.name === 'AbortError') throw error; throw new ApiError('Không kết nối được API. Dữ liệu nhập vẫn được giữ để thử lại.') }
+  try { response = await fetch(path, { ...options, signal: AbortSignal.any([...(options.signal ? [options.signal] : []), AbortSignal.timeout(15_000)]) }) }
+  catch (error) { if (error instanceof DOMException && error.name === 'AbortError') throw error; throw new ApiError('Không kết nối được API. Dữ liệu nhập vẫn được giữ để thử lại.', 'NETWORK_ERROR') }
   let body: unknown
   try { body = await response.json() } catch { throw new ApiError('API trả về dữ liệu không hợp lệ.') }
   if (!response.ok) {
     const parsed = z.object({ error: z.string(), code: z.string() }).safeParse(body)
-    throw new ApiError(parsed.success ? parsed.data.error : 'API không hoàn tất được yêu cầu.', parsed.success ? parsed.data.code : 'REQUEST_FAILED')
+    throw new ApiError(parsed.success ? parsed.data.error : 'API không hoàn tất được yêu cầu.', parsed.success ? parsed.data.code : 'REQUEST_FAILED', response.status)
   }
   return body
 }
@@ -26,13 +27,13 @@ export function uploadBinary(url: string, fields: Record<string, string>, file: 
   return new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest()
     const cleanup = () => { signal.removeEventListener('abort', abort); xhr.upload.onprogress = null; xhr.onload = null; xhr.onerror = null; xhr.onabort = null; xhr.ontimeout = null }
-    const fail = (message: string) => { cleanup(); reject(new ApiError(message)) }
+    const fail = (message: string, code = 'UPLOAD_REJECTED') => { cleanup(); reject(new ApiError(message, code)) }
     const abort = () => xhr.abort()
     xhr.open('POST', url)
     xhr.timeout = 120_000
     xhr.upload.onprogress = (event) => onProgress(event.lengthComputable && event.total ? Math.min(100, Math.floor(event.loaded / event.total * 100)) : null)
-    xhr.onerror = () => fail('Mất mạng khi upload ảnh. Chưa tạo bài viết.')
-    xhr.ontimeout = () => fail('Upload ảnh quá thời gian chờ. Chưa tạo bài viết.')
+    xhr.onerror = () => fail('Mất mạng khi upload ảnh. Chưa tạo bài viết.', 'NETWORK_ERROR')
+    xhr.ontimeout = () => fail('Upload ảnh quá thời gian chờ. Chưa tạo bài viết.', 'NETWORK_ERROR')
     xhr.onabort = () => { cleanup(); reject(new DOMException('Upload aborted', 'AbortError')) }
     xhr.onload = () => {
       if (xhr.status < 200 || xhr.status >= 300) { fail('Provider từ chối upload ảnh. Chưa tạo bài viết.'); return }
@@ -60,9 +61,9 @@ export async function signAndUpload(file: File, token: string, onProgress: (perc
   await uploadBinary(signed.uploadUrl, signed.fields, file, onProgress, signal)
   return signed.intentId
 }
-export async function createEvidence(caption: string, intentId: string, token: string, signal: AbortSignal): Promise<{ post: Post; realtimePublished: boolean | null }> {
+export async function createEvidence(caption: string, intentId: string, token: string, signal: AbortSignal, request?: { clientRequestId: string; clientContentHash: string }): Promise<{ post: Post; realtimePublished: boolean | null }> {
   return z.object({ post: postSchema, realtimePublished: z.boolean().nullable() }).parse(await apiJson('/api/v2/posts', {
-    method: 'POST', headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ caption, intentId }), signal,
+    method: 'POST', headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ caption, intentId, ...request }), signal,
   }))
 }
 export const feedResponseSchema = z.object({ posts: z.array(postSchema).max(50) })

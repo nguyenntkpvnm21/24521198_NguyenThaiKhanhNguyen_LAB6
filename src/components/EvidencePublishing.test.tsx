@@ -14,7 +14,7 @@ const post: Post = { _id: 'saved-hw1', mediaIntentId: intentId, author: 'Fixture
 function deferred<T>() { let resolve!: (value: T) => void; let reject!: (error: Error) => void; const promise = new Promise<T>((yes, no) => { resolve = yes; reject = no }); return { promise, resolve, reject } }
 function Harness() {
   const feed = useFeed()
-  return <><EvidenceUploadForm authenticated author="Fixture author" getToken={async () => 'fixture-token'} onPending={feed.beginPost} onCreated={feed.addPost} onSettled={feed.settlePost} />
+  return <><EvidenceUploadForm authenticated author="Fixture author" getToken={async () => 'fixture-token'} onPublish={feed.publishOptimistically} onPending={feed.beginPost} onCreated={feed.addPost} onSettled={feed.settlePost} />
     <PostStream posts={feed.posts} status="live" error={feed.error} loading={feed.loading} />
     <button onClick={() => feed.setPosts((current) => prependUnique(current, post))}>Fixture Pusher delta</button></>
 }

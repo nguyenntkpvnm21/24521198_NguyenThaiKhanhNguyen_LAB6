@@ -3,6 +3,8 @@ import { reconcileTracker, trackerDeltaSchema, trackerSchema, type Tracker, type
 export function useTracker() {
   const [tracker, setTracker] = useState<Tracker | null>(null)
   const [status, setStatus] = useState('Đang tải demo tracker…')
+  const [generation,setGeneration] = useState(0)
+  const reload = useCallback(() => setGeneration(value => value+1), [])
   const pending = useRef<TrackerDelta[] | null>([])
   const receiveDelta = useCallback((input: unknown) => {
     const parsed = trackerDeltaSchema.safeParse(input)
@@ -35,6 +37,6 @@ export function useTracker() {
       }
     })()
     return () => { active = false; controller.abort(); clearTimeout(deadline) }
-  }, [])
-  return { tracker, status, receiveDelta }
+  }, [generation])
+  return { tracker, status, receiveDelta, reload }
 }

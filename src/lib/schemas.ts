@@ -20,6 +20,7 @@ export const postSchema = z.object({
   author: z.string().trim().min(1).max(80),
   authorUid: z.string().optional(),
   mediaIntentId: z.uuid().optional(),
+  clientRequestId: z.uuid().optional(),
   username: z.string().max(80).optional(),
   mediaUrl: imageUrl.optional(),
   updatedAt: z.iso.datetime({ offset: true }).optional(),
@@ -34,7 +35,7 @@ export type Post = z.infer<typeof postSchema>
 export interface StoryProps { id: string; title: string; date: string; summary: string }
 // Client-only state; never accepted from API/Pusher payloads by postSchema.
 export type FeedPost = Post & { pending?: true }
-export interface PendingEvidence { intentId: string; caption: string; imageUrl: string; author: string }
+export interface PendingEvidence { clientRequestId?: string; intentId: string; caption: string; imageUrl: string; author: string }
 export interface PostProps { post: FeedPost }
 
 export const MAX_IMAGE_BYTES = 5 * 1024 * 1024

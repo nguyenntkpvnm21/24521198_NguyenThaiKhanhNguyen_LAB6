@@ -5,7 +5,7 @@ import { pusherSettings } from '../lib/config'
 import { postSchema, type Post } from '../lib/schemas'
 
 export type RealtimeStatus = 'unconfigured' | 'connecting' | 'live' | 'error'
-export function usePusherDelta(setPosts: Dispatch<SetStateAction<Post[]>>, onTracker?: (payload: unknown) => void) {
+export function usePusherDelta(setPosts: Dispatch<SetStateAction<Post[]>>, onTracker?: (payload: unknown) => void, onFeedResync?: () => void) {
   const [status, setStatus] = useState<RealtimeStatus>(pusherSettings ? 'connecting' : 'unconfigured')
   useEffect(() => {
     if (!pusherSettings) return
@@ -20,6 +20,7 @@ export function usePusherDelta(setPosts: Dispatch<SetStateAction<Post[]>>, onTra
       setPosts((current) => current.some((post) => post._id === parsed.data._id) ? current : [parsed.data, ...current])
     }
     const receiveTracker = (payload: unknown) => { if (active) onTracker?.(payload) }
+    const resync = (payload: unknown) => { if (active && payload && typeof payload === 'object' && 'reason' in payload && payload.reason === 'publisher-reconnected') onFeedResync?.() }
     const ready = () => { if (active) setStatus('live') }
     const failed = () => { if (active) setStatus('error') }
     const stateChanged = ({ current }: { current: string }) => {
@@ -34,6 +35,7 @@ export function usePusherDelta(setPosts: Dispatch<SetStateAction<Post[]>>, onTra
         client = new Pusher(key, { cluster, forceTLS: true })
         channel = client.subscribe(channelName)
         channel.bind(event, receive)
+        if (onFeedResync) channel.bind('feed-resync', resync)
         if (onTracker) channel.bind(TRACKER_EVENT, receiveTracker)
         channel.bind('pusher:subscription_succeeded', ready)
         channel.bind('pusher:subscription_error', failed)
@@ -44,6 +46,7 @@ export function usePusherDelta(setPosts: Dispatch<SetStateAction<Post[]>>, onTra
     return () => {
       active = false
       channel?.unbind(event, receive)
+      if (onFeedResync) channel?.unbind('feed-resync', resync)
       if (onTracker) channel?.unbind(TRACKER_EVENT, receiveTracker)
       channel?.unbind('pusher:subscription_succeeded', ready)
       channel?.unbind('pusher:subscription_error', failed)
@@ -52,6 +55,6 @@ export function usePusherDelta(setPosts: Dispatch<SetStateAction<Post[]>>, onTra
       client?.unsubscribe(channelName)
       client?.disconnect()
     }
-  }, [setPosts, onTracker])
+  }, [setPosts, onTracker, onFeedResync])
   return status
 }

@@ -1,11 +1,14 @@
+import { createBonusTrackerStore } from './bonus-tracker-store.js'
 import mongoose, { type Connection } from 'mongoose'
 import { TRACKER_ID, trackerSchema, type Tracker } from './tracker-contracts.js'
 export interface TrackerStore {
+  replay?(): Promise<void>
   read(): Promise<Tracker | null>
   seed(state: Tracker): Promise<Tracker>
   replace(expectedVersion: number, state: Tracker): Promise<boolean>
 }
-export function createTrackerStore(connection: Connection): TrackerStore {
+export function createTrackerStore(connection: Connection, bonus = false): TrackerStore {
+  if (bonus) return createBonusTrackerStore(connection)
   const schema = new mongoose.Schema({ _id: String, version: { type: Number, required: true }, state: { type: mongoose.Schema.Types.Mixed, required: true } },
     { collection: 'lab6_tracker', timestamps: true, bufferCommands: false })
   const Model = connection.model('DemoTracker', schema)
