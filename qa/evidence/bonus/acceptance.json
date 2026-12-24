@@ -87,7 +87,26 @@
       "BONUS_REVIEW_HEAD_SHA",
       "BONUS_PR_NUMBER"
     ],
-    "requiresExplicitInferenceOptIn": "BONUS_ALLOW_GEMINI"
+    "requiresExplicitInferenceOptIn": "BONUS_ALLOW_GEMINI",
+    "followup": {
+      "implementationCommit": "0232ad6231416f018763a2506aa4a5bed7b9d4ee",
+      "sourceBoundPreview": "a3-source-bound-preview.json",
+      "checks": {
+        "regression": 120,
+        "typecheck": "PASS",
+        "lint": "PASS",
+        "build": "PASS",
+        "actionlint": "PASS"
+      },
+      "realLocalMcpAndBrowser": "PASS; default route3097, scanner0 findings, snapshot0 violations, actual Git dirty-source503/409 and recovery; cleanup verified",
+      "inference": "NOT_RUN; no key configured",
+      "publicEndpoint": "NOT_STARTED",
+      "push": "BLOCKED by automatic approval review; explicit confirmation requested, not received",
+      "pendingUserActions": [
+        "Confirm public Bonus branch push",
+        "Configure GEMINI_API_KEY in ignored .env.bonus.local with a Free Tier project; no key in chat"
+      ]
+    }
   },
   "a4": {
     "status": "PASS_SCOPED_LOCAL_CHECKS",

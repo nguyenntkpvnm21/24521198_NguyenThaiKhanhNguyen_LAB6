@@ -34,6 +34,8 @@ Remote review readiness now includes `npm run bonus:review:preview`: a persisten
 
 The existing CI now accepts an optional explicit manual A3 dispatch (`bonus_pr_number`, exact `bonus_head_sha`, `bonus_publish_review`). Its ordinary push/PR runs do not call Gemini. After every existing check passes, the reusable review workflow can analyze the explicitly dispatched reviewed Bonus SHA without first merging application code into main. The head must match the dispatch SHA; fork events cannot enter this secret-bearing path. The protected human environment remains required before COMMENT. Generated `bonus/review-receipt.json` records only the real interaction ID/model/exact SHA and validated MCP result metadata, and is ignored by Git; it will not exist as real evidence until an actual inference succeeds.
 
+Actual local [source-bound preview acceptance](qa/evidence/bonus/a3-source-bound-preview.json) PASS on `0232ad6`: real HTTP MCP and Chromium audited the configured default3097 route (0 findings/violations), an owned temporary untracked fixture made health503 and tool requests409, removal restored service, and both listeners closed. No application source fault, production mutation, public endpoint or model call was used. All120 regressions, full typecheck/lint/build and actionlint passed again for this follow-up.
+
 A new Bonus publication request was rejected by automatic approval review because the earlier scope was local-only; explicit branch-push confirmation is pending. GitHub/Render stored access is available; Gemini account/key setup and actual hosted/model review remain pending. The latest PDF is a partial-status snapshot, not full Bonus acceptance.
 
 ### Optional A3 configuration — not required for existing QA/CI

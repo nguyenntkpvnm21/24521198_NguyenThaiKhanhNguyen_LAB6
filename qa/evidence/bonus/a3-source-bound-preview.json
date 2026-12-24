@@ -1,0 +1,30 @@
+{
+  "kind": "actual local HTTP MCP/Chromium and real Git source verification; web/provider data are fixtures; no model or public endpoint",
+  "result": "PASS",
+  "sourceSha": "0232ad6231416f018763a2506aa4a5bed7b9d4ee",
+  "tools": [
+    "scan_env_secrets",
+    "audit_wcag_route"
+  ],
+  "scanner": {
+    "complete": true,
+    "findings": 0
+  },
+  "browser": {
+    "defaultUrl": "http://127.0.0.1:3097/",
+    "violationCount": 0,
+    "snapshotCaptured": true,
+    "cleanup": {
+      "pageClosed": true,
+      "browserClosed": true
+    }
+  },
+  "dirtySourceHealth": 503,
+  "dirtySourceToolRequest": 409,
+  "sourceRecovery": true,
+  "applicationMutationRequests": 0,
+  "listenersClosed": {
+    "web": true,
+    "mcp": true
+  }
+}
