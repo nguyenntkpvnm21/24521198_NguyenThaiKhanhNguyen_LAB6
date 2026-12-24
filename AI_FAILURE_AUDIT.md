@@ -148,3 +148,8 @@ A completed real Gemini call returned namespace-qualified names (lab6_qa:scan_en
 ## PR scope pagination correction
 
 The real Bonus PR contained104 files; the original single-page100-file bound correctly blocked review but could not review the intended branch. Add bounded pagination (maximum3 pages/300 paths), verify the exact metadata count and uniqueness, ignore untrusted pagination destinations, and reject oversized/incomplete/foreign-head input. No files are silently omitted or review guards removed. Two regressions cover full pagination and rejection cases.
+
+
+## Legacy stdio fixture isolation from concurrent root scans
+
+Push run51583196283 failed the unchanged protocol assertion isError:false while its positive phase scanned the shared project. The protocol test also injected an oversized negative fixture into that shared root, and other tests create/remove source fixtures concurrently. Move this protocol subprocess and all its negative files into an owned temporary Git root using the same compiled server/SDK, preserve every schema/guard/error/recovery assertion, and validate cleanup paths. Full-project qa:scan remains a separate unchanged CI gate. The failed response did not preserve the exact scanner exception, so no more specific transient cause is asserted.
