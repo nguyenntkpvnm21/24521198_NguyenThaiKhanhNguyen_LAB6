@@ -3,6 +3,8 @@
 
 ## Current: Bonus A1–A4
 
+2026-12-24 publication update: user authorized Bonus branch pushes and configured Gemini key. Branch/draft PR1 are now published, main untouched. Initial hosted51575383010 failed cold typecheck; corrected optional E2E runtime import and local no-dist typecheck PASS. New hosted acceptance pending. Separate auto-review requires user confirmation before transferring the QA-only MCP bearer token/audit data to Google; basic fixed-prompt inference is not remote-MCP acceptance.
+
 A3 follow-up: HTTP audit defaults now match configured preview and source provenance is revalidated per request (dirty/mismatched checkout fails closed). Added persistent read-only credential-free review preview (3097/3096), optional exact-SHA manual CI dispatch calling the reusable reviewer after all checks, and a sanitized real-inference receipt (not yet generated). All120 regressions, full typecheck/lint/build and actionlint PASS. Actual HTTP/Chromium + Git source-proof acceptance PASS on0232ad6: default3097 route0 violations, dirty503/409, recovery and listener cleanup; see qa/evidence/bonus/a3-source-bound-preview.json. Explicit branch-push confirmation and Gemini Free Tier key are pending after an automatic push rejection; do not mark hosted/model acceptance PASS.
 
 Implementation commit: `d57c8bd497b8a585517f7ad57f3772f25eab3f29`; evidence and this status are recorded separately. No Bonus push/deploy.

@@ -116,3 +116,8 @@ An earlier genuine-service readback attempt failed without a proven cause. A fre
 ## A3 remote-readiness correction
 
 The initial remote HTTP tool advertised the inherited 5176 URL default even when auditing a differently configured preview. The completed HTTP schema now defaults to that configured allowlisted origin; actual SDK/Chromium regression calls the tool without a URL and gets the intended fixture. Cached startup provenance was also replaced with per-request Git HEAD/clean verification; the existing HTTP regression proves failure/recovery without relaxing Origin/auth/version/cleanup assertions. No model/hosted success is inferred from these tests.
+
+
+## Bonus first hosted-CI correction (2026-12-24)
+
+Actual Actions run51575383010 on d82df8a failed the existing TypeScript gate: upload-live.spec.ts statically resolved ../bonus/dist/governance.js before Bonus build had produced that file. A warm local generated directory hid this dependency. The optional real-service test now loads the same built module through an explicit runtime path with a narrow typed operator contract, like the existing server adapter. No gate/assertion is removed and the runtime module is still required for opted-in live tests. A local cold check physically moved the owned generated directory aside, passed TypeScript with it absent, and restored it. The first cold-check helper used a nonexistent tsc.js filename; corrected to TypeScript's actual bin/tsc before recording PASS. Linux rerun remains required.

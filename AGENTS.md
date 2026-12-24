@@ -1,4 +1,4 @@
-> A3 completion resumed at user request on 2026-12-24. Complete independent local work now. A new Bonus branch push was rejected by automatic approval review; explicit publication confirmation is pending. Do not retry or publish through another route before that confirmation. Gemini key/Free Tier account setup is pending user action. No paid resources, main/deployment changes or fake inference acceptance.
+> User explicitly authorized normal pushes of bonus/advanced-a1-a4 and configured the Gemini Free Tier key on 2026-12-24. Preserve main and existing deployments; no force-push/paid resources. GitHub push/CI and draft acceptance PR are authorized. A separate automatic approval rejection now blocks sending the temporary MCP QA bearer token/audit results to Google until the user confirms that exact transfer; do not bypass it. Fixed-prompt Gemini checks without MCP credentials/data are separate and are not A3 acceptance.
 
 # Lab 6 agent instructions
 
