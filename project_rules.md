@@ -1,3 +1,5 @@
+> A3 completion resumed at user request on 2026-12-24. Complete independent local work now. A new Bonus branch push was rejected by automatic approval review; explicit publication confirmation is pending. Do not retry or publish through another route before that confirmation. Gemini key/Free Tier account setup is pending user action. No paid resources, main/deployment changes or fake inference acceptance.
+
 # Project rules — Lab 6
 
 Current authorization: Bonus A1–A4 local implementation and commits on bonus/advanced-a1-a4. Preserve EX/HW behavior/gates, private configuration and other projects. No new push/deploy, report, paid resources/model purchases, Ollama/downloads or Lab5/capstone changes. Historical milestone permissions do not extend this round.
@@ -22,3 +24,5 @@ Current authorization: Bonus A1–A4 local implementation and commits on bonus/a
 - Keep root two critical runtime Mongoose8/MongoDB advisories and four high Prisma CLI/optional-peer entries visible. No audit fix --force, exact-pin override, unapproved major or false clean-audit claim. Conditions/patch ranges in README and dependencies.json.
 - Private env/PG owner/binaries/profiles/raw provider output/raw traces stay ignored. Share only compact sanitized evidence/screenshots under qa/evidence/bonus. No credentials in logs, fixtures or docs; fake secrets exist only in owned test fixtures. Record observed AI mistakes only, not unproven service failure causes.
 - PRs/commits explain final behavior, checks, evidence and actual limits. Preserve others' modifications; no empty commits or unrelated changes.
+
+Remote review preview: `npm run bonus:review:preview` serves credential-free static fixture web3097 and read-only MCP3096. Configure private BONUS_MCP_TOKEN, BONUS_MCP_ORIGIN and clean BONUS_REVIEW_HEAD_SHA. HTTP default audit URL matches its allowlisted preview; every HTTP call rechecks Git HEAD/clean status, failing closed on change. Vite child receives only OS variables plus blank public service config, never model/DB/signing credentials.

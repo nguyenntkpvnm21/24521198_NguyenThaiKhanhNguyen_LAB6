@@ -1,5 +1,8 @@
 import { afterEach, expect, it } from 'vitest'
-import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client'
+import {
+  Client,
+  StreamableHTTPClientTransport,
+} from '@modelcontextprotocol/client'
 import { createServer } from 'node:http'
 import { randomBytes } from 'node:crypto'
 import { mkdtemp, writeFile, realpath, rm } from 'node:fs/promises'
@@ -22,7 +25,9 @@ it('serves real stateless HTTP MCP with Origin/auth/version guards, read-only to
     root = await mkdtemp(resolve(base, 'lab6-http-fixture-'))
   const preview = createServer((_req, res) => {
     res.setHeader('content-type', 'text/html')
-    res.end('<main><h1>Fixture</h1><button></button><input><h3>Skipped</h3></main>')
+    res.end(
+      '<main><h1>Fixture</h1><button></button><input><h3>Skipped</h3></main>',
+    )
   })
   await new Promise<void>((resolve) => preview.listen(0, '127.0.0.1', resolve))
   const address = preview.address()
@@ -30,7 +35,19 @@ it('serves real stateless HTTP MCP with Origin/auth/version guards, read-only to
   const origin = 'http://127.0.0.1:' + address.port
   process.env.LAB6_AUDIT_ORIGIN = origin
   const token = randomBytes(24).toString('hex')
-  const service = await listenReadonly({ root, origin, token, hostnames: ['127.0.0.1'] }, 0)
+  let sourceValid = true
+  const service = await listenReadonly(
+    {
+      root,
+      origin,
+      token,
+      auditOrigin: origin,
+      sourceSha: 'a'.repeat(40),
+      verifySource: () => sourceValid,
+      hostnames: ['127.0.0.1'],
+    },
+    0,
+  )
   const url = new URL('http://127.0.0.1:' + httpPort(service.server) + '/mcp'),
     headers = {
       Origin: origin,
@@ -41,7 +58,9 @@ it('serves real stateless HTTP MCP with Origin/auth/version guards, read-only to
       { name: 'bonus-http-fixture', version: '1' },
       { versionNegotiation: { mode: { pin: '2026-07-28' } } },
     ),
-    transport = new StreamableHTTPClientTransport(url, { requestInit: { headers } })
+    transport = new StreamableHTTPClientTransport(url, {
+      requestInit: { headers },
+    })
   try {
     execFileSync('git', ['init', '--quiet'], { cwd: root })
     await writeFile(resolve(root, 'fixture.ts'), 'export const safe = true')
@@ -60,7 +79,10 @@ it('serves real stateless HTTP MCP with Origin/auth/version guards, read-only to
     expect((await fetch(url, { headers })).status).toBe(405)
     await client.connect(transport, { timeout: 15000 })
     const listed = await client.listTools()
-    expect(listed.tools.map((t) => t.name).sort()).toEqual(['audit_wcag_route', 'scan_env_secrets'])
+    expect(listed.tools.map((t) => t.name).sort()).toEqual([
+      'audit_wcag_route',
+      'scan_env_secrets',
+    ])
     expect(listed.tools.every((t) => t.annotations?.readOnlyHint)).toBe(true)
     const scan = await client.callTool(
       { name: 'scan_env_secrets', arguments: { maxFindings: 50 } },
@@ -69,13 +91,35 @@ it('serves real stateless HTTP MCP with Origin/auth/version guards, read-only to
     expect(scan.isError).not.toBe(true)
     expect(scan.structuredContent).toMatchObject({ ok: true })
     const audited = await client.callTool(
-      { name: 'audit_wcag_route', arguments: { url: origin + '/', timeoutMs: 20000 } },
+      {
+        name: 'audit_wcag_route',
+        arguments: { url: origin + '/', timeoutMs: 20000 },
+      },
       { timeout: 25000 },
     )
     const data = routeOutputSchema.parse(audited.structuredContent)
     expect(data.ok).toBe(true)
     expect(data.violationCount).toBe(3)
     expect(data.cleanup).toEqual({ pageClosed: true, browserClosed: true })
+    const defaultAudit = await client.callTool(
+      { name: 'audit_wcag_route', arguments: { timeoutMs: 20000 } },
+      { timeout: 25000 },
+    )
+    expect(
+      routeOutputSchema.parse(defaultAudit.structuredContent),
+    ).toMatchObject({ ok: true, route: origin + '/', violationCount: 3 })
+    sourceValid = false
+    const health = await fetch(new URL('/health', url))
+    expect(health.status).toBe(503)
+    expect(await health.json()).toMatchObject({
+      sourceVerified: false,
+      sourceSha: null,
+    })
+    expect(
+      (await fetch(url, { method: 'POST', headers, body: '{}' })).status,
+    ).toBe(409)
+    sourceValid = true
+    expect((await client.listTools()).tools).toHaveLength(2)
   } finally {
     await client.close()
     await transport.close()

@@ -28,6 +28,12 @@ Bonus namespaces: MongoDB `lab6` collections `lab6_bonus_posts`, `lab6_bonus_upl
 
 Offline storage is opt-in, max 5 entries / 25 MiB total / 5 MiB each, per-UID visibility, up to 5 automatic attempts, manual retry/delete. Expiry is enforced on the owner's next queue access after seven days; closing the browser does not schedule automatic erasure. No tokens/signatures are persisted. The SHA-256 is a client retry fingerprint, not a server assertion of full-file integrity; media owner/metadata/magic-byte checks remain authoritative. Encrypted device storage and offline service-worker app caching are not implemented.
 
+### A3 completion follow-up
+
+Remote review readiness now includes `npm run bonus:review:preview`: a persistent signed-out fixture web on loopback3097 and the existing read-only HTTP MCP on3096, for a separately authorized HTTPS endpoint. It builds its own static bundle with Firebase/Pusher/Sentry disabled and with no model/DB/signing credentials passed to Vite. No service mutation or production-data access is available in this fixture. HTTP tools use the configured loopback preview as their actual default URL. Source SHA and clean Git status are rechecked before every HTTP tool request; a changed checkout fails closed rather than presenting stale provenance.
+
+A new Bonus publication request was rejected by automatic approval review because the earlier scope was local-only; explicit branch-push confirmation is pending. GitHub/Render stored access is available; Gemini account/key setup and actual hosted/model review remain pending. The latest PDF is a partial-status snapshot, not full Bonus acceptance.
+
 ### Optional A3 configuration — not required for existing QA/CI
 
 SDKs: MCP server/client **2.5.0**, Node adapter **2.1.2**; `@google/genai` **3.12.0**, Prisma/client/pg adapter **7.10.1**. [Gemini Interactions](https://aistudio.google.com/docs/interactions-overview) is configured server-side with `store:false`, snake_case MCP tool fields and no hardcoded model. Existing QA continues to use the agreed mock model and real stdio/browser calls, max 15 steps, native SDK approval; pending/reject/cancel produce zero writes and approve applies one exact fixture patch.

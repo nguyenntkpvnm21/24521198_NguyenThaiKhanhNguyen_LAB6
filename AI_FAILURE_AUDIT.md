@@ -111,3 +111,8 @@ The first trace-readback helper recursively treated Sentry's aggregate `browser_
 | First optional reviewer validation checked only MCP call/result presence, allowing incomplete/error tool payloads to look reviewed | Decode bounded SDK result wrappers and require successful complete scan plus captured snapshot/browser cleanup. Add regression for errors/incomplete/malformed payloads; no real Gemini inference claimed |
 
 An earlier genuine-service readback attempt failed without a proven cause. A fresh full run passed all original checks; this is not attributed to AI, network or provider behavior without evidence. The package advisories are dependency findings, not invented AI incidents. No raw tokens/provider errors were added to this audit.
+
+
+## A3 remote-readiness correction
+
+The initial remote HTTP tool advertised the inherited 5176 URL default even when auditing a differently configured preview. The completed HTTP schema now defaults to that configured allowlisted origin; actual SDK/Chromium regression calls the tool without a URL and gets the intended fixture. Cached startup provenance was also replaced with per-request Git HEAD/clean verification; the existing HTTP regression proves failure/recovery without relaxing Origin/auth/version/cleanup assertions. No model/hosted success is inferred from these tests.

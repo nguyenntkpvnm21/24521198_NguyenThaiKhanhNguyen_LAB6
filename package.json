@@ -37,7 +37,8 @@
     "bonus:postgres": "node bonus/dist/postgres-local.js",
     "bonus:dev": "node scripts/bonus-dev.mjs",
     "bonus:preview": "node scripts/bonus-preview.mjs",
-    "bonus:tracker": "node --env-file-if-exists=.env.server.local --import tsx scripts/bonus-tracker-demo.ts"
+    "bonus:tracker": "node --env-file-if-exists=.env.server.local --import tsx scripts/bonus-tracker-demo.ts",
+    "bonus:review:preview": "node --env-file-if-exists=.env.bonus.local scripts/bonus-review-preview.mjs"
   },
   "dependencies": {
     "@sentry/react": "11.29.0",

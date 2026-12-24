@@ -1,3 +1,5 @@
+> A3 completion resumed at user request on 2026-12-24. Complete independent local work now. A new Bonus branch push was rejected by automatic approval review; explicit publication confirmation is pending. Do not retry or publish through another route before that confirmation. Gemini key/Free Tier account setup is pending user action. No paid resources, main/deployment changes or fake inference acceptance.
+
 # Lab 6 agent instructions
 
 Read project_rules.md, TASK_DECOMPOSITION.md, AI_FAILURE_AUDIT.md and README before changes. Current scope is Bonus A1–A4 on `bonus/advanced-a1-a4`, preserving accepted EX/HW and every gate. Complete independent work, local commits only; no new push/deploy, paid resource/model purchase, Lab 5/capstone edit or report. Historical publication permissions in task history do not authorize a Bonus push.
@@ -32,3 +34,5 @@ Security/evidence/PR:
 - Evidence belongs under qa/evidence/bonus. Raw traces/DB binaries/profiles remain ignored qa/.runtime. Distinguish doubles, genuine services, SDK transport/browser, local previews and hosted Actions. No screenshots of secrets or claims of full WCAG/EAA/60fps/before-after speedups from limited audits.
 - Root runtime audit remains two critical Mongoose8/driver entries; Bonus additionally four high Prisma CLI/optional-peer entries. No audit fix --force, exact-pin override, major migration or clean-audit claim. See current audit evidence/advisory table.
 - Preserve all existing user changes. Commit coherent groups; PR description states behavior, checks, evidence, mock/live/local/hosted boundaries and open risks. AI_FAILURE_AUDIT records only observed AI-authored errors, never invented history or unproven provider/network causes.
+
+Remote review preview: `npm run bonus:review:preview` serves credential-free static fixture web3097 and read-only MCP3096. Configure private BONUS_MCP_TOKEN, BONUS_MCP_ORIGIN and clean BONUS_REVIEW_HEAD_SHA. HTTP default audit URL matches its allowlisted preview; every HTTP call rechecks Git HEAD/clean status, failing closed on change. Vite child receives only OS variables plus blank public service config, never model/DB/signing credentials.
