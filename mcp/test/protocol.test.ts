@@ -7,6 +7,13 @@ import { StdioClientTransport } from '@modelcontextprotocol/client/stdio'
 import { expect, it } from 'vitest'
 import { outputSchema } from '../src/scanner.js'
 
+async function cleanupFixture(base: string, root: string) {
+  const target = await realpath(root)
+  if (!/^lab6-protocol-[a-zA-Z0-9-]+$/.test(relative(await realpath(base), target)))
+    throw Error('UNSAFE_CLEANUP')
+  await rm(target, { recursive: true })
+}
+
 it('calls both tools through a real stdio subprocess with validated output and recoverable errors', async () => {
   // Negative scanner fixtures must not appear in another concurrent test's root.
   // Copy only our compiled server into an owned Git root; dependency resolution
@@ -46,9 +53,6 @@ it('calls both tools through a real stdio subprocess with validated output and r
     expect(protocolErrors).toEqual([])
   } finally {
     await client.close()
-    const target = await realpath(root)
-    if (!/^lab6-protocol-[a-zA-Z0-9-]+$/.test(relative(await realpath(base), target)))
-      throw Error('UNSAFE_CLEANUP')
-    await rm(target, { recursive: true })
+    await cleanupFixture(base, root)
   }
 }, 25_000)

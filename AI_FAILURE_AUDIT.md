@@ -153,3 +153,5 @@ The real Bonus PR contained104 files; the original single-page100-file bound cor
 ## Legacy stdio fixture isolation from concurrent root scans
 
 Push run51583196283 failed the unchanged protocol assertion isError:false while its positive phase scanned the shared project. The protocol test also injected an oversized negative fixture into that shared root, and other tests create/remove source fixtures concurrently. Move this protocol subprocess and all its negative files into an owned temporary Git root using the same compiled server/SDK, preserve every schema/guard/error/recovery assertion, and validate cleanup paths. Full-project qa:scan remains a separate unchanged CI gate. The failed response did not preserve the exact scanner exception, so no more specific transient cause is asserted.
+
+The first protocol-isolation cleanup placed an explicit guard throw inside finally; ESLint no-unsafe-finally rejected it. Move canonical-path validation/removal into the shared cleanup function and keep await cleanup in finally; no lint suppression or weaker path guard.

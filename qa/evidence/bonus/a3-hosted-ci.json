@@ -1,15 +1,15 @@
 {
-  "runUrl": "https://github.com/nguyenntkpvnm21/24521198_NguyenThaiKhanhNguyen_LAB6/actions/runs/51576633226",
-  "sha": "5a1f133dc3ac36beaa7d13ea4be360e65be4d731",
+  "runUrl": "https://github.com/nguyenntkpvnm21/24521198_NguyenThaiKhanhNguyen_LAB6/actions/runs/51583204333",
+  "sha": "1198d480b729f04f53600256281c277f6187dfe2",
   "conclusion": "success",
   "regressionCounts": [
-    35,
+    37,
     37,
     14,
     27,
-    7
+    9
   ],
-  "regressionTotal": 120,
+  "regressionTotal": 124,
   "browserSixPassed": true,
   "gates": [
     {

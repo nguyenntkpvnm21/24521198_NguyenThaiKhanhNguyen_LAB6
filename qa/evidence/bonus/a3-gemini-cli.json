@@ -1,0 +1,37 @@
+{
+  "provider": "Gemini Interactions / @google/genai 3.12.0",
+  "model": "gemini-3.6-flash",
+  "headSha": "1198d480b729f04f53600256281c277f6187dfe2",
+  "interactionId": null,
+  "storage": "store:false; no retrievable interaction ID is promised",
+  "mcpProtocolVersion": "2025-11-25",
+  "realInference": true,
+  "tools": [
+    {
+      "name": "scan_env_secrets",
+      "ok": true,
+      "complete": true,
+      "findingCount": 0
+    },
+    {
+      "name": "audit_wcag_route",
+      "ok": true,
+      "violationCount": 0,
+      "snapshotSha256": "cfdaf446a3de2f279b347a9f425381fc7d5b40c637dc961e38349b817447ed99",
+      "cleanup": {
+        "pageClosed": true,
+        "browserClosed": true
+      }
+    }
+  ],
+  "recordedAt": "2026-12-24T12:21:35.726Z",
+  "published": false,
+  "result": "PASS",
+  "prUrl": "https://github.com/nguyenntkpvnm21/24521198_NguyenThaiKhanhNguyen_LAB6/pull/1",
+  "execution": "actual local review CLI + Gemini inference + temporary public HTTPS MCP; signed-out fixture app and actual Chromium",
+  "userConsent": "Google QA-only token and redacted results allowed; GitHub secret export declined",
+  "githubModelWorkflow": "NOT_RUN; no model/QA credentials uploaded to GitHub",
+  "commentPublication": "NOT_RUN; no approval assumed",
+  "temporaryQaToken": "rotated locally after receipt; preview and tunnel stopped",
+  "publicEndpoint": "temporary, closed; not production hosting"
+}

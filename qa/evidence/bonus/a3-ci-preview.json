@@ -2,7 +2,7 @@
   "scope": "credential-free local/container preview; Express/Chromium/MCP HTTP real; provider API adapters are fixtures; no model",
   "result": "PASS",
   "metrics": {
-    "LCP": 28,
+    "LCP": 36,
     "INP": 16,
     "CLS": 0
   },
@@ -34,8 +34,8 @@
   },
   "trace": {
     "actualCDP": true,
-    "bytes": 317805,
-    "sha256": "92b64c9d45e2de1ad026e5db9df611be272e8b9c01d8697b5ed93346f00e9169",
+    "bytes": 318783,
+    "sha256": "f3bda0cb42b5ca4b8c55cae520daad35b99fe341de8fc8c05998cd3fc9d8dd67",
     "raw": "qa/.runtime/bonus-preview-trace.json (ignored)"
   },
   "cspErrors": 0,
@@ -43,9 +43,6 @@
     "accessibility": 100,
     "scope": "controlled local/container preview; not hosted production or full WCAG"
   },
-  "sourceSha": "5a1f133dc3ac36beaa7d13ea4be360e65be4d731",
-  "metricScope": "one interacted local/container fixture session, not production RUM; unavailable INP remains null; no performance-improvement certification",
-  "executionEnvironment": "actual GitHub Actions Ubuntu24.04 isolated Docker preview, provider adapters are fixtures; not hosted app RUM",
-  "workflowRunUrl": "https://github.com/nguyenntkpvnm21/24521198_NguyenThaiKhanhNguyen_LAB6/actions/runs/51576633226",
-  "artifactId": 17764441214
+  "sourceSha": "1198d480b729f04f53600256281c277f6187dfe2",
+  "metricScope": "one interacted local/container fixture session, not production RUM; unavailable INP remains null; no performance-improvement certification"
 }

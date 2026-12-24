@@ -1,5 +1,5 @@
 {
-  "recordedAt": "2026-12-24T10:49:49.382711+00:00",
+  "recordedAt": "2026-12-24T12:25:20.217922+00:00",
   "branch": "bonus/advanced-a1-a4",
   "implementationCommit": "d57c8bd497b8a585517f7ad57f3772f25eab3f29",
   "baseline": "a90a7e96ad71dd9361073ecc0d1ce0ac9b39d1ec",
@@ -8,8 +8,11 @@
     "bonusDeployed": false,
     "hostedBonusCI": {
       "result": "PASS",
-      "sha": "5a1f133dc3ac36beaa7d13ea4be360e65be4d731",
-      "url": "https://github.com/nguyenntkpvnm21/24521198_NguyenThaiKhanhNguyen_LAB6/actions/runs/51576633226"
+      "sha": "1198d480b729f04f53600256281c277f6187dfe2",
+      "url": "https://github.com/nguyenntkpvnm21/24521198_NguyenThaiKhanhNguyen_LAB6/actions/runs/51583204333",
+      "event": "pull_request",
+      "tests": 124,
+      "limitation": "That SHA push run failed a concurrent-root stdio test; isolated in4ac3805, final exact-SHA CI is checked separately."
     },
     "containerExecution": "PASS actual GitHub Actions Docker; a3-ci-preview.json"
   },
@@ -23,8 +26,8 @@
       "api": 37,
       "mcp": 14,
       "qa": 27,
-      "bonus": 7,
-      "total": 122
+      "bonus": 9,
+      "total": 124
     },
     "browserFixtures": {
       "result": "PASS",
@@ -51,7 +54,8 @@
     },
     "hw2TypedMcpAcceptance": "PASS; actual stdio/Chromium, mock orchestration and fixture approval",
     "actionlint": "PASS; ci.yml and bonus-review.yml",
-    "queueHandoffProof": "a1-queue-handoff.json"
+    "queueHandoffProof": "a1-queue-handoff.json",
+    "mcpFixtureIsolation": "PASS; real stdio in owned Git fixture; full-project qa:scan unchanged"
   },
   "realServices": {
     "postId": "6b2ccd8097ba6afcc7984b53",
@@ -78,39 +82,26 @@
     "disposableFirebaseAccountDeleted": true
   },
   "a3": {
-    "status": "PARTIAL",
-    "realHTTPMcp": "PASS; official SDK over actual TCP HTTP, only two read-only tools, real Chromium audit and cleanup",
-    "localPreview": "PASS; fixture API plus actual MCP HTTP/Chromium/ariaSnapshot/CDP",
-    "gemini": "Key/model discovery200 and fixed-prompt Interactions smoke completed; first remote-MCP attempt returned400 (cause unproven); no completed remote-tool inference/review accepted",
-    "publicMcpPreview": "Actual temporary HTTPS health/source SHA/listTools verified on d82df8a; dedicated preview/tunnel now stopped while transfer confirmation is pending",
-    "humanEnvironmentReview": "NOT_RUN",
+    "status": "REAL_CLI_ACCEPTED_GITHUB_MODEL_PUBLICATION_NOT_RUN",
+    "realHTTPMcp": "PASS; real SDK TCP/HTTPS, two read-only tools, actual Chromium and cleanup",
+    "localPreview": "PASS; fixture data; actual snapshot/CDP/Lighthouse",
+    "gemini": "PASS actual CLI review on1198d480b729f04f53600256281c277f6187dfe2; gemini-3.6-flash; both successful paired MCP calls; scan complete0 findings, audit0 violations; store:false/no interaction ID",
+    "receipt": "a3-gemini-cli.json",
+    "mcpProtocolVersion": "2025-11-25 for observed Gemini compatibility; strict2026-07-28 separately tested",
+    "publicMcpPreview": "Temporary exact-SHA HTTPS endpoint verified and used by Google, now closed; not production hosting",
+    "humanEnvironmentReview": "Environment configured with owner required reviewer/admin bypass disabled; NOT_EXECUTED",
+    "githubModelWorkflow": "NOT_RUN; user explicitly declined uploading credentials to GitHub",
+    "commentPublication": "NOT_RUN; no automatic or assumed approval, no merge",
     "missingEnvironmentNames": [],
-    "requiresExplicitInferenceOptIn": "BONUS_ALLOW_GEMINI",
-    "followup": {
-      "implementationCommit": "0232ad6231416f018763a2506aa4a5bed7b9d4ee",
-      "sourceBoundPreview": "a3-source-bound-preview.json",
-      "checks": {
-        "regression": 120,
-        "typecheck": "PASS",
-        "lint": "PASS",
-        "build": "PASS",
-        "actionlint": "PASS"
-      },
-      "realLocalMcpAndBrowser": "PASS; default route3097, scanner0 findings, snapshot0 violations, actual Git dirty-source503/409 and recovery; cleanup verified",
-      "inference": "Key/model discovery200 and fixed-prompt Interactions smoke completed; first remote-MCP attempt returned400 (cause unproven); no completed remote-tool inference/review accepted",
-      "publicEndpoint": "NOT_STARTED",
-      "push": "User explicitly authorized; Bonus branch published, no force-push, main unchanged",
-      "pendingUserActions": []
-    },
-    "pendingUserAction": null,
-    "hostedCiEvidence": "a3-hosted-ci.json",
-    "actualContainerEvidence": "a3-ci-preview.json",
-    "tokenDisposition": "First temporary QA token rotated locally and owned endpoint stopped; no production token involved",
+    "requiresExplicitInferenceOptIn": "BONUS_ALLOW_GEMINI=1; reset to0 after acceptance",
+    "tokenDisposition": "QA-only token replaced after receipt, owned preview/tunnel stopped; no production credential involved",
     "userConsent": {
       "googleTemporaryQaTokenAndRedactedResults": true,
+      "githubSecretExport": false,
       "productionCredentialsExcluded": true
     },
-    "latestHostedQueueFix": "PENDING next exact-SHA CI; prior PR exposed race, keep reference run evidence separate"
+    "hostedCiEvidence": "a3-hosted-ci.json",
+    "actualContainerEvidence": "a3-ci-preview.json"
   },
   "a4": {
     "status": "PASS_SCOPED_LOCAL_CHECKS",
@@ -139,7 +130,7 @@
     "details": "dependencies.json"
   },
   "limits": [
-    "A3 requires separate public exact-SHA MCP preview/configuration and authorized hosted/model/review runs. No paid resources provisioned.",
+    "Real Gemini CLI/HTTPS MCP accepted; credential-free GitHub CI accepted separately. Gemini Actions job and human-gated COMMENT were not executed because user declined credential export to GitHub. No Bonus application deployment.",
     "Local SQL uses development owner; production requires least-privilege role. Audit triggers do not protect against DB-admin DDL.",
     "Outbox expiry runs on owner access, not while browser is closed; no service-worker offline application cache.",
     "Content hash is a client retry fingerprint, not a server full-file integrity assertion.",
